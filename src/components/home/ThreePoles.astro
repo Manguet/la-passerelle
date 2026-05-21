@@ -6,7 +6,7 @@ const poles = [
     description: "Accompagnement personnalisé des personnes en situation de précarité : accès aux droits, démarches administratives, orientation et soutien.",
     href: '/nos-actions#social',
     color: 'var(--blue)',
-    tag: 'Permanences lun. & jeu.'
+    detail: '380 bénéficiaires · Lundi & jeudi',
   },
   {
     num: '02',
@@ -14,7 +14,7 @@ const poles = [
     description: "Accès à une alimentation équilibrée à tarif solidaire. Produits frais, épicerie sèche et hygiène disponibles sur rendez-vous.",
     href: '/epicerie',
     color: 'var(--gold)',
-    tag: '10 à 20 % du prix marché'
+    detail: '240 familles · Sur rendez-vous',
   },
   {
     num: '03',
@@ -22,7 +22,7 @@ const poles = [
     description: "Découverte culturelle, sportive et naturelle pour rompre l'isolement et créer des liens. Tarifs solidaires accessibles à tous.",
     href: '/nos-actions#sorties',
     color: 'var(--green)',
-    tag: '18 sorties par an'
+    detail: '18 sorties par an · Dès 2 €',
   },
 ];
 ---
@@ -30,27 +30,24 @@ const poles = [
   <div class="container">
 
     <div class="poles-header">
-      <div class="poles-header__left">
-        <span class="poles-overline">Nos actions</span>
-        <h2 class="poles-title">Ce que nous faisons,<br/><em>concrètement</em></h2>
-      </div>
+      <span class="poles-overline">Nos actions</span>
+      <h2 class="poles-title">Ce que nous faisons,<br/><em>concrètement</em></h2>
       <p class="poles-sub">Accompagner chaque habitant de Blanquefort vers plus d'autonomie et de lien social, à travers trois engagements complémentaires.</p>
     </div>
 
-    <div class="poles-grid">
+    <div class="poles-list">
       {poles.map(p => (
-        <article class="pole-item" style={`--pole: ${p.color};`}>
-          <div class="pole-item__top">
-            <span class="pole-item__num">{p.num}</span>
-            <span class="pole-item__tag">{p.tag}</span>
+        <a href={p.href} class="pole-row" style={`--pole: ${p.color};`}>
+          <div class="pole-row__left">
+            <span class="pole-row__num">{p.num}</span>
+            <span class="pole-row__title">{p.title}</span>
           </div>
-          <h3 class="pole-item__title">{p.title}</h3>
-          <p class="pole-item__desc">{p.description}</p>
-          <a href={p.href} class="pole-item__link">
-            En savoir plus
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </article>
+          <div class="pole-row__right">
+            <p class="pole-row__desc">{p.description}</p>
+            <span class="pole-row__detail">{p.detail}</span>
+          </div>
+          <div class="pole-row__arrow">→</div>
+        </a>
       ))}
     </div>
 
@@ -63,24 +60,20 @@ const poles = [
     background: var(--cream);
   }
 
-  /* ── Header bicolonne ── */
+  /* ── Header ── */
   .poles-header {
     display: flex;
-    align-items: flex-end;
-    gap: var(--space-2xl);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
     margin-bottom: var(--space-3xl);
-    padding-bottom: var(--space-2xl);
-    border-bottom: 1px solid var(--border);
   }
-  .poles-header__left { flex-shrink: 0; }
   .poles-overline {
-    display: inline-block;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--blue);
-    margin-bottom: var(--space-sm);
   }
   .poles-title {
     font-size: clamp(30px, 3.5vw, 48px);
@@ -88,85 +81,112 @@ const poles = [
     line-height: 1.05;
     color: var(--text);
   }
-  .poles-title em {
-    font-style: italic;
-    color: var(--blue);
-  }
+  .poles-title em { font-style: italic; color: var(--blue); }
   .poles-sub {
     font-size: 15px;
     color: var(--text-muted);
     line-height: 1.7;
-    max-width: 420px;
-    padding-bottom: 4px;
+    max-width: 520px;
+    margin-top: var(--space-sm);
   }
 
-  /* ── Grille des pôles ── */
-  .poles-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-  }
-
-  /* ── Item pôle ── */
-  .pole-item {
-    padding: var(--space-xl) var(--space-xl) var(--space-xl) 0;
-    border-top: 2px solid var(--pole);
+  /* ── Liste des pôles ── */
+  .poles-list {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
-    position: relative;
-  }
-  .pole-item + .pole-item {
-    padding-left: var(--space-xl);
-    border-left: 1px solid var(--border);
+    border-top: 1px solid var(--border);
   }
 
-  .pole-item__top {
+  .pole-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xl);
+    padding: var(--space-xl) 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: background .2s;
+    position: relative;
+    cursor: pointer;
+  }
+  .pole-row::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--space-lg));
+    right: calc(-1 * var(--space-lg));
+    top: 0;
+    bottom: 0;
+    background: transparent;
+    transition: background .2s;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .pole-row:hover::before {
+    background: rgba(0,0,0,.025);
+  }
+  .pole-row > * { position: relative; z-index: 1; }
+
+  /* Gauche : numéro + titre */
+  .pole-row__left {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-sm);
-  }
-  .pole-item__num {
-    font-family: var(--font-display);
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--pole);
-    opacity: .2;
+    gap: var(--space-lg);
     flex-shrink: 0;
+    width: 340px;
   }
-  .pole-item__tag {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--pole);
-    background: color-mix(in srgb, var(--pole) 10%, transparent);
-    padding: 3px 10px;
-    border-radius: var(--radius-full);
-    white-space: nowrap;
-  }
-
-  .pole-item__title {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.2;
-  }
-  .pole-item__desc {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.7;
-    flex: 1;
-  }
-  .pole-item__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  .pole-row__num {
+    font-family: var(--font-display);
     font-size: 13px;
     font-weight: 600;
     color: var(--pole);
-    transition: gap .2s;
+    letter-spacing: .06em;
+    opacity: .6;
   }
-  .pole-item__link:hover { gap: 10px; }
-  .pole-item__link:focus-visible { outline: 2px solid var(--pole); outline-offset: 2px; border-radius: 2px; }
+  .pole-row__title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+    transition: color .2s;
+  }
+  .pole-row:hover .pole-row__title { color: var(--pole); }
+
+  /* Droite : description + détail */
+  .pole-row__right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pole-row__desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    max-width: 540px;
+  }
+  .pole-row__detail {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pole);
+    opacity: .7;
+    letter-spacing: .04em;
+  }
+
+  /* Flèche */
+  .pole-row__arrow {
+    font-size: 20px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: transform .25s cubic-bezier(.4,0,.2,1), color .2s;
+  }
+  .pole-row:hover .pole-row__arrow {
+    transform: translateX(6px);
+    color: var(--pole);
+  }
+
+  .pole-row:focus-visible {
+    outline: 2px solid var(--pole);
+    outline-offset: -2px;
+    border-radius: 2px;
+  }
 </style>
