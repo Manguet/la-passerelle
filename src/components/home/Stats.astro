@@ -1,0 +1,20 @@
+---
+import StatCard from '../ui/StatCard.astro';
+const stats = [
+  { value: '380', label: 'personnes accompagnées\nchaque année', pole: 'social' },
+  { value: '47',  label: 'bénévoles actifs\nen 2026', pole: 'neutral' },
+  { value: '2 400', label: 'passages épicerie\npar an', pole: 'epicerie' },
+  { value: '18',  label: 'sorties pédagogiques\norganisées', pole: 'sorties' },
+];
+---
+<section class="section--sm stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      {stats.map(s => <StatCard value={s.value} label={s.label} pole={s.pole as any} />)}
+    </div>
+  </div>
+</section>
+<style>
+  .stats-section { background: var(--cream); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); }
+</style>

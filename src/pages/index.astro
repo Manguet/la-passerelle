@@ -1,16 +1,15 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.astro';
+import ThreePoles from '../components/home/ThreePoles.astro';
+import Stats from '../components/home/Stats.astro';
+import Actualites from '../components/home/Actualites.astro';
+import EpicerieCta from '../components/home/EpicerieCta.astro';
 ---
-
-<html lang="fr">
-	<head>
-		<meta charset="UTF-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>La Passerelle</title>
-	</head>
-	<body>
-		<p>La Passerelle</p>
-	</body>
-</html>
+<Layout title="Accueil" description="La Passerelle — Espace de vie sociale, Blanquefort.">
+  <Hero />
+  <ThreePoles />
+  <Stats />
+  <Actualites />
+  <EpicerieCta />
+</Layout>

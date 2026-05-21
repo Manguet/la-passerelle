@@ -1,0 +1,34 @@
+---
+import SvgIcon from '../ui/SvgIcon.astro';
+const poles = [
+  { icon: 'users', title: 'Suivi social', description: "Accompagnement personnalisé des personnes en situation de précarité : accès aux droits, démarches administratives, orientation et soutien.", href: '/nos-actions#social', color: 'var(--blue)', light: 'var(--blue-l)' },
+  { icon: 'basket', title: 'Épicerie sociale', description: "Accès à une alimentation équilibrée à tarif solidaire. Produits frais, épicerie sèche et hygiène disponibles sur rendez-vous.", href: '/epicerie', color: 'var(--gold)', light: 'var(--gold-l)' },
+  { icon: 'bus', title: 'Sorties pédagogiques', description: "Découverte culturelle, sportive et naturelle pour rompre l'isolement et créer des liens. Tarifs solidaires accessibles à tous.", href: '/nos-actions#sorties', color: 'var(--green)', light: 'var(--green-l)' },
+];
+---
+<section class="section poles">
+  <div class="container">
+    <h2 class="section-title">Trois pôles, une mission commune</h2>
+    <p class="section-sub">Accompagner chaque habitant vers plus d'autonomie et de lien social.</p>
+    <div class="poles-grid">
+      {poles.map(p => (
+        <div class="pole-card" style={`--pole: ${p.color}; --pole-l: ${p.light};`}>
+          <div class="pole-card__icon"><SvgIcon name={p.icon} size={28} /></div>
+          <h3>{p.title}</h3>
+          <p>{p.description}</p>
+          <a href={p.href} class="pole-card__link">En savoir plus <SvgIcon name="arrow-right" size={14} /></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .section-title { font-size: clamp(28px, 3vw, 42px); text-align: center; margin-bottom: var(--space-sm); }
+  .section-sub { text-align: center; color: var(--text-muted); font-size: 16px; margin-bottom: var(--space-2xl); }
+  .poles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+  .pole-card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-xl); box-shadow: var(--shadow-sm); border-top: 3px solid var(--pole); display: flex; flex-direction: column; gap: var(--space-md); }
+  .pole-card__icon { width: 52px; height: 52px; background: var(--pole-l); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: var(--pole); }
+  .pole-card h3 { font-size: 22px; }
+  .pole-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; flex: 1; }
+  .pole-card__link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--pole); }
+</style>
