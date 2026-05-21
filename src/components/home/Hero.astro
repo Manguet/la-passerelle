@@ -127,11 +127,13 @@
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 380px;
-    gap: var(--space-2xl);
+    justify-content: space-between;
     align-items: center;
     padding-top: var(--space-3xl);
     padding-bottom: var(--space-3xl);
   }
+  .hero-content { justify-self: start; }
+  .hero-cta     { justify-self: end; width: 380px; }
 
   /* ── Colonne gauche ── */
   .hero-label {
@@ -226,7 +228,7 @@
     justify-content: center;
     gap: 8px;
     background: var(--gold);
-    color: var(--navy);
+    color: #fff;
     padding: 13px 24px;
     border-radius: var(--radius-full);
     font-weight: 700;
