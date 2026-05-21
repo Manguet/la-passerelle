@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Mentions légales">
+  <section class="section"><div class="container legal-wrap">
+    <h1>Mentions légales</h1>
+    <h2>Éditeur du site</h2>
+    <p>Association La Passerelle — 14 rue de la Fraternité, 33290 Blanquefort<br/>RNA W331234567 — Tél. 05 56 00 00 00</p>
+    <h2>Hébergement</h2>
+    <p>Netlify, Inc., 512 2nd Street, Ste 200, San Francisco, CA 94107, USA.</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Tout le contenu est la propriété de l'association La Passerelle. Reproduction interdite sans autorisation.</p>
+  </div></section>
+</Layout>
+<style>
+  .legal-wrap { max-width: 720px; }
+  h1 { font-size: 42px; margin-bottom: var(--space-2xl); }
+  h2 { font-size: 22px; margin: var(--space-xl) 0 var(--space-sm); }
+  p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+</style>

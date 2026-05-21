@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SvgIcon from '../components/ui/SvgIcon.astro';
+import PoleTag from '../components/ui/PoleTag.astro';
+const missions = [
+  { pole: 'social', titre: 'Bénévole suivi social', desc: "Accueillez les bénéficiaires lors des permanences, aidez aux démarches administratives, participez aux ateliers. Formation assurée.", engagement: 'À partir de 2h/semaine' },
+  { pole: 'epicerie', titre: 'Bénévole épicerie', desc: "Réceptionnez les dons, aidez les bénéficiaires à constituer leur panier, gérez les stocks avec notre outil.", engagement: 'À partir de 3h/semaine' },
+  { pole: 'sorties', titre: 'Accompagnateur·rice sorties', desc: "Encadrez les sorties, gérez la logistique transport et les inscriptions, animez les temps de découverte.", engagement: 'Ponctuel — 1 sortie/mois' },
+];
+---
+<Layout title="Nous rejoindre">
+  <section class="page-hero"><div class="container"><h1>Rejoignez notre équipe</h1><p>47 bénévoles s'engagent chaque semaine. Rejoignez-nous !</p></div></section>
+  <section class="section"><div class="container">
+    <h2 class="section-title">Nos missions bénévoles</h2>
+    <div class="missions-grid">
+      {missions.map(m => (
+        <div class="mission-card">
+          <div class="mc-header"><PoleTag pole={m.pole as any} /><span class="mc-engagement">{m.engagement}</span></div>
+          <h3>{m.titre}</h3>
+          <p>{m.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div></section>
+  <section class="section section--white"><div class="container form-wrap">
+    <h2>Devenir bénévole</h2>
+    <div class="demo-notice"><SvgIcon name="alert" size={16} /><span>Formulaire désactivé — site de démonstration.</span></div>
+    <form class="contact-form contact-form--disabled" aria-disabled="true">
+      <div class="form-row">
+        <div class="form-group"><label>Prénom</label><input type="text" value="Marie" disabled /></div>
+        <div class="form-group"><label>Nom</label><input type="text" value="Dupont" disabled /></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" value="marie.dupont@email.fr" disabled /></div>
+      <div class="form-group"><label>Pôle souhaité</label><select disabled><option>Suivi social</option><option>Épicerie sociale</option><option>Sorties pédagogiques</option></select></div>
+      <div class="form-group"><label>Motivations</label><textarea rows="4" disabled>Disponible le jeudi matin, souhait d'accompagner les bénéficiaires.</textarea></div>
+      <button type="submit" disabled>Envoyer ma candidature</button>
+    </form>
+  </div></section>
+  <section class="section"><div class="container">
+    <h2 class="section-title">Ils témoignent</h2>
+    <div class="temoignages">
+      <blockquote class="temoignage"><p>"Je viens chaque jeudi matin. Voir les gens avancer dans leurs démarches, c'est tellement gratifiant."</p><footer><strong>Sophie</strong> — Bénévole suivi social depuis 2 ans</footer></blockquote>
+      <blockquote class="temoignage"><p>"L'épicerie m'a permis de rester actif depuis ma retraite tout en rendant service. Je ne regrette pas une seconde."</p><footer><strong>Marc</strong> — Bénévole épicerie depuis 1 an</footer></blockquote>
+    </div>
+  </div></section>
+</Layout>
+<style>
+  .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-2xl); }
+  .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
+  .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); max-width: 560px; }
+  .section-title { font-size: clamp(28px, 3vw, 40px); text-align: center; margin-bottom: var(--space-2xl); }
+  .section--white { background: var(--white); }
+  .missions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+  .mission-card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-xl); box-shadow: var(--shadow-sm); }
+  .mc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); }
+  .mc-engagement { font-size: 11px; color: var(--text-muted); }
+  .mission-card h3 { font-size: 20px; margin-bottom: var(--space-sm); }
+  .mission-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+  .form-wrap { max-width: 640px; }
+  .form-wrap h2 { font-size: 32px; margin-bottom: var(--space-lg); }
+  .demo-notice { display: flex; align-items: flex-start; gap: 10px; background: #FEF3C7; border: 1px solid #D97706; border-radius: var(--radius); padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-lg); font-size: 13px; color: #92400E; }
+  .demo-notice svg { color: var(--gold); flex-shrink: 0; }
+  .contact-form { display: flex; flex-direction: column; gap: var(--space-md); }
+  .contact-form--disabled { opacity: .55; pointer-events: none; user-select: none; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 13px; font-weight: 600; }
+  .form-group input, .form-group select, .form-group textarea { padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; background: var(--cream); }
+  .contact-form button { align-self: flex-start; background: var(--blue); color: #fff; padding: 12px 28px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; border: none; }
+  .temoignages { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); }
+  .temoignage { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-xl); box-shadow: var(--shadow-sm); border-left: 3px solid var(--blue); }
+  .temoignage p { font-family: var(--font-display); font-size: 18px; font-style: italic; line-height: 1.6; margin-bottom: var(--space-md); }
+  .temoignage footer { font-size: 13px; color: var(--text-muted); }
+</style>
