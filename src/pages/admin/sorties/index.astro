@@ -1,0 +1,73 @@
+---
+import AdminLayout from '../../../components/admin/AdminLayout.astro';
+import sorties from '../../../data/sorties.json';
+
+const stats = {
+  avenir: sorties.filter(s => s.statut === 'À venir').length,
+  complet: sorties.filter(s => s.statut === 'Complet').length,
+  termine: sorties.filter(s => s.statut === 'Terminé').length,
+};
+const statusColors: Record<string, string> = { 'À venir': 'badge-green', 'Complet': 'badge-gold', 'Terminé': 'badge-gray', 'Annulé': 'badge-red' };
+---
+<AdminLayout title="Sorties pédagogiques" pole="sorties" section="sorties">
+  <h1 class="page-title">Sorties pédagogiques</h1>
+  <div class="kpi-row">
+    <div class="kpi-card"><div class="kpi-val">{stats.avenir}</div><div class="kpi-lbl">À venir</div></div>
+    <div class="kpi-card"><div class="kpi-val">{stats.complet}</div><div class="kpi-lbl">Complet</div></div>
+    <div class="kpi-card"><div class="kpi-val">{stats.termine}</div><div class="kpi-lbl">Terminées</div></div>
+    <div class="kpi-card"><div class="kpi-val">{sorties.length}</div><div class="kpi-lbl">Total 2026</div></div>
+  </div>
+  <div class="sorties-grid">
+    {sorties.map(s => (
+      <div class="sortie-card">
+        <div class="sortie-card__visual">
+          <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="100" fill="#DCFCE7" rx="8"/>
+            <circle cx="160" cy="30" r="20" fill="#2D8A4E" opacity=".2"/>
+            <circle cx="40" cy="70" r="15" fill="#2D8A4E" opacity=".15"/>
+            <text x="100" y="55" text-anchor="middle" font-size="13" fill="#166534" font-family="Cormorant Garamond, serif" font-weight="700">{s.destination}</text>
+          </svg>
+        </div>
+        <div class="sortie-card__body">
+          <div class="sortie-card__header">
+            <h3>{s.titre}</h3>
+            <span class={`badge-status ${statusColors[s.statut] ?? 'badge-gray'}`}>{s.statut}</span>
+          </div>
+          <p class="sortie-date">{new Date(s.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+          <div class="sortie-places">
+            <div class="places-bar-wrap">
+              <div class="places-bar" style={`width: ${Math.min((s.inscrits / s.places_total) * 100, 100)}%;`}></div>
+            </div>
+            <span>{s.inscrits} / {s.places_total} inscrits</span>
+          </div>
+          <div class="sortie-tarifs">
+            <span>Tarif normal : {s.tarif_normal} €</span>
+            <span>Tarif solidaire : {s.tarif_solidaire} €</span>
+          </div>
+          <div class="sortie-actions">
+            <a href={`/admin/sorties/${s.id}/inscriptions`} class="btn-view">Inscriptions</a>
+            {s.statut === 'Terminé' && <a href={`/admin/sorties/${s.id}/bilan`} class="btn-bilan">Bilan</a>}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</AdminLayout>
+<style is:global>
+  .sorties-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .sortie-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .sortie-card__visual svg { width: 100%; display: block; height: 100px; }
+  .sortie-card__body { padding: 16px 20px; }
+  .sortie-card__header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .sortie-card__header h3 { font-size: 17px; font-weight: 700; }
+  .sortie-date { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .sortie-places { margin-bottom: 8px; }
+  .places-bar-wrap { height: 4px; background: var(--border); border-radius: 9999px; margin-bottom: 4px; overflow: hidden; }
+  .places-bar { height: 100%; background: var(--green); border-radius: 9999px; }
+  .sortie-places span { font-size: 12px; color: var(--text-muted); }
+  .sortie-tarifs { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+  .sortie-actions { display: flex; gap: 8px; }
+  .btn-view { background: var(--green-l); color: #166534; padding: 5px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; }
+  .btn-bilan { background: var(--blue-l); color: var(--blue); padding: 5px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; }
+  .badge-gray { background: #F3F4F6; color: var(--text-muted); }
+</style>

@@ -1,0 +1,51 @@
+---
+import AdminLayout from '../../../../components/admin/AdminLayout.astro';
+import sorties from '../../../../data/sorties.json';
+import inscriptions from '../../../../data/inscriptions.json';
+
+export function getStaticPaths() {
+  return sorties.map(s => ({ params: { id: String(s.id) }, props: { sortie: s } }));
+}
+
+const { sortie } = Astro.props;
+const insc = inscriptions.filter(i => i.sortie_id === sortie.id);
+const totalPaye = insc.filter(i => i.statut_paiement === 'Payé').length;
+const totalAttente = insc.filter(i => i.statut_paiement === 'En attente').length;
+---
+<AdminLayout title={`Inscriptions — ${sortie.titre}`} pole="sorties" section="sorties">
+  <a href="/admin/sorties" class="back-link">← Retour aux sorties</a>
+  <div class="page-header">
+    <h1 class="page-title">{sortie.titre}</h1>
+    <span class="sortie-date-badge">{new Date(sortie.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+  </div>
+  <div class="kpi-row" style="margin-bottom:20px;">
+    <div class="kpi-card"><div class="kpi-val">{insc.length}</div><div class="kpi-lbl">Inscrits</div></div>
+    <div class="kpi-card"><div class="kpi-val">{sortie.places_total - insc.length}</div><div class="kpi-lbl">Places restantes</div></div>
+    <div class="kpi-card"><div class="kpi-val">{totalPaye}</div><div class="kpi-lbl">Paiements reçus</div></div>
+    <div class="kpi-card"><div class="kpi-val">{totalAttente}</div><div class="kpi-lbl">En attente</div></div>
+  </div>
+  {insc.length > 0 ? (
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Participant</th><th>Type</th><th>Tarif</th><th>Transport</th><th>Paiement</th></tr></thead>
+        <tbody>
+          {insc.map(i => (
+            <tr>
+              <td><strong>{i.prenom} {i.nom}</strong></td>
+              <td>{i.type}</td>
+              <td><span class={`badge-status ${i.tarif === 'solidaire' ? 'badge-gold' : 'badge-gray'}`}>{i.tarif}</span></td>
+              <td>{i.transport}</td>
+              <td><span class={`badge-status ${i.statut_paiement === 'Payé' ? 'badge-green' : 'badge-gold'}`}>{i.statut_paiement}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <div class="empty-state">Aucune inscription pour cette sortie.</div>
+  )}
+</AdminLayout>
+<style is:global>
+  .sortie-date-badge { font-size: 13px; color: var(--text-muted); background: var(--green-l); padding: 4px 12px; border-radius: var(--radius-full); }
+  .empty-state { background: var(--white); border-radius: var(--radius-lg); padding: 40px; text-align: center; color: var(--text-muted); font-size: 15px; box-shadow: var(--shadow-sm); }
+</style>

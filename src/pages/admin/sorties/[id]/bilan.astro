@@ -1,0 +1,49 @@
+---
+import AdminLayout from '../../../../components/admin/AdminLayout.astro';
+import sorties from '../../../../data/sorties.json';
+import inscriptions from '../../../../data/inscriptions.json';
+
+export function getStaticPaths() {
+  return sorties.filter(s => s.statut === 'Terminé').map(s => ({ params: { id: String(s.id) }, props: { sortie: s } }));
+}
+
+const { sortie } = Astro.props;
+const insc = inscriptions.filter(i => i.sortie_id === sortie.id);
+const totalRecolte = insc.filter(i => i.statut_paiement === 'Payé').reduce((acc, i) => {
+  return acc + (i.tarif === 'solidaire' ? sortie.tarif_solidaire : sortie.tarif_normal);
+}, 0);
+---
+<AdminLayout title={`Bilan — ${sortie.titre}`} pole="sorties" section="sorties">
+  <a href="/admin/sorties" class="back-link">← Retour aux sorties</a>
+  <h1 class="page-title">Bilan — {sortie.titre}</h1>
+  <div class="kpi-row">
+    <div class="kpi-card"><div class="kpi-val">{insc.length}</div><div class="kpi-lbl">Participants</div></div>
+    <div class="kpi-card"><div class="kpi-val">{totalRecolte} €</div><div class="kpi-lbl">Total collecté</div></div>
+    <div class="kpi-card"><div class="kpi-val">{insc.filter(i => i.tarif === 'solidaire').length}</div><div class="kpi-lbl">Tarif solidaire</div></div>
+    <div class="kpi-card"><div class="kpi-val">{insc.filter(i => i.transport === 'Oui').length}</div><div class="kpi-lbl">Transport utilisé</div></div>
+  </div>
+  <div class="dash-block">
+    <h2>Compte rendu</h2>
+    <p class="bilan-text">La sortie s'est déroulée dans d'excellentes conditions. Les participants ont particulièrement apprécié la visite guidée et le temps libre. L'organisation du transport a été fluide. Plusieurs familles ont exprimé le souhait de renouveler l'expérience l'an prochain.</p>
+  </div>
+  <div class="dash-block">
+    <h2>Photos souvenirs</h2>
+    <div class="photos-grid">
+      {[1,2,3,4,5,6].map(n => (
+        <div class="photo-placeholder">
+          <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="140" fill="#DCFCE7" rx="8"/>
+            <rect x="70" y="40" width="60" height="60" rx="4" fill="#2D8A4E" opacity=".3"/>
+            <circle cx="100" cy="65" r="18" fill="#2D8A4E" opacity=".4"/>
+            <text x="100" y="115" text-anchor="middle" font-size="10" fill="#166534" font-family="sans-serif">Photo {n}</text>
+          </svg>
+        </div>
+      ))}
+    </div>
+  </div>
+</AdminLayout>
+<style is:global>
+  .bilan-text { font-size: 15px; color: var(--text-muted); line-height: 1.75; }
+  .photos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .photo-placeholder svg { width: 100%; display: block; border-radius: 8px; }
+</style>
