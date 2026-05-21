@@ -120,20 +120,20 @@
     pointer-events: none;
   }
 
-  /* ── Grid 2 colonnes ── */
+  /* ── Flex 2 colonnes ── */
   .hero-inner {
     position: relative;
     z-index: 1;
     flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    justify-content: space-between;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xl);
     padding-top: var(--space-3xl);
     padding-bottom: var(--space-3xl);
   }
-  .hero-content { justify-self: start; }
-  .hero-cta     { justify-self: end; width: 380px; }
+  .hero-content { flex: 1; min-width: 0; }
+  .hero-cta     { flex-shrink: 0; width: 380px; }
 
   /* ── Colonne gauche ── */
   .hero-label {
