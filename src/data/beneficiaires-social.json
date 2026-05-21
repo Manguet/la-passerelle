@@ -1,0 +1,22 @@
+[
+  { "id": 1, "prenom": "Amira", "nom": "Benali", "situation": "Famille", "nb_enfants": 3, "referent": "Sophie Marchand", "dernier_contact": "2026-05-14", "statut": "Actif", "adresse": "12 rue des Acacias, Blanquefort" },
+  { "id": 2, "prenom": "Driss", "nom": "El Ouafi", "situation": "Célibataire", "nb_enfants": 0, "referent": "Jean-Pierre Aumont", "dernier_contact": "2026-05-18", "statut": "Actif", "adresse": "5 allée des Pins, Blanquefort" },
+  { "id": 3, "prenom": "Maria", "nom": "Da Silva", "situation": "En couple", "nb_enfants": 1, "referent": "Sophie Marchand", "dernier_contact": "2026-05-10", "statut": "Actif", "adresse": "8 rue Gambetta, Blanquefort" },
+  { "id": 4, "prenom": "Youssef", "nom": "Hamdaoui", "situation": "Famille", "nb_enfants": 4, "referent": "Claire Dubois", "dernier_contact": "2026-04-30", "statut": "Actif", "adresse": "3 impasse du Moulin, Blanquefort" },
+  { "id": 5, "prenom": "Fatou", "nom": "Diallo", "situation": "Famille monoparentale", "nb_enfants": 2, "referent": "Jean-Pierre Aumont", "dernier_contact": "2026-05-19", "statut": "Actif", "adresse": "27 avenue de la République, Blanquefort" },
+  { "id": 6, "prenom": "Ionut", "nom": "Gheorghe", "situation": "En couple", "nb_enfants": 2, "referent": "Claire Dubois", "dernier_contact": "2026-03-22", "statut": "En veille", "adresse": "14 rue de la Paix, Blanquefort" },
+  { "id": 7, "prenom": "Nadia", "nom": "Cherif", "situation": "Célibataire", "nb_enfants": 0, "referent": "Sophie Marchand", "dernier_contact": "2026-05-16", "statut": "Actif", "adresse": "9 chemin des Vignes, Blanquefort" },
+  { "id": 8, "prenom": "Abdoul", "nom": "Kouyaté", "situation": "Famille", "nb_enfants": 5, "referent": "Jean-Pierre Aumont", "dernier_contact": "2026-05-12", "statut": "Actif", "adresse": "2 rue Pasteur, Blanquefort" },
+  { "id": 9, "prenom": "Svetlana", "nom": "Petrović", "situation": "En couple", "nb_enfants": 1, "referent": "Claire Dubois", "dernier_contact": "2026-04-08", "statut": "En veille", "adresse": "18 allée des Roses, Blanquefort" },
+  { "id": 10, "prenom": "Ahmed", "nom": "Mansouri", "situation": "Célibataire", "nb_enfants": 0, "referent": "Sophie Marchand", "dernier_contact": "2026-05-20", "statut": "Actif", "adresse": "33 rue du Stade, Blanquefort" },
+  { "id": 11, "prenom": "Lena", "nom": "Ivanova", "situation": "Famille monoparentale", "nb_enfants": 1, "referent": "Claire Dubois", "dernier_contact": "2026-05-07", "statut": "Actif", "adresse": "6 rue Victor Hugo, Blanquefort" },
+  { "id": 12, "prenom": "Moussa", "nom": "Camara", "situation": "Célibataire", "nb_enfants": 0, "referent": "Jean-Pierre Aumont", "dernier_contact": "2026-05-15", "statut": "Actif", "adresse": "22 avenue du 8 mai, Blanquefort" },
+  { "id": 13, "prenom": "Rabia", "nom": "Touil", "situation": "Famille", "nb_enfants": 3, "referent": "Sophie Marchand", "dernier_contact": "2026-04-25", "statut": "Actif", "adresse": "11 rue de la Fontaine, Blanquefort" },
+  { "id": 14, "prenom": "Bogdan", "nom": "Munteanu", "situation": "En couple", "nb_enfants": 0, "referent": "Claire Dubois", "dernier_contact": "2026-02-14", "statut": "En veille", "adresse": "7 chemin du Bois, Blanquefort" },
+  { "id": 15, "prenom": "Khadija", "nom": "Oulad Ali", "situation": "Famille", "nb_enfants": 2, "referent": "Jean-Pierre Aumont", "dernier_contact": "2026-05-21", "statut": "Actif", "adresse": "19 rue Jean Jaurès, Blanquefort" },
+  { "id": 16, "prenom": "Pavel", "nom": "Novák", "situation": "Célibataire", "nb_enfants": 0, "referent": "Sophie Marchand", "dernier_contact": "2026-05-09", "statut": "Actif", "adresse": "4 allée des Platanes, Blanquefort" },
+  { "id": 17, "prenom": "Aminata", "nom": "Sylla", "situation": "Famille monoparentale", "nb_enfants": 2, "referent": "Claire Dubois", "dernier_contact": "2026-05-18", "statut": "Actif", "adresse": "30 rue du Commerce, Blanquefort" },
+  { "id": 18, "prenom": "Omar", "nom": "Saadouni", "situation": "Famille", "nb_enfants": 4, "referent": "Jean-Pierre Aumont", "dernier_contact": "2026-05-13", "statut": "Actif", "adresse": "16 rue de la Mairie, Blanquefort" },
+  { "id": 19, "prenom": "Irina", "nom": "Popescu", "situation": "En couple", "nb_enfants": 1, "referent": "Sophie Marchand", "dernier_contact": "2026-03-30", "statut": "En veille", "adresse": "25 avenue de la Gare, Blanquefort" },
+  { "id": 20, "prenom": "Ismaël", "nom": "Traoré", "situation": "Célibataire", "nb_enfants": 0, "referent": "Claire Dubois", "dernier_contact": "2026-05-20", "statut": "Actif", "adresse": "1 rue des Lilas, Blanquefort" }
+]

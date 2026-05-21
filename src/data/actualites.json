@@ -1,0 +1,7 @@
+[
+  { "id": 1, "titre": "Nouveaux horaires de l'épicerie sociale à partir de juin", "date": "2026-05-15", "extrait": "Suite à l'agrandissement de notre local, l'épicerie sociale étend ses horaires d'ouverture dès le 1er juin.", "pole": "epicerie" },
+  { "id": 2, "titre": "Bilan de la collecte de printemps : 840 kg récoltés !", "date": "2026-05-08", "extrait": "Grâce à la mobilisation de nos partenaires et bénévoles, la collecte d'avril a dépassé tous les records.", "pole": "epicerie" },
+  { "id": 3, "titre": "Retour sur la sortie au Médoc : un beau moment partagé", "date": "2026-04-28", "extrait": "Vingt-deux participants ont profité d'une journée ensoleillée dans les vignobles du Médoc le 26 avril.", "pole": "sorties" },
+  { "id": 4, "titre": "Nouveaux ateliers de français dès septembre", "date": "2026-04-20", "extrait": "Nous ouvrons deux nouveaux créneaux d'ateliers de français pour répondre à la demande croissante.", "pole": "social" },
+  { "id": 5, "titre": "La Passerelle recrute des bénévoles pour l'été", "date": "2026-04-10", "extrait": "Vous avez du temps libre cet été ? Rejoignez notre équipe pour accompagner nos bénéficiaires.", "pole": "social" }
+]

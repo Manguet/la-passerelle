@@ -1,0 +1,17 @@
+[
+  { "id": 1, "beneficiaire_id": 1, "prenom": "Amira", "nom": "Benali", "motif": "Renouvellement dossier CAF", "date": "2026-05-27", "heure": "09:30", "statut": "Confirmé", "referent": "Sophie Marchand" },
+  { "id": 2, "beneficiaire_id": 5, "prenom": "Fatou", "nom": "Diallo", "motif": "Point situation logement", "date": "2026-05-27", "heure": "10:30", "statut": "Confirmé", "referent": "Jean-Pierre Aumont" },
+  { "id": 3, "beneficiaire_id": 10, "prenom": "Ahmed", "nom": "Mansouri", "motif": "Accompagnement CV", "date": "2026-05-28", "heure": "09:00", "statut": "En attente", "referent": "Sophie Marchand" },
+  { "id": 4, "beneficiaire_id": 3, "prenom": "Maria", "nom": "Da Silva", "motif": "Bilan trimestriel", "date": "2026-05-28", "heure": "11:00", "statut": "Confirmé", "referent": "Sophie Marchand" },
+  { "id": 5, "beneficiaire_id": 8, "prenom": "Abdoul", "nom": "Kouyaté", "motif": "Accès aux soins", "date": "2026-05-29", "heure": "10:00", "statut": "Confirmé", "referent": "Jean-Pierre Aumont" },
+  { "id": 6, "beneficiaire_id": 15, "prenom": "Khadija", "nom": "Oulad Ali", "motif": "Inscription ateliers de français", "date": "2026-06-02", "heure": "09:30", "statut": "Confirmé", "referent": "Claire Dubois" },
+  { "id": 7, "beneficiaire_id": 12, "prenom": "Moussa", "nom": "Camara", "motif": "Aide alimentaire urgence", "date": "2026-06-02", "heure": "14:00", "statut": "En attente", "referent": "Jean-Pierre Aumont" },
+  { "id": 8, "beneficiaire_id": 7, "prenom": "Nadia", "nom": "Cherif", "motif": "Point parcours insertion", "date": "2026-06-03", "heure": "10:00", "statut": "Confirmé", "referent": "Sophie Marchand" },
+  { "id": 9, "beneficiaire_id": 17, "prenom": "Aminata", "nom": "Sylla", "motif": "Renouvellement droits épicerie", "date": "2026-06-04", "heure": "09:00", "statut": "Confirmé", "referent": "Claire Dubois" },
+  { "id": 10, "beneficiaire_id": 2, "prenom": "Driss", "nom": "El Ouafi", "motif": "Demande hébergement d'urgence", "date": "2026-06-04", "heure": "11:30", "statut": "Annulé", "referent": "Jean-Pierre Aumont" },
+  { "id": 11, "beneficiaire_id": 20, "prenom": "Ismaël", "nom": "Traoré", "motif": "Premier contact — orientation", "date": "2026-06-09", "heure": "09:00", "statut": "Confirmé", "referent": "Claire Dubois" },
+  { "id": 12, "beneficiaire_id": 11, "prenom": "Lena", "nom": "Ivanova", "motif": "Bilan situation famille", "date": "2026-06-09", "heure": "10:30", "statut": "En attente", "referent": "Sophie Marchand" },
+  { "id": 13, "beneficiaire_id": 4, "prenom": "Youssef", "nom": "Hamdaoui", "motif": "Dossier scolarisation enfants", "date": "2026-06-10", "heure": "14:00", "statut": "Confirmé", "referent": "Jean-Pierre Aumont" },
+  { "id": 14, "beneficiaire_id": 13, "prenom": "Rabia", "nom": "Touil", "motif": "Aide démarches administratives", "date": "2026-06-11", "heure": "09:30", "statut": "Confirmé", "referent": "Claire Dubois" },
+  { "id": 15, "beneficiaire_id": 16, "prenom": "Pavel", "nom": "Novák", "motif": "Accès formation professionnelle", "date": "2026-06-16", "heure": "10:00", "statut": "Confirmé", "referent": "Sophie Marchand" }
+]
