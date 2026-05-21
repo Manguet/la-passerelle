@@ -1,129 +1,370 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SvgIcon from '../components/ui/SvgIcon.astro';
+import SectionDivider from '../components/ui/SectionDivider.astro';
 import activites from '../data/activites.json';
+
 const social   = activites.filter(a => a.pole === 'social');
 const epicerie = activites.filter(a => a.pole === 'epicerie');
 const sorties  = activites.filter(a => a.pole === 'sorties');
+
+const poles = [
+  {
+    id: 'social',
+    num: '01',
+    overline: 'Suivi social',
+    titre: 'Accompagnement social & administratif',
+    description: 'Nos bénévoles formés accompagnent les personnes en situation de vulnérabilité dans leurs démarches : accès aux droits, aide administrative, orientation et soutien au quotidien.',
+    features: [
+      'Permanences lundi et jeudi matin',
+      'Accompagnement aux démarches numériques',
+      'Ateliers de français langue étrangère (FLE)',
+      'Groupes de parole mensuels',
+    ],
+    activites: social,
+  },
+  {
+    id: 'epicerie',
+    num: '02',
+    overline: 'Épicerie sociale',
+    titre: 'Alimentation équilibrée à tarif solidaire',
+    description: 'Accès à une alimentation équilibrée à tarif solidaire. Produits frais, épicerie sèche et hygiène sur rendez-vous, sous conditions de ressources, pour tous les habitants de Blanquefort.',
+    features: [
+      'Produits frais livrés chaque semaine',
+      'Quota adapté à la composition du foyer',
+      'Accès sur rendez-vous, confidentiel',
+    ],
+    activites: epicerie,
+    cta: { href: '/epicerie', label: 'En savoir plus sur l\'épicerie' },
+  },
+  {
+    id: 'sorties',
+    num: '03',
+    overline: 'Sorties pédagogiques',
+    titre: 'Découverte, lien social et ouverture culturelle',
+    description: '18 sorties par an pour rompre l\'isolement et créer du lien. Tarification solidaire accessible à tous les budgets, transport organisé depuis Blanquefort.',
+    features: [
+      'Sorties en famille : plage, châteaux, musées',
+      'Tarif solidaire de 2 à 6 €',
+      'Transport organisé depuis Blanquefort',
+    ],
+    activites: sorties,
+  },
+];
 ---
+
 <Layout title="Nos actions">
+
+  <!-- Hero éditorial -->
   <section class="page-hero">
     <div class="container">
+      <span class="hero-overline">Association La Passerelle</span>
       <h1>Nos actions</h1>
-      <p>La Passerelle agit sur trois axes complémentaires pour accompagner chaque habitant.</p>
+      <p>Trois axes complémentaires pour accompagner chaque habitant de Blanquefort vers plus d'autonomie et de lien social.</p>
     </div>
   </section>
 
-  <!-- Section Suivi social -->
-  <section class="pole-section" id="social">
-    <div class="container pole-grid">
-      <div class="pole-text">
-        <span class="pole-label pole-label--social">Suivi social</span>
-        <h2>Suivi social</h2>
-        <p>Nos bénévoles formés accompagnent les personnes en situation de vulnérabilité dans leurs démarches : accès aux droits, aide administrative, orientation.</p>
-        <ul class="pole-features">
-          <li><SvgIcon name="check" size={16} /><span>Permanences lundi et jeudi matin</span></li>
-          <li><SvgIcon name="check" size={16} /><span>Accompagnement aux démarches numériques</span></li>
-          <li><SvgIcon name="check" size={16} /><span>Ateliers de français langue étrangère (FLE)</span></li>
-          <li><SvgIcon name="check" size={16} /><span>Groupes de parole mensuels</span></li>
-        </ul>
-      </div>
-      <div class="pole-activities">
-        <h3>Activités</h3>
-        {social.map(a => (
-          <div class="activity-item">
-            <div class="ai-header"><strong>{a.titre}</strong><span>{a.recurrence}</span></div>
-            <p>{a.description}</p>
-            <span class="ai-lieu"><SvgIcon name="pin" size={13} />{a.lieu}</span>
-          </div>
-        ))}
-      </div>
+  <!-- Sommaire des pôles -->
+  <nav class="poles-nav" aria-label="Aller à un pôle">
+    <div class="container poles-nav-inner">
+      {poles.map(p => (
+        <a href={`#${p.id}`} class="poles-nav-item">
+          <span class="poles-nav-num">{p.num}</span>
+          <span class="poles-nav-label">{p.overline}</span>
+        </a>
+      ))}
     </div>
-  </section>
+  </nav>
 
-  <!-- Section Épicerie -->
-  <section class="pole-section pole-section--alt" id="epicerie">
-    <div class="container pole-grid pole-grid--rev">
-      <div class="pole-activities">
-        <h3>Activités</h3>
-        {epicerie.map(a => (
-          <div class="activity-item activity-item--gold">
-            <div class="ai-header"><strong>{a.titre}</strong><span>{a.recurrence}</span></div>
-            <p>{a.description}</p>
-            <span class="ai-lieu"><SvgIcon name="pin" size={13} />{a.lieu}</span>
-          </div>
-        ))}
-      </div>
-      <div class="pole-text">
-        <span class="pole-label pole-label--epicerie">Épicerie sociale</span>
-        <h2>Épicerie sociale</h2>
-        <p>Accès à une alimentation équilibrée à tarif solidaire. Produits frais, épicerie sèche et hygiène sur rendez-vous, sous conditions de ressources.</p>
-        <ul class="pole-features pole-features--gold">
-          <li><SvgIcon name="check" size={16} /><span>Produits frais livrés chaque semaine</span></li>
-          <li><SvgIcon name="check" size={16} /><span>Quota adapté à la composition du foyer</span></li>
-          <li><SvgIcon name="check" size={16} /><span>Accès sur rendez-vous, confidentiel</span></li>
-        </ul>
-        <a href="/epicerie" class="pole-cta pole-cta--gold">En savoir plus →</a>
-      </div>
-    </div>
-  </section>
+  <!-- Sections pôles -->
+  {poles.map((p, i) => (
+    <>
+      <section class="pole-section" id={p.id}>
+        <div class="container">
 
-  <!-- Section Sorties -->
-  <section class="pole-section" id="sorties">
-    <div class="container pole-grid">
-      <div class="pole-text">
-        <span class="pole-label pole-label--sorties">Sorties pédagogiques</span>
-        <h2>Sorties pédagogiques</h2>
-        <p>18 sorties par an pour rompre l'isolement et créer du lien. Tarification solidaire accessible à tous les budgets, transport organisé depuis Blanquefort.</p>
-        <ul class="pole-features pole-features--green">
-          <li><SvgIcon name="check" size={16} /><span>Sorties en famille : plage, châteaux, musées</span></li>
-          <li><SvgIcon name="check" size={16} /><span>Tarif solidaire de 2 à 6 €</span></li>
-          <li><SvgIcon name="check" size={16} /><span>Transport organisé depuis Blanquefort</span></li>
-        </ul>
-      </div>
-      <div class="pole-activities">
-        <h3>Activités</h3>
-        {sorties.map(a => (
-          <div class="activity-item activity-item--green">
-            <div class="ai-header"><strong>{a.titre}</strong><span>{a.recurrence}</span></div>
-            <p>{a.description}</p>
-            <span class="ai-lieu"><SvgIcon name="pin" size={13} />{a.lieu}</span>
+          <!-- En-tête du pôle -->
+          <div class="pole-header">
+            <span class="pole-overline">{p.overline}</span>
+            <div class="pole-header-right">
+              <span class="pole-num">{p.num}</span>
+            </div>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
+
+          <h2 class="pole-title">{p.titre}</h2>
+          <p class="pole-desc">{p.description}</p>
+
+          <!-- Corps : features + activités -->
+          <div class="pole-body">
+
+            <!-- Features -->
+            <div class="pole-features">
+              <p class="pole-col-label">Points clés</p>
+              <ul>
+                {p.features.map(f => (
+                  <li>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              {p.cta && (
+                <a href={p.cta.href} class="pole-link">
+                  <em>{p.cta.label}</em>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              )}
+            </div>
+
+            <!-- Activités -->
+            <div class="pole-activites">
+              <p class="pole-col-label">Activités</p>
+              <div class="activites-list">
+                {p.activites.map(a => (
+                  <div class="activite-row">
+                    <div class="activite-row__left">
+                      <strong>{a.titre}</strong>
+                      <span class="activite-lieu"><SvgIcon name="pin" size={12} />{a.lieu}</span>
+                    </div>
+                    <div class="activite-row__right">
+                      <p>{a.description}</p>
+                      <span class="activite-recurrence">{a.recurrence}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {i < poles.length - 1 && <SectionDivider />}
+    </>
+  ))}
+
 </Layout>
 
 <style>
-  .pole-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-  .pole-label--social   { color: var(--blue); }
-  .pole-label--epicerie { color: var(--gold); }
-  .pole-label--sorties  { color: var(--green); }
-  .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-2xl); }
-  .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
-  .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); max-width: 560px; }
-  .pole-section { padding: var(--space-3xl) 0; }
-  .pole-section--alt { background: var(--white); }
-  .pole-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: start; }
-  .pole-grid--rev { direction: rtl; }
-  .pole-grid--rev > * { direction: ltr; }
-  .pole-text h2 { font-size: clamp(28px, 3vw, 42px); margin: var(--space-md) 0; }
-  .pole-text p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: var(--space-lg); }
-  .pole-features { list-style: none; display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-lg); }
-  .pole-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-muted); }
-  .pole-features li svg { color: var(--blue); flex-shrink: 0; margin-top: 2px; }
-  .pole-features--gold li svg { color: var(--gold); }
-  .pole-features--green li svg { color: var(--green); }
-  .pole-cta { display: inline-block; padding: 10px 22px; border-radius: var(--radius-full); font-weight: 600; font-size: 13px; }
-  .pole-cta--gold { background: var(--gold-l); color: #92400E; }
-  .pole-activities h3 { font-size: 20px; margin-bottom: var(--space-lg); }
-  .activity-item { background: var(--cream); border-radius: var(--radius); padding: var(--space-md); margin-bottom: var(--space-sm); border-left: 3px solid var(--blue); }
-  .activity-item--gold { border-left-color: var(--gold); }
-  .activity-item--green { border-left-color: var(--green); }
-  .ai-header { display: flex; justify-content: space-between; gap: var(--space-sm); margin-bottom: 4px; }
-  .ai-header strong { font-size: 14px; }
-  .ai-header span { font-size: 11px; color: var(--text-muted); }
-  .activity-item p { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 6px; }
-  .ai-lieu { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+  /* ── Hero ── */
+  .page-hero {
+    background: var(--cream);
+    padding: var(--space-3xl) 0 var(--space-2xl);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-overline {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-md);
+  }
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    margin-bottom: var(--space-md);
+  }
+  .page-hero p {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ── Nav sommaire ── */
+  .poles-nav {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 106px;
+    z-index: 10;
+  }
+  .poles-nav-inner {
+    display: flex;
+    gap: 0;
+  }
+  .poles-nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border);
+    transition: color .2s, background .2s;
+  }
+  .poles-nav-item:first-child { padding-left: 0; }
+  .poles-nav-item:hover { color: var(--gold); }
+  .poles-nav-num {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: .5;
+  }
+
+  /* ── Section pôle ── */
+  .pole-section {
+    padding: var(--space-3xl) 0;
+    background: var(--cream);
+  }
+
+  .pole-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+  }
+  .pole-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .pole-num {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 7vw, 96px);
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: -.03em;
+    user-select: none;
+  }
+
+  .pole-title {
+    font-size: clamp(28px, 3.5vw, 48px);
+    color: var(--text);
+    line-height: 1.05;
+    margin-bottom: var(--space-lg);
+    max-width: 700px;
+  }
+  .pole-title em { color: var(--gold); font-style: italic; }
+
+  .pole-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 620px;
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── Corps 2 colonnes ── */
+  .pole-body {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  /* Features */
+  .pole-col-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pole-features ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+  .pole-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .pole-features li svg {
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pole-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: gap .25s, color .2s;
+  }
+  .pole-link em { font-style: italic; }
+  .pole-link svg { flex-shrink: 0; transition: transform .25s; }
+  .pole-link:hover { color: #b45309; gap: 16px; }
+  .pole-link:hover svg { transform: translateX(4px); }
+
+  /* Activités */
+  .activites-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .activite-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-xl);
+    padding: var(--space-lg) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .activite-row:last-child { border-bottom: none; }
+
+  .activite-row__left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .activite-row__left strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .activite-lieu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .activite-row__right {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .activite-row__right p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .activite-recurrence {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: .7;
+  }
 </style>
