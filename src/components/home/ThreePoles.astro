@@ -6,7 +6,6 @@ const poles = [
     description: "Accompagnement personnalisé des personnes en situation de précarité : accès aux droits, démarches administratives, orientation et soutien.",
     href: '/nos-actions#social',
     color: 'var(--blue)',
-    detail: '380 bénéficiaires · Lundi & jeudi',
   },
   {
     num: '02',
@@ -14,7 +13,6 @@ const poles = [
     description: "Accès à une alimentation équilibrée à tarif solidaire. Produits frais, épicerie sèche et hygiène disponibles sur rendez-vous.",
     href: '/epicerie',
     color: 'var(--gold)',
-    detail: '240 familles · Sur rendez-vous',
   },
   {
     num: '03',
@@ -22,7 +20,6 @@ const poles = [
     description: "Découverte culturelle, sportive et naturelle pour rompre l'isolement et créer des liens. Tarifs solidaires accessibles à tous.",
     href: '/nos-actions#sorties',
     color: 'var(--green)',
-    detail: '18 sorties par an · Dès 2 €',
   },
 ];
 ---
@@ -44,7 +41,6 @@ const poles = [
           </div>
           <div class="pole-row__right">
             <p class="pole-row__desc">{p.description}</p>
-            <span class="pole-row__detail">{p.detail}</span>
           </div>
           <div class="pole-row__arrow">→</div>
         </a>
@@ -162,13 +158,6 @@ const poles = [
     color: var(--text-muted);
     line-height: 1.65;
     max-width: 540px;
-  }
-  .pole-row__detail {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--pole);
-    opacity: .7;
-    letter-spacing: .04em;
   }
 
   /* Flèche */
