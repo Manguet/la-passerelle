@@ -1,0 +1,49 @@
+---
+interface Props {
+  activePole: string;
+}
+const { activePole } = Astro.props;
+const poles = [
+  { id: 'global',   label: 'Vue globale',         href: '/admin' },
+  { id: 'social',   label: 'Suivi social',         href: '/admin/social' },
+  { id: 'epicerie', label: 'Épicerie',             href: '/admin/epicerie' },
+  { id: 'sorties',  label: 'Sorties pédagogiques', href: '/admin/sorties' },
+];
+---
+<div class="pole-switcher">
+  {poles.map(p => (
+    <a href={p.href} class={`pole-tab ${activePole === p.id ? 'pole-tab--active' : ''}`} data-pole={p.id}>
+      {p.label}
+    </a>
+  ))}
+</div>
+
+<style>
+  .pole-switcher {
+    position: sticky;
+    top: 36px;
+    z-index: 200;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    padding: 0 32px;
+    gap: 4px;
+    height: 48px;
+    align-items: center;
+  }
+  .pole-tab {
+    padding: 6px 18px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .pole-tab:hover { background: var(--cream); color: var(--text); }
+  .pole-tab--active { color: #fff; font-weight: 600; }
+  .pole-tab[data-pole="social"].pole-tab--active    { background: #1A56DB; }
+  .pole-tab[data-pole="epicerie"].pole-tab--active  { background: #D97706; }
+  .pole-tab[data-pole="sorties"].pole-tab--active   { background: #2D8A4E; }
+  .pole-tab[data-pole="global"].pole-tab--active    { background: #0C1F3F; }
+</style>

@@ -1,0 +1,83 @@
+---
+interface Props {
+  pole: string;
+  activeSection: string;
+}
+const { pole, activeSection } = Astro.props;
+
+const menus: Record<string, { label: string; href: string; section: string }[]> = {
+  global: [
+    { label: 'Dashboard', href: '/admin', section: 'dashboard' },
+  ],
+  social: [
+    { label: 'Tableau de bord', href: '/admin/social', section: 'dashboard' },
+    { label: 'Bénéficiaires', href: '/admin/social/beneficiaires', section: 'beneficiaires' },
+    { label: 'Agenda / RDV', href: '/admin/social/agenda', section: 'agenda' },
+  ],
+  epicerie: [
+    { label: 'Tableau de bord', href: '/admin/epicerie', section: 'dashboard' },
+    { label: 'Stock', href: '/admin/epicerie/stock', section: 'stock' },
+    { label: 'Passages', href: '/admin/epicerie/passages', section: 'passages' },
+    { label: 'Bénéficiaires', href: '/admin/epicerie/beneficiaires', section: 'beneficiaires' },
+  ],
+  sorties: [
+    { label: 'Tableau de bord', href: '/admin/sorties', section: 'dashboard' },
+    { label: 'Sorties', href: '/admin/sorties', section: 'sorties' },
+  ],
+};
+
+const items = menus[pole] ?? menus.global;
+const poleColors: Record<string, string> = { social: '#1A56DB', epicerie: '#D97706', sorties: '#2D8A4E', global: '#0C1F3F' };
+const color = poleColors[pole] ?? '#0C1F3F';
+---
+<aside class="sidebar" style={`--sidebar-accent: ${color};`}>
+  <div class="sidebar-brand">
+    <img src="/images/logo-passerelle.jpg" alt="La Passerelle" height="32" />
+    <span>Administration</span>
+  </div>
+  <nav class="sidebar-nav">
+    {items.map(item => (
+      <a href={item.href} class={`sidebar-link ${activeSection === item.section ? 'sidebar-link--active' : ''}`}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+  <div class="sidebar-footer">
+    <a href="/" class="sidebar-link-out">← Voir le site</a>
+  </div>
+</aside>
+
+<style>
+  .sidebar {
+    background: var(--cream);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    min-height: 100%;
+  }
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .sidebar-brand img { height: 32px; width: auto; object-fit: contain; }
+  .sidebar-brand span { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+  .sidebar-nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; flex: 1; }
+  .sidebar-link {
+    display: block;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all .15s;
+  }
+  .sidebar-link:hover { background: var(--white); color: var(--text); }
+  .sidebar-link--active { background: var(--white); color: var(--sidebar-accent); font-weight: 600; box-shadow: var(--shadow-sm); }
+  .sidebar-footer { padding: 20px 12px 0; border-top: 1px solid var(--border); margin-top: auto; }
+  .sidebar-link-out { display: block; padding: 9px 12px; font-size: 13px; color: var(--text-muted); }
+</style>

@@ -1,0 +1,45 @@
+---
+import '../../styles/global.css';
+import DemoBanner from '../layout/DemoBanner.astro';
+import PoleSwitcher from './PoleSwitcher.astro';
+import Sidebar from './Sidebar.astro';
+
+interface Props {
+  title: string;
+  pole?: 'social' | 'epicerie' | 'sorties' | 'global';
+  section?: string;
+}
+const { title, pole = 'global', section = '' } = Astro.props;
+
+const poleVars: Record<string, { color: string; light: string }> = {
+  global:   { color: '#1A56DB', light: '#EFF4FF' },
+  social:   { color: '#1A56DB', light: '#EFF4FF' },
+  epicerie: { color: '#D97706', light: '#FEF3C7' },
+  sorties:  { color: '#2D8A4E', light: '#DCFCE7' },
+};
+const vars = poleVars[pole];
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} — Admin La Passerelle</title>
+</head>
+<body class="admin-body" style={`--pole-color: ${vars.color}; --pole-light: ${vars.light};`}>
+  <DemoBanner />
+  <PoleSwitcher activePole={pole} />
+  <div class="admin-shell">
+    <Sidebar pole={pole} activeSection={section} />
+    <main class="admin-main">
+      <slot />
+    </main>
+  </div>
+</body>
+</html>
+
+<style is:global>
+  .admin-body { margin: 0; background: #F5F6FA; font-family: 'Instrument Sans', system-ui, sans-serif; }
+  .admin-shell { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 36px - 48px); }
+  .admin-main { padding: 24px 32px; overflow-y: auto; }
+</style>
