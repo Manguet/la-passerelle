@@ -19,16 +19,17 @@ const paliers = [
         <p class="don-sub">La Passerelle est une association loi 1901 qui vit grâce aux dons et à l'engagement bénévole. Votre soutien finance directement nos actions auprès des habitants de Blanquefort.</p>
 
         <div class="don-fiscal">
-          <div class="don-fiscal__picto" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <div>
-            <strong>66 % déductibles des impôts</strong>
-            <p>Un don de 50 € ne vous coûte réellement que 17 €. Un reçu fiscal vous est envoyé automatiquement.</p>
+          <span class="don-fiscal__num">66 %</span>
+          <div class="don-fiscal__body">
+            <strong>déductibles de vos impôts</strong>
+            <p>Un don de 50 € ne vous coûte réellement que 17 €.<br/>Reçu fiscal envoyé automatiquement.</p>
           </div>
         </div>
 
-        <a href="/contact" class="don-cta">Faire un don →</a>
+        <a href="/contact" class="don-cta">
+          <em>Faire un don</em>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
 
       <!-- Colonne droite : paliers -->
@@ -94,46 +95,54 @@ const paliers = [
 
   .don-fiscal {
     display: flex;
-    align-items: flex-start;
-    gap: var(--space-md);
-    background: var(--gold-l);
-    border-left: 3px solid var(--gold);
-    border-radius: var(--radius);
-    padding: var(--space-md) var(--space-lg);
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     margin-bottom: var(--space-xl);
   }
-  .don-fiscal__picto {
-    color: var(--gold);
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .don-fiscal strong {
-    display: block;
-    font-size: 14px;
+  .don-fiscal__num {
+    font-family: var(--font-display);
+    font-size: 64px;
     font-weight: 700;
-    color: #92400E;
-    margin-bottom: 4px;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+    letter-spacing: -.02em;
   }
-  .don-fiscal p {
+  .don-fiscal__body strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .don-fiscal__body p {
     font-size: 13px;
-    color: #92400E;
-    line-height: 1.5;
+    color: var(--text-muted);
+    line-height: 1.55;
   }
 
   .don-cta {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: var(--gold);
-    color: #fff;
-    padding: 14px 32px;
-    border-radius: var(--radius-full);
-    font-weight: 700;
-    font-size: 15px;
-    transition: background .2s, gap .2s;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: gap .25s, color .2s, border-color .2s;
   }
-  .don-cta:hover { background: #b45309; gap: 14px; }
-  .don-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .don-cta em { font-style: italic; }
+  .don-cta svg { flex-shrink: 0; transition: transform .25s; }
+  .don-cta:hover { color: #b45309; border-color: #b45309; gap: 16px; }
+  .don-cta:hover svg { transform: translateX(4px); }
+  .don-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
 
   /* ── Colonne droite ── */
   .don-paliers__label {
