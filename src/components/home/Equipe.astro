@@ -1,0 +1,152 @@
+---
+const membres = [
+  { prenom: 'Jean-Pierre', nom: 'Faure', role: 'Président', initiale: 'JF', color: '#0C1F3F' },
+  { prenom: 'Amandine', nom: 'Leclair', role: 'Secrétaire', initiale: 'AL', color: '#1A56DB' },
+  { prenom: 'Thomas', nom: 'Berger', role: 'Trésorier', initiale: 'TB', color: '#D97706' },
+  { prenom: 'Sophie', nom: 'Martineau', role: 'Coordinatrice sociale', initiale: 'SM', color: '#1A56DB' },
+  { prenom: 'Marc', nom: 'Delacroix', role: 'Responsable épicerie', initiale: 'MD', color: '#D97706' },
+  { prenom: 'Isabelle', nom: 'Renaud', role: 'Animatrice sorties', initiale: 'IR', color: '#2D8A4E' },
+];
+---
+
+<section class="equipe">
+  <div class="container">
+
+    <div class="equipe-layout">
+
+      <!-- Gauche : texte intro -->
+      <div class="equipe-intro">
+        <span class="equipe-overline">Notre équipe</span>
+        <h2 class="equipe-title">Des bénévoles<br/><em>engagés au quotidien</em></h2>
+        <p class="equipe-sub">Ils et elles donnent de leur temps chaque semaine pour accompagner les habitants de Blanquefort. Une équipe soudée, formée et passionnée.</p>
+        <a href="/nous-rejoindre" class="equipe-link">
+          <em>Rejoindre l'équipe</em>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Droite : grille membres -->
+      <div class="equipe-grid">
+        {membres.map(m => (
+          <div class="membre">
+            <div class="membre-avatar" style={`background: ${m.color}`}>
+              {m.initiale}
+            </div>
+            <div class="membre-info">
+              <strong>{m.prenom} {m.nom}</strong>
+              <span>{m.role}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .equipe {
+    padding: var(--space-3xl) 0;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+  }
+
+  .equipe-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-3xl);
+    align-items: center;
+  }
+
+  /* ── Intro ── */
+  .equipe-overline {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: var(--space-md);
+  }
+
+  .equipe-title {
+    font-size: clamp(28px, 2.8vw, 42px);
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: var(--space-lg);
+  }
+  .equipe-title em { color: var(--blue); font-style: italic; }
+
+  .equipe-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: var(--space-xl);
+  }
+
+  .equipe-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--blue);
+    border-bottom: 1px solid var(--blue);
+    padding-bottom: 2px;
+    transition: gap .25s, color .2s, border-color .2s;
+  }
+  .equipe-link svg { flex-shrink: 0; transition: transform .25s; }
+  .equipe-link:hover { color: #1340a8; border-color: #1340a8; gap: 16px; }
+  .equipe-link:hover svg { transform: translateX(4px); }
+  .equipe-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
+
+  /* ── Grille ── */
+  .equipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg) var(--space-xl);
+  }
+
+  .membre {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .membre-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    flex-shrink: 0;
+  }
+
+  .membre-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .membre-info strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .membre-info span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>

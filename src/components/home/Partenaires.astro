@@ -1,0 +1,176 @@
+---
+const principaux = [
+  { nom: 'Ville de Blanquefort', categorie: 'Collectivité territoriale' },
+  { nom: 'Métropole de Bordeaux', categorie: 'Collectivité territoriale' },
+  { nom: 'CAF de la Gironde', categorie: 'Organisme social' },
+];
+
+const associes = [
+  'Fondation de France',
+  'Crédit Agricole Aquitaine',
+  'MSA Gironde',
+  'DDETS Gironde',
+  'Fondation Abbé Pierre',
+  'ANCV',
+];
+---
+
+<section class="partenaires">
+  <div class="container">
+
+    <div class="part-header">
+      <span class="part-overline">Ils nous font confiance</span>
+      <h2 class="part-title">Nos partenaires<br/><em>& donateurs</em></h2>
+    </div>
+
+    <!-- Tier 1 : partenaires principaux -->
+    <div class="part-principaux">
+      {principaux.map((p, i) => (
+        <div class="part-item">
+          <span class="part-num">0{i + 1}</span>
+          <div class="part-item__body">
+            <p class="part-nom">{p.nom}</p>
+            <span class="part-cat">{p.categorie}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Séparateur -->
+    <div class="part-sep">
+      <span class="part-sep__label">Partenaires associés</span>
+    </div>
+
+    <!-- Tier 2 : partenaires associés -->
+    <p class="part-associes">
+      {associes.map((n, i) => (
+        <>
+          <span class="part-associe-nom">{n}</span>
+          {i < associes.length - 1 && <span class="part-associe-sep" aria-hidden="true"> — </span>}
+        </>
+      ))}
+    </p>
+
+  </div>
+</section>
+
+<style>
+  .partenaires {
+    padding: var(--space-3xl) 0;
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── En-tête ── */
+  .part-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .part-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .part-title {
+    font-size: clamp(36px, 4vw, 60px);
+    color: var(--text);
+    line-height: 1.05;
+  }
+  .part-title em { color: var(--gold); font-style: italic; }
+
+  /* ── Tier 1 ── */
+  .part-principaux {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+  }
+
+  .part-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--space-xl) var(--space-xl) var(--space-xl) 0;
+    border-right: 1px solid var(--border);
+  }
+  .part-item:last-child { border-right: none; padding-right: 0; }
+  .part-item:not(:first-child) { padding-left: var(--space-xl); }
+
+  .part-num {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: .06em;
+  }
+
+  .part-item__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+  }
+
+  .part-nom {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .part-cat {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── Séparateur ── */
+  .part-sep {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin: var(--space-xl) 0 var(--space-lg);
+  }
+  .part-sep::before, .part-sep::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .part-sep__label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── Tier 2 ── */
+  .part-associes {
+    text-align: center;
+    line-height: 2;
+  }
+
+  .part-associe-nom {
+    font-family: var(--font-display);
+    font-size: clamp(15px, 1.5vw, 19px);
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .part-associe-sep {
+    color: var(--border);
+    font-size: 14px;
+  }
+</style>
