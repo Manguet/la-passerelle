@@ -1,0 +1,47 @@
+---
+import AdminLayout from '../../../../components/admin/AdminLayout.astro';
+import beneficiaires from '../../../../data/beneficiaires-social.json';
+---
+<AdminLayout title="Bénéficiaires — Suivi social" pole="social" section="beneficiaires">
+  <div class="page-header">
+    <h1 class="page-title">Bénéficiaires</h1>
+    <div class="page-actions">
+      <input type="text" placeholder="Rechercher…" class="search-input" />
+      <select class="filter-select">
+        <option>Tous les statuts</option>
+        <option>Actif</option>
+        <option>En veille</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nom</th><th>Situation</th><th>Enfants</th><th>Référent</th><th>Dernier contact</th><th>Statut</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {beneficiaires.map(b => (
+          <tr>
+            <td><strong>{b.prenom} {b.nom}</strong></td>
+            <td>{b.situation}</td>
+            <td>{b.nb_enfants}</td>
+            <td>{b.referent}</td>
+            <td>{new Date(b.dernier_contact + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+            <td><span class={`badge-status ${b.statut === 'Actif' ? 'badge-green' : 'badge-gold'}`}>{b.statut}</span></td>
+            <td><a href={`/admin/social/beneficiaires/${b.id}`} class="btn-view">Voir</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>
+<style is:global>
+  .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; }
+  .page-actions { display: flex; gap: 10px; }
+  .search-input { padding: 8px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-full); font-size: 13px; width: 200px; font-family: inherit; background: var(--white); }
+  .filter-select { padding: 8px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-full); font-size: 13px; font-family: inherit; background: var(--white); }
+  .table-wrap { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .btn-view { background: var(--blue-l); color: var(--blue); padding: 4px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; }
+</style>

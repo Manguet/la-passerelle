@@ -1,0 +1,53 @@
+---
+import AdminLayout from '../../../components/admin/AdminLayout.astro';
+import rdv from '../../../data/rdv-social.json';
+
+const semaine = ['2026-05-27', '2026-05-28', '2026-05-29', '2026-06-02', '2026-06-03'];
+const jours = ['Mardi 27 mai', 'Mercredi 28 mai', 'Jeudi 29 mai', 'Lundi 2 juin', 'Mardi 3 juin'];
+const heures = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+
+function getRdvByDay(date: string) {
+  return rdv.filter(r => r.date === date);
+}
+---
+<AdminLayout title="Agenda RDV" pole="social" section="agenda">
+  <div class="page-header">
+    <h1 class="page-title">Agenda — Semaine du 27 mai 2026</h1>
+    <div class="page-actions">
+      <button type="button" class="btn-action-sm">← Semaine précédente</button>
+      <button type="button" class="btn-action-sm">Semaine suivante →</button>
+    </div>
+  </div>
+  <div class="agenda-grid">
+    <div class="ag-corner"></div>
+    {jours.map(j => <div class="ag-day-header">{j}</div>)}
+    {heures.map(h => (
+      <>
+        <div class="ag-hour">{h}</div>
+        {semaine.map(date => (
+          <div class="ag-cell">
+            {getRdvByDay(date).filter(r => r.heure.startsWith(h.slice(0,2))).map(r => (
+              <div class={`ag-event ag-event--${r.statut === 'Confirmé' ? 'conf' : r.statut === 'Annulé' ? 'cancel' : 'wait'}`}>
+                <strong>{r.prenom} {r.nom}</strong>
+                <span>{r.heure} — {r.motif}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </>
+    ))}
+  </div>
+</AdminLayout>
+<style is:global>
+  .btn-action-sm { padding: 6px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-full); background: var(--white); font-size: 12px; font-weight: 500; cursor: pointer; color: var(--text-muted); }
+  .agenda-grid { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; display: grid; grid-template-columns: 60px repeat(5, 1fr); }
+  .ag-corner, .ag-day-header { padding: 10px 8px; background: var(--cream); border-bottom: 2px solid var(--border); font-size: 12px; font-weight: 600; color: var(--text); text-align: center; }
+  .ag-hour { padding: 8px 6px; font-size: 11px; color: var(--text-muted); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--cream); text-align: right; }
+  .ag-cell { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 4px; min-height: 52px; background: var(--white); }
+  .ag-event { border-radius: 5px; padding: 4px 6px; margin-bottom: 3px; font-size: 11px; }
+  .ag-event strong { display: block; font-size: 11px; }
+  .ag-event span { color: inherit; opacity: .8; font-size: 10px; }
+  .ag-event--conf   { background: #EDE8F7; border-left: 3px solid #7C5CBF; color: #3D2B6B; }
+  .ag-event--wait   { background: #FEF3E2; border-left: 3px solid #D97706; color: #92400E; }
+  .ag-event--cancel { background: #FEE2E2; border-left: 3px solid #DC2626; color: #991B1B; }
+</style>
