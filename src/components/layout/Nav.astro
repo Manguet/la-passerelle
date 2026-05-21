@@ -34,7 +34,7 @@ function isActive(href: string): boolean {
 <style>
   .site-nav {
     position: sticky;
-    top: 0;
+    top: 36px; /* sous la DemoBanner fixe (36px) */
     z-index: 300;
     background: var(--white);
     border-bottom: 1px solid var(--border);
@@ -47,7 +47,7 @@ function isActive(href: string): boolean {
     display: flex;
     align-items: center;
     gap: var(--space-xl);
-    height: 80px;
+    height: 64px;
   }
 
   /* Logo */
