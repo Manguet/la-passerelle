@@ -6,35 +6,135 @@ function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 ---
-<section class="section actu-section">
+<section class="actu">
   <div class="container">
-    <h2 class="section-title">Actualités</h2>
+
+    <div class="actu-header">
+      <div class="actu-header__left">
+        <span class="actu-overline">Vie de l'association</span>
+        <h2 class="actu-title">Actualités</h2>
+      </div>
+      <a href="#" class="actu-all">Voir toutes les actualités →</a>
+    </div>
+
     <div class="actu-grid">
-      {shown.map(a => (
-        <article class="actu-card">
-          <div class="actu-card__meta">
-            <time datetime={a.date}>{formatDate(a.date)}</time>
+      {shown.map((a, i) => (
+        <article class="actu-item" data-index={i}>
+          <div class="actu-item__top">
             <PoleTag pole={a.pole as any} />
+            <time datetime={a.date} class="actu-item__date">{formatDate(a.date)}</time>
           </div>
-          <h3>{a.titre}</h3>
-          <p>{a.extrait}</p>
-          <a href="#" class="actu-link">Lire la suite →</a>
+          <h3 class="actu-item__title">{a.titre}</h3>
+          <p class="actu-item__excerpt">{a.extrait}</p>
+          <a href="#" class="actu-item__link">
+            Lire la suite
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </article>
       ))}
     </div>
+
   </div>
 </section>
+
 <style>
-  .actu-section { background: var(--white); }
-  .section-title { font-size: clamp(28px, 3vw, 42px); text-align: center; margin-bottom: var(--space-sm); }
-  .actu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-top: var(--space-2xl); }
-  .actu-card { background: var(--cream); border-radius: var(--radius-lg); padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
-  .actu-card__meta { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
-  .actu-card__meta time { font-size: 12px; color: var(--text-muted); }
-  .actu-card h3 { font-size: 18px; font-weight: 700; line-height: 1.3; }
-  .actu-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; flex: 1; }
-  .actu-link { font-size: 13px; font-weight: 600; color: var(--blue); }
-  .actu-link:hover { opacity: 0.75; }
-  .actu-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .actu-card:hover { box-shadow: var(--shadow-sm); }
+  .actu {
+    padding: var(--space-3xl) 0;
+    background: var(--white);
+  }
+
+  /* ── Header ── */
+  .actu-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border);
+  }
+  .actu-header__left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .actu-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  .actu-title {
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+  }
+  .actu-all {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: color .2s;
+    padding-bottom: 2px;
+    white-space: nowrap;
+  }
+  .actu-all:hover { color: var(--blue); }
+
+  /* ── Grille ── */
+  .actu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  /* ── Article ── */
+  .actu-item {
+    padding: 0 var(--space-xl) 0 0;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .actu-item:first-child { padding-left: 0; }
+  .actu-item:last-child  { border-right: none; padding-right: 0; padding-left: var(--space-xl); }
+  .actu-item:nth-child(2) { padding-left: var(--space-xl); }
+
+  .actu-item__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  .actu-item__date {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .actu-item__title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .actu-item__excerpt {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .actu-item__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    transition: gap .2s;
+    align-self: flex-start;
+  }
+  .actu-item__link:hover { gap: 10px; }
+  .actu-item__link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 2px; }
 </style>
