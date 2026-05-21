@@ -1,0 +1,37 @@
+---
+import AdminLayout from '../../../components/admin/AdminLayout.astro';
+import beneficiaires from '../../../data/beneficiaires-epicerie.json';
+---
+<AdminLayout title="Bénéficiaires épicerie" pole="epicerie" section="beneficiaires">
+  <div class="page-header">
+    <h1 class="page-title">Bénéficiaires épicerie</h1>
+    <div class="page-actions">
+      <select class="filter-select"><option>Tous les statuts</option><option>Actif</option><option>En attente</option><option>Suspendu</option></select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Nom</th><th>Quota/mois</th><th>Passages ce mois</th><th>Prochain RDV</th><th>Statut</th></tr></thead>
+      <tbody>
+        {beneficiaires.map(b => (
+          <tr>
+            <td><strong>{b.prenom} {b.nom}</strong></td>
+            <td>{b.quota_mensuel} passage{b.quota_mensuel > 1 ? 's' : ''}</td>
+            <td>
+              <div class="quota-bar-wrap">
+                <div class="quota-bar" style={`width: ${Math.min((b.passages_ce_mois / b.quota_mensuel) * 100, 100)}%;`}></div>
+              </div>
+              <span style="font-size:12px;color:var(--text-muted);">{b.passages_ce_mois}/{b.quota_mensuel}</span>
+            </td>
+            <td>{b.prochain_rdv ? new Date(b.prochain_rdv + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '—'}</td>
+            <td><span class={`badge-status ${b.statut === 'Actif' ? 'badge-green' : b.statut === 'Suspendu' ? 'badge-red' : 'badge-gold'}`}>{b.statut}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>
+<style is:global>
+  .quota-bar-wrap { height: 4px; background: var(--border); border-radius: 9999px; width: 80px; margin-bottom: 3px; overflow: hidden; }
+  .quota-bar { height: 100%; background: var(--gold); border-radius: 9999px; }
+</style>

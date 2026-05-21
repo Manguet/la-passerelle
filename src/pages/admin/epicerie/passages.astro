@@ -1,0 +1,35 @@
+---
+import AdminLayout from '../../../components/admin/AdminLayout.astro';
+import passages from '../../../data/passages-epicerie.json';
+---
+<AdminLayout title="Passages" pole="epicerie" section="passages">
+  <div class="page-header">
+    <h1 class="page-title">Passages épicerie</h1>
+    <div class="page-actions">
+      <select class="filter-select">
+        <option>Mai 2026</option>
+        <option>Avril 2026</option>
+        <option>Mars 2026</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Bénéficiaire</th><th>Produits emportés</th><th>Valeur est.</th><th>Bénévole</th></tr></thead>
+      <tbody>
+        {passages.map(p => (
+          <tr>
+            <td>{new Date(p.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+            <td><strong>{p.prenom} {p.nom}</strong></td>
+            <td class="produits-cell">{p.produits.map((pr: any) => `${pr.nom} (${pr.quantite} ${pr.unite})`).join(', ')}</td>
+            <td>{p.valeur_estimee.toFixed(2)} €</td>
+            <td>{p.benevole}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>
+<style is:global>
+  .produits-cell { font-size: 12px; color: var(--text-muted); max-width: 280px; }
+</style>

@@ -1,0 +1,49 @@
+---
+import AdminLayout from '../../../components/admin/AdminLayout.astro';
+import produits from '../../../data/produits-epicerie.json';
+
+const categories = [...new Set(produits.map(p => p.categorie))];
+---
+<AdminLayout title="Stock" pole="epicerie" section="stock">
+  <div class="page-header">
+    <h1 class="page-title">Gestion du stock</h1>
+    <div class="page-actions">
+      <select class="filter-select">
+        <option>Toutes les catégories</option>
+        {categories.map(c => <option>{c}</option>)}
+      </select>
+    </div>
+  </div>
+  <div class="stock-grid">
+    {produits.map(p => {
+      const isAlert = p.quantite < p.seuil_alerte;
+      return (
+        <div class={`stock-card ${isAlert ? 'stock-card--alert' : ''}`}>
+          <div class="stock-card__cat">{p.categorie}</div>
+          <div class="stock-card__name">{p.nom}</div>
+          <div class="stock-card__qty">
+            <span class="qty-val">{p.quantite}</span>
+            <span class="qty-unit">{p.unite}</span>
+          </div>
+          <div class="stock-progress">
+            <div class="stock-bar" style={`width: ${Math.min(p.quantite / (p.seuil_alerte * 2) * 100, 100)}%; background: ${isAlert ? '#DC2626' : '#2D8A4E'};`}></div>
+          </div>
+          {isAlert && <span class="alert-tag">Rupture proche — seuil : {p.seuil_alerte} {p.unite}</span>}
+        </div>
+      );
+    })}
+  </div>
+</AdminLayout>
+<style is:global>
+  .stock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stock-card { background: var(--white); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
+  .stock-card--alert { border: 1.5px solid #DC2626; background: #FEF9F9; }
+  .stock-card__cat { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--gold); letter-spacing: .06em; margin-bottom: 6px; }
+  .stock-card__name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .stock-card__qty { display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px; }
+  .qty-val { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--text); line-height: 1; }
+  .qty-unit { font-size: 12px; color: var(--text-muted); }
+  .stock-progress { height: 4px; background: var(--border); border-radius: 9999px; overflow: hidden; margin-bottom: 8px; }
+  .stock-bar { height: 100%; border-radius: 9999px; }
+  .alert-tag { font-size: 10px; color: #DC2626; font-weight: 600; }
+</style>

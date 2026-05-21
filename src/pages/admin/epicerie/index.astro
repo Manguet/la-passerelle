@@ -1,0 +1,58 @@
+---
+import AdminLayout from '../../../components/admin/AdminLayout.astro';
+import produits from '../../../data/produits-epicerie.json';
+import passages from '../../../data/passages-epicerie.json';
+import beneficiaires from '../../../data/beneficiaires-epicerie.json';
+
+const alertes = produits.filter(p => p.quantite < p.seuil_alerte);
+const actifs = beneficiaires.filter(b => b.statut === 'Actif').length;
+const passagesMois = passages.filter(p => p.date.startsWith('2026-05')).length;
+---
+<AdminLayout title="Épicerie" pole="epicerie" section="dashboard">
+  <h1 class="page-title">Épicerie sociale</h1>
+  <div class="kpi-row">
+    <div class="kpi-card"><div class="kpi-val">{actifs}</div><div class="kpi-lbl">Bénéficiaires actifs</div></div>
+    <div class="kpi-card"><div class="kpi-val">{passagesMois}</div><div class="kpi-lbl">Passages ce mois</div></div>
+    <div class="kpi-card"><div class="kpi-val">{produits.length}</div><div class="kpi-lbl">Références en stock</div></div>
+    <div class="kpi-card" style="border-left-color: #DC2626;"><div class="kpi-val" style="color:#DC2626;">{alertes.length}</div><div class="kpi-lbl">Alertes rupture</div></div>
+  </div>
+  {alertes.length > 0 && (
+    <div class="dash-block">
+      <h2>Alertes stock</h2>
+      <div class="alerts-list">
+        {alertes.map(p => (
+          <div class="alert-row">
+            <span class="alert-badge">Rupture proche</span>
+            <strong>{p.nom}</strong>
+            <span>{p.quantite} {p.unite} / seuil : {p.seuil_alerte}</span>
+            <a href="/admin/epicerie/stock" class="alert-link">Gérer →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+  <div class="dash-block">
+    <h2>Derniers passages</h2>
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Bénéficiaire</th><th>Bénévole</th><th>Valeur estimée</th></tr></thead>
+      <tbody>
+        {passages.slice(-5).reverse().map(p => (
+          <tr>
+            <td>{new Date(p.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</td>
+            <td>{p.prenom} {p.nom}</td>
+            <td>{p.benevole}</td>
+            <td>{p.valeur_estimee.toFixed(2)} €</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>
+<style is:global>
+  .alerts-list { display: flex; flex-direction: column; gap: 10px; }
+  .alert-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #FEE2E2; border-radius: var(--radius-sm); }
+  .alert-badge { background: #991B1B; color: #fff; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-full); white-space: nowrap; }
+  .alert-row strong { font-size: 14px; flex: 1; }
+  .alert-row span { font-size: 13px; color: #7F1D1D; }
+  .alert-link { font-size: 12px; font-weight: 600; color: #991B1B; white-space: nowrap; }
+</style>
