@@ -21,10 +21,10 @@ const poleColors: Record<string, string> = { social: 'var(--blue)', epicerie: 'v
   <section class="section--sm"><div class="container">
     <div class="agenda-filters">
       <span class="filter-label">Filtrer :</span>
-      <button class="filter-btn filter-btn--active" data-pole="all">Tous</button>
-      <button class="filter-btn" data-pole="social">Suivi social</button>
-      <button class="filter-btn" data-pole="epicerie">Épicerie</button>
-      <button class="filter-btn" data-pole="sorties">Sorties</button>
+      <button type="button" class="filter-btn filter-btn--active" data-pole="all">Tous</button>
+      <button type="button" class="filter-btn" data-pole="social">Suivi social</button>
+      <button type="button" class="filter-btn" data-pole="epicerie">Épicerie</button>
+      <button type="button" class="filter-btn" data-pole="sorties">Sorties</button>
     </div>
     <div class="timeline" id="timeline">
       {dates.map(date => (
