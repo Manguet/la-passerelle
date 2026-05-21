@@ -7,13 +7,18 @@ import EpicerieCta from '../components/home/EpicerieCta.astro';
 import Donateurs from '../components/home/Donateurs.astro';
 import Equipe from '../components/home/Equipe.astro';
 import Partenaires from '../components/home/Partenaires.astro';
+import SectionDivider from '../components/ui/SectionDivider.astro';
 ---
 <Layout title="Accueil" description="La Passerelle — Espace de vie sociale, Blanquefort.">
   <Hero />
   <ThreePoles />
+  <SectionDivider />
   <Actualites />
+  <SectionDivider />
   <Equipe />
+  <SectionDivider />
   <Donateurs />
+  <SectionDivider />
   <Partenaires />
   <EpicerieCta />
 </Layout>
