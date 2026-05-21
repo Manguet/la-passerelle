@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SvgIcon from '../components/ui/SvgIcon.astro';
+import PoleTag from '../components/ui/PoleTag.astro';
+import activites from '../data/activites.json';
+const social   = activites.filter(a => a.pole === 'social');
+const epicerie = activites.filter(a => a.pole === 'epicerie');
+const sorties  = activites.filter(a => a.pole === 'sorties');
+---
+<Layout title="Nos actions">
+  <section class="page-hero">
+    <div class="container">
+      <h1>Nos actions</h1>
+      <p>La Passerelle agit sur trois axes complémentaires pour accompagner chaque habitant.</p>
+    </div>
+  </section>
+
+  <!-- Section Suivi social -->
+  <section class="pole-section" id="social">
+    <div class="container pole-grid">
+      <div class="pole-text">
+        <PoleTag pole="social" />
+        <h2>Suivi social</h2>
+        <p>Nos bénévoles formés accompagnent les personnes en situation de vulnérabilité dans leurs démarches : accès aux droits, aide administrative, orientation.</p>
+        <ul class="pole-features">
+          <li><SvgIcon name="check" size={16} /><span>Permanences lundi et jeudi matin</span></li>
+          <li><SvgIcon name="check" size={16} /><span>Accompagnement aux démarches numériques</span></li>
+          <li><SvgIcon name="check" size={16} /><span>Ateliers de français langue étrangère (FLE)</span></li>
+          <li><SvgIcon name="check" size={16} /><span>Groupes de parole mensuels</span></li>
+        </ul>
+      </div>
+      <div class="pole-activities">
+        <h3>Activités</h3>
+        {social.map(a => (
+          <div class="activity-item">
+            <div class="ai-header"><strong>{a.titre}</strong><span>{a.recurrence}</span></div>
+            <p>{a.description}</p>
+            <span class="ai-lieu"><SvgIcon name="pin" size={13} />{a.lieu}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Épicerie -->
+  <section class="pole-section pole-section--alt" id="epicerie">
+    <div class="container pole-grid pole-grid--rev">
+      <div class="pole-activities">
+        <h3>Activités</h3>
+        {epicerie.map(a => (
+          <div class="activity-item activity-item--gold">
+            <div class="ai-header"><strong>{a.titre}</strong><span>{a.recurrence}</span></div>
+            <p>{a.description}</p>
+            <span class="ai-lieu"><SvgIcon name="pin" size={13} />{a.lieu}</span>
+          </div>
+        ))}
+      </div>
+      <div class="pole-text">
+        <PoleTag pole="epicerie" />
+        <h2>Épicerie sociale</h2>
+        <p>Accès à une alimentation équilibrée à tarif solidaire. Produits frais, épicerie sèche et hygiène sur rendez-vous, sous conditions de ressources.</p>
+        <ul class="pole-features pole-features--gold">
+          <li><SvgIcon name="check" size={16} /><span>Produits frais livrés chaque semaine</span></li>
+          <li><SvgIcon name="check" size={16} /><span>Quota adapté à la composition du foyer</span></li>
+          <li><SvgIcon name="check" size={16} /><span>Accès sur rendez-vous, confidentiel</span></li>
+        </ul>
+        <a href="/epicerie" class="pole-cta pole-cta--gold">En savoir plus →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Sorties -->
+  <section class="pole-section" id="sorties">
+    <div class="container pole-grid">
+      <div class="pole-text">
+        <PoleTag pole="sorties" />
+        <h2>Sorties pédagogiques</h2>
+        <p>18 sorties par an pour rompre l'isolement et créer du lien. Tarification solidaire accessible à tous les budgets, transport organisé depuis Blanquefort.</p>
+        <ul class="pole-features pole-features--green">
+          <li><SvgIcon name="check" size={16} /><span>Sorties en famille : plage, châteaux, musées</span></li>
+          <li><SvgIcon name="check" size={16} /><span>Tarif solidaire de 2 à 6 €</span></li>
+          <li><SvgIcon name="check" size={16} /><span>Transport organisé depuis Blanquefort</span></li>
+        </ul>
+      </div>
+      <div class="pole-activities">
+        <h3>Activités</h3>
+        {sorties.map(a => (
+          <div class="activity-item activity-item--green">
+            <div class="ai-header"><strong>{a.titre}</strong><span>{a.recurrence}</span></div>
+            <p>{a.description}</p>
+            <span class="ai-lieu"><SvgIcon name="pin" size={13} />{a.lieu}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-3xl); }
+  .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
+  .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); max-width: 560px; }
+  .pole-section { padding: var(--space-3xl) 0; }
+  .pole-section--alt { background: var(--white); }
+  .pole-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: start; }
+  .pole-grid--rev { direction: rtl; }
+  .pole-grid--rev > * { direction: ltr; }
+  .pole-text h2 { font-size: clamp(28px, 3vw, 42px); margin: var(--space-md) 0; }
+  .pole-text p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: var(--space-lg); }
+  .pole-features { list-style: none; display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+  .pole-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-muted); }
+  .pole-features li svg { color: var(--blue); flex-shrink: 0; margin-top: 2px; }
+  .pole-features--gold li svg { color: var(--gold); }
+  .pole-features--green li svg { color: var(--green); }
+  .pole-cta { display: inline-block; padding: 10px 22px; border-radius: var(--radius-full); font-weight: 600; font-size: 13px; }
+  .pole-cta--gold { background: var(--gold-l); color: #92400E; }
+  .pole-activities h3 { font-size: 20px; margin-bottom: var(--space-lg); }
+  .activity-item { background: var(--cream); border-radius: var(--radius); padding: var(--space-md); margin-bottom: var(--space-sm); border-left: 3px solid var(--blue); }
+  .activity-item--gold { border-left-color: var(--gold); }
+  .activity-item--green { border-left-color: var(--green); }
+  .ai-header { display: flex; justify-content: space-between; gap: var(--space-sm); margin-bottom: 4px; }
+  .ai-header strong { font-size: 14px; }
+  .ai-header span { font-size: 11px; color: var(--text-muted); }
+  .activity-item p { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 6px; }
+  .ai-lieu { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+</style>

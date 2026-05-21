@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PoleTag from '../components/ui/PoleTag.astro';
+import SvgIcon from '../components/ui/SvgIcon.astro';
+import agenda from '../data/agenda.json';
+
+const byDate: Record<string, typeof agenda> = {};
+for (const evt of agenda) {
+  if (!byDate[evt.date]) byDate[evt.date] = [];
+  byDate[evt.date].push(evt);
+}
+const dates = Object.keys(byDate).sort();
+
+function formatDateLong(iso: string) {
+  return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+const poleColors: Record<string, string> = { social: 'var(--blue)', epicerie: 'var(--gold)', sorties: 'var(--green)' };
+---
+<Layout title="Agenda">
+  <section class="page-hero"><div class="container"><h1>Agenda</h1><p>Activités, ateliers et permanences organisés par La Passerelle.</p></div></section>
+  <section class="section--sm"><div class="container">
+    <div class="agenda-filters">
+      <span class="filter-label">Filtrer :</span>
+      <button class="filter-btn filter-btn--active" data-pole="all">Tous</button>
+      <button class="filter-btn" data-pole="social">Suivi social</button>
+      <button class="filter-btn" data-pole="epicerie">Épicerie</button>
+      <button class="filter-btn" data-pole="sorties">Sorties</button>
+    </div>
+    <div class="timeline" id="timeline">
+      {dates.map(date => (
+        <div class="timeline-day" data-date={date}>
+          <div class="timeline-date"><span>{formatDateLong(date)}</span></div>
+          <div class="timeline-events">
+            {byDate[date].map(evt => (
+              <div class="timeline-event" data-pole={evt.pole} style={`border-left-color: ${poleColors[evt.pole]};`}>
+                <div class="event-header"><strong>{evt.titre}</strong><PoleTag pole={evt.pole as any} /></div>
+                <div class="event-meta">
+                  <span><SvgIcon name="clock" size={13} />{evt.heure_debut} – {evt.heure_fin}</span>
+                  <span><SvgIcon name="pin" size={13} />{evt.lieu}</span>
+                </div>
+                <p>{evt.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div></section>
+</Layout>
+<style>
+  .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-2xl); }
+  .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
+  .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); max-width: 560px; }
+  .agenda-filters { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-2xl); flex-wrap: wrap; }
+  .filter-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .filter-btn { padding: 6px 16px; border-radius: var(--radius-full); border: 1.5px solid var(--border); background: var(--white); color: var(--text-muted); font-size: 13px; font-weight: 500; cursor: pointer; }
+  .filter-btn--active { border-color: var(--blue); color: var(--blue); background: var(--blue-l); }
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .timeline { display: flex; flex-direction: column; gap: var(--space-lg); }
+  .timeline-day { display: grid; grid-template-columns: 180px 1fr; gap: var(--space-lg); align-items: start; }
+  .timeline-date span { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--text); text-transform: capitalize; position: sticky; top: 80px; }
+  .timeline-events { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .timeline-event { background: var(--white); border-radius: var(--radius); padding: var(--space-md); border-left: 3px solid var(--blue); box-shadow: var(--shadow-sm); }
+  .event-header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+  .event-header strong { font-size: 15px; }
+  .event-meta { display: flex; gap: var(--space-md); margin-bottom: var(--space-sm); }
+  .event-meta span { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+  .timeline-event p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+</style>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const days = document.querySelectorAll<HTMLElement>('.timeline-day');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('filter-btn--active'));
+      btn.classList.add('filter-btn--active');
+      const pole = btn.dataset.pole;
+      days.forEach(day => {
+        const evts = day.querySelectorAll<HTMLElement>('.timeline-event');
+        let visible = 0;
+        evts.forEach(evt => { const show = pole === 'all' || evt.dataset.pole === pole; evt.style.display = show ? '' : 'none'; if (show) visible++; });
+        day.style.display = visible === 0 ? 'none' : '';
+      });
+    });
+  });
+</script>
