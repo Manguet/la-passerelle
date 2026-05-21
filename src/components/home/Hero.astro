@@ -4,23 +4,20 @@
 
   <!-- Fond géométrique SVG -->
   <svg class="hero-geo" viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-    <!-- Grands arcs dorés — écho du logo -->
     <circle cx="980" cy="-60" r="420" fill="none" stroke="#D97706" stroke-width="1" opacity="0.12"/>
     <circle cx="980" cy="-60" r="320" fill="none" stroke="#D97706" stroke-width="0.8" opacity="0.08"/>
     <circle cx="980" cy="-60" r="560" fill="none" stroke="#D97706" stroke-width="0.6" opacity="0.06"/>
-    <!-- Grille de points subtile -->
     <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="rgba(255,255,255,0.06)"/>
     </pattern>
     <rect width="100%" height="100%" fill="url(#dots)"/>
-    <!-- Ligne diagonale fine -->
     <line x1="0" y1="560" x2="500" y2="0" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
     <line x1="100" y1="560" x2="600" y2="0" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
   </svg>
 
-  <!-- Halos de lumière via pseudo-éléments CSS -->
-
   <div class="container hero-inner">
+
+    <!-- Colonne gauche : texte -->
     <div class="hero-content">
       <div class="hero-label">
         <span class="hero-label__dash"></span>
@@ -31,11 +28,27 @@
         <em>ouvert à tous</em>
       </h1>
       <p class="hero-sub">La Passerelle accompagne les habitants de Blanquefort à travers le suivi social, l'épicerie solidaire et des sorties pédagogiques ouvertes à toutes et à tous.</p>
-      <div class="hero-actions">
-        <a href="/nos-actions" class="btn-primary">Découvrir nos actions</a>
-        <a href="/contact" class="btn-outline">Nous contacter</a>
+    </div>
+
+    <!-- Colonne droite : CTA -->
+    <div class="hero-cta">
+      <div class="cta-card">
+        <p class="cta-card__eyebrow">Rejoignez-nous</p>
+        <p class="cta-card__text">Découvrez nos actions ou prenez contact avec notre équipe.</p>
+        <div class="cta-card__actions">
+          <a href="/nos-actions" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Découvrir nos actions
+          </a>
+          <a href="/contact" class="btn-outline">Nous contacter</a>
+        </div>
+        <div class="cta-card__stat">
+          <span class="cta-stat-num">47</span>
+          <span class="cta-stat-label">bénévoles engagés<br/>cette année</span>
+        </div>
       </div>
     </div>
+
   </div>
 
   <!-- Bande stats en bas -->
@@ -57,8 +70,8 @@
       </div>
       <div class="stat-divider"></div>
       <div class="stat">
-        <span class="stat__num" style="color: rgba(255,255,255,.75)">47</span>
-        <span class="stat__label">bénévoles<br/>engagés</span>
+        <span class="stat__num" style="color: rgba(255,255,255,.75)">6</span>
+        <span class="stat__label">années<br/>d'engagement</span>
       </div>
     </div>
   </div>
@@ -77,7 +90,6 @@
     color: #fff;
   }
 
-  /* SVG géométrique en fond */
   .hero-geo {
     position: absolute;
     inset: 0;
@@ -86,7 +98,6 @@
     pointer-events: none;
   }
 
-  /* Halo doré droit */
   .hero::before {
     content: '';
     position: absolute;
@@ -98,8 +109,6 @@
     background: radial-gradient(circle, rgba(217,119,6,0.18) 0%, transparent 65%);
     pointer-events: none;
   }
-
-  /* Halo bleu gauche bas */
   .hero::after {
     content: '';
     position: absolute;
@@ -112,14 +121,18 @@
     pointer-events: none;
   }
 
+  /* ── Grid 2 colonnes ── */
   .hero-inner {
     position: relative;
     z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--space-2xl);
+    align-items: center;
     padding-bottom: var(--space-3xl);
-    max-width: 680px;
   }
 
-  /* Label */
+  /* ── Colonne gauche ── */
   .hero-label {
     display: inline-flex;
     align-items: center;
@@ -139,9 +152,8 @@
     flex-shrink: 0;
   }
 
-  /* Titre */
   .hero-title {
-    font-size: clamp(48px, 6vw, 80px);
+    font-size: clamp(44px, 5.5vw, 76px);
     font-weight: 700;
     color: #fff;
     line-height: .95;
@@ -153,40 +165,113 @@
     font-style: italic;
   }
 
-  /* Sous-titre */
   .hero-sub {
     font-size: 16px;
-    color: rgba(255,255,255,.6);
+    color: rgba(255,255,255,.55);
     line-height: 1.7;
-    margin-bottom: var(--space-xl);
-    max-width: 520px;
+    max-width: 480px;
   }
 
-  /* Boutons */
-  .hero-actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+  /* ── Colonne droite : carte CTA ── */
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .cta-card {
+    width: 100%;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-top: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 32px 28px;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .cta-card__eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .cta-card__text {
+    font-size: 14px;
+    color: rgba(255,255,255,.5);
+    line-height: 1.6;
+  }
+
+  .cta-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     background: var(--gold);
     color: var(--navy);
-    padding: 13px 30px;
+    padding: 13px 24px;
     border-radius: var(--radius-full);
     font-weight: 700;
     font-size: 14px;
     transition: background .2s, box-shadow .2s;
+    text-align: center;
   }
-  .btn-primary:hover { background: #b45309; box-shadow: 0 4px 16px rgba(217,119,6,.4); }
+  .btn-primary:hover {
+    background: #b45309;
+    box-shadow: 0 4px 20px rgba(217,119,6,.4);
+  }
+
   .btn-outline {
-    border: 1.5px solid rgba(255,255,255,.25);
-    color: rgba(255,255,255,.85);
-    padding: 12px 30px;
+    display: block;
+    text-align: center;
+    border: 1.5px solid rgba(255,255,255,.2);
+    color: rgba(255,255,255,.75);
+    padding: 12px 24px;
     border-radius: var(--radius-full);
     font-weight: 600;
     font-size: 14px;
-    transition: border-color .2s, background .2s;
+    transition: border-color .2s, background .2s, color .2s;
   }
-  .btn-outline:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.07); }
-  .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,.45);
+    background: rgba(255,255,255,.06);
+    color: #fff;
+  }
+  .btn-primary:focus-visible,
+  .btn-outline:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-  /* Bande stats */
+  /* Stat dans la carte */
+  .cta-card__stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  .cta-stat-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+  }
+  .cta-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,.4);
+    line-height: 1.5;
+  }
+
+  /* ── Bande stats ── */
   .hero-stats {
     position: relative;
     z-index: 1;
@@ -197,7 +282,6 @@
   .hero-stats-inner {
     display: flex;
     align-items: stretch;
-    gap: 0;
     padding: var(--space-lg) 0;
   }
   .stat {
@@ -214,7 +298,7 @@
   }
   .stat__label {
     font-size: 11px;
-    color: rgba(255,255,255,.38);
+    color: rgba(255,255,255,.35);
     line-height: 1.45;
   }
   .stat-divider {
