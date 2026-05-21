@@ -59,6 +59,3 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
 /* Section spacing */
 .section { padding: var(--space-3xl) 0; }
 .section--sm { padding: var(--space-2xl) 0; }
-
-/* Coller le footer à EpicerieCta sur la page d'accueil (fond identique = continuité visuelle) */
-main:has(.epicerie-cta:last-child) + .site-footer { margin-top: 0; }
