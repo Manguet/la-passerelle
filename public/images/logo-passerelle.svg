@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 66" role="img" aria-label="La Passerelle">
+  <!-- Arc jaune doré -->
+  <path d="M 8 42 Q 34 3 70 22"
+        stroke="#F7C521" stroke-width="4" fill="none"
+        stroke-linecap="round"/>
+
+  <!-- "L" grand, bleu marine -->
+  <text x="5" y="54"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="44" font-weight="700" fill="#1B3A6B">L</text>
+
+  <!-- "a" plus petit, positionné en dessous à droite du L -->
+  <text x="36" y="62"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="21" fill="#1B3A6B">a</text>
+
+  <!-- "Passerelle" en bleu medium, italic -->
+  <text x="54" y="52"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="36" font-style="italic" fill="#3A6BAF">Passerelle</text>
+
+  <!-- Tagline -->
+  <text x="56" y="63"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="9.5" fill="#7A8E9F" letter-spacing="0.4">Association à caractère social</text>
+</svg>

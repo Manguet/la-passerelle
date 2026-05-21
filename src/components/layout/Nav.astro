@@ -6,16 +6,25 @@ const links = [
   { href: '/nous-rejoindre', label: 'Nous rejoindre' },
   { href: '/contact', label: 'Contact' },
 ];
-const current = Astro.url.pathname;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string): boolean {
+  const normalized = href.replace(/\/$/, '');
+  return current === normalized || current.startsWith(normalized + '/');
+}
 ---
 <nav class="site-nav">
   <div class="nav-inner container">
     <a href="/" class="nav-logo">
-      <img src="/images/logo-passerelle.jpg" alt="La Passerelle" height="56" />
+      <img src="/images/logo-passerelle.svg" alt="La Passerelle" height="62" />
     </a>
     <ul class="nav-links">
       {links.map(l => (
-        <li><a href={l.href} class={current === l.href ? 'active' : ''}>{l.label}</a></li>
+        <li>
+          <a href={l.href} class={isActive(l.href) ? 'active' : ''}>
+            {l.label}
+          </a>
+        </li>
       ))}
     </ul>
     <a href="/nous-rejoindre" class="nav-cta">Devenir bénévole</a>
@@ -30,35 +39,97 @@ const current = Astro.url.pathname;
     background: var(--white);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
+    transition: box-shadow .2s;
   }
+  .site-nav.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+
   .nav-inner {
     display: flex;
     align-items: center;
     gap: var(--space-xl);
-    height: 72px;
+    height: 80px;
   }
-  .nav-logo img { height: 56px; width: auto; object-fit: contain; }
+
+  /* Logo */
+  .nav-logo { display: flex; align-items: center; flex-shrink: 0; }
+  .nav-logo img {
+    height: 62px;
+    width: auto;
+    object-fit: contain;
+    transition: opacity .2s;
+  }
+  .nav-logo:hover img { opacity: .8; }
+
+  /* Liens */
   .nav-links {
     display: flex;
     list-style: none;
-    gap: var(--space-lg);
+    gap: 4px;
     margin: 0;
     flex: 1;
   }
   .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
     font-size: 14px;
     font-weight: 500;
     color: var(--text-muted);
-    transition: color .15s;
+    border-radius: var(--radius-sm);
+    position: relative;
+    transition: color .2s;
   }
-  .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+  /* Underline animé */
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .25s cubic-bezier(.4, 0, .2, 1);
+  }
+  .nav-links a:hover {
+    color: var(--text);
+  }
+  .nav-links a:hover::after {
+    transform: scaleX(.5);
+  }
+  .nav-links a.active {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .nav-links a.active::after {
+    transform: scaleX(1);
+  }
+
+  /* CTA */
   .nav-cta {
     background: var(--blue);
     color: #fff;
-    padding: 8px 18px;
+    padding: 8px 20px;
     border-radius: var(--radius-full);
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
+    transition: background .2s, transform .15s;
+    flex-shrink: 0;
   }
+  .nav-cta:hover { background: #1545b8; transform: translateY(-1px); }
+  .nav-cta:active { transform: translateY(0); }
+  .nav-cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 </style>
+
+<script>
+  // Ombre renforcée au scroll
+  const nav = document.querySelector('.site-nav');
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>
