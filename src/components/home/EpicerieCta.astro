@@ -1,32 +1,119 @@
 ---
 ---
 <section class="epicerie-cta">
-  <svg class="epicerie-cta__arc" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M -20 200 A 220 220 0 0 1 420 200" fill="none" stroke="#D97706" stroke-width="2" opacity="0.2"/>
+
+  <!-- Même fond géométrique que le hero -->
+  <svg class="cta-geo" viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <circle cx="220" cy="400" r="380" fill="none" stroke="#D97706" stroke-width="1" opacity="0.1"/>
+    <circle cx="220" cy="400" r="280" fill="none" stroke="#D97706" stroke-width="0.7" opacity="0.07"/>
+    <pattern id="dots-cta" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="rgba(255,255,255,0.05)"/>
+    </pattern>
+    <rect width="100%" height="100%" fill="url(#dots-cta)"/>
   </svg>
-  <div class="container epicerie-cta__inner">
-    <div>
-      <span class="epicerie-cta__label">Épicerie sociale</span>
+
+  <div class="cta-inner">
+    <div class="cta-text">
+      <span class="cta-overline">Épicerie sociale</span>
       <h2>Vous avez besoin<br/>de l'épicerie sociale&nbsp;?</h2>
       <p>L'épicerie La Passerelle propose des produits alimentaires et d'hygiène à tarif solidaire. Sous conditions de ressources, sur rendez-vous.</p>
     </div>
-    <div class="epicerie-cta__actions">
+    <div class="cta-actions">
       <a href="/epicerie" class="btn-gold">En savoir plus</a>
       <a href="/contact" class="btn-ghost">Nous contacter</a>
     </div>
   </div>
+
 </section>
+
 <style>
-  .epicerie-cta { position: relative; background: var(--navy); overflow: hidden; padding: var(--space-3xl) 0; }
-  .epicerie-cta__arc { position: absolute; bottom: -30px; right: -40px; width: 400px; pointer-events: none; }
-  .epicerie-cta__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xl); }
-  .epicerie-cta__label { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: var(--space-md); }
-  .epicerie-cta h2 { font-size: clamp(28px, 3vw, 42px); color: #fff; font-weight: 700; line-height: 1.15; margin-bottom: var(--space-md); }
-  .epicerie-cta p { font-size: 15px; color: rgba(255,255,255,.65); line-height: 1.7; max-width: 480px; }
-  .epicerie-cta__actions { display: flex; flex-direction: column; gap: var(--space-sm); flex-shrink: 0; }
-  .btn-gold { background: var(--gold); color: var(--navy); padding: 12px 28px; border-radius: var(--radius-full); font-weight: 700; font-size: 14px; white-space: nowrap; }
-  .btn-ghost { border: 1.5px solid rgba(255,255,255,.3); color: rgba(255,255,255,.8); padding: 10px 28px; border-radius: var(--radius-full); font-size: 14px; white-space: nowrap; }
-  .btn-gold:hover { background: #b45309; }
-  .btn-ghost:hover { background: rgba(255,255,255,.08); }
-  .btn-gold:focus-visible, .btn-ghost:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .epicerie-cta {
+    position: relative;
+    background:
+      radial-gradient(ellipse 50% 120% at 10% 50%, rgba(217,119,6,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 80% at 90% 0%, rgba(26,86,219,0.2) 0%, transparent 60%),
+      #0C1F3F;
+    overflow: hidden;
+    padding: var(--space-3xl) 0;
+  }
+
+  .cta-geo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xl);
+  }
+
+  .cta-overline {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-md);
+  }
+
+  .cta-text h2 {
+    font-size: clamp(28px, 3vw, 44px);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: var(--space-md);
+  }
+
+  .cta-text p {
+    font-size: 15px;
+    color: rgba(255,255,255,.55);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    flex-shrink: 0;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #fff;
+    padding: 13px 30px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    text-align: center;
+    transition: background .2s, box-shadow .2s;
+  }
+  .btn-gold:hover { background: #b45309; box-shadow: 0 4px 16px rgba(217,119,6,.4); }
+
+  .btn-ghost {
+    border: 1.5px solid rgba(255,255,255,.2);
+    color: rgba(255,255,255,.75);
+    padding: 12px 30px;
+    border-radius: var(--radius-full);
+    font-size: 14px;
+    white-space: nowrap;
+    text-align: center;
+    transition: border-color .2s, background .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.06); color: #fff; }
+
+  .btn-gold:focus-visible, .btn-ghost:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 </style>
