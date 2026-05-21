@@ -1,0 +1,32 @@
+---
+import SvgIcon from './SvgIcon.astro';
+interface Props {
+  pole: 'social' | 'epicerie' | 'sorties';
+}
+const { pole } = Astro.props;
+const config = {
+  social:   { label: 'Suivi social',         icon: 'users',  cls: 'tag--social'   },
+  epicerie: { label: 'Épicerie',              icon: 'basket', cls: 'tag--epicerie' },
+  sorties:  { label: 'Sorties pédagogiques', icon: 'bus',    cls: 'tag--sorties'  },
+};
+const c = config[pole];
+---
+<span class={`pole-tag ${c.cls}`}>
+  <SvgIcon name={c.icon} size={13} />
+  {c.label}
+</span>
+
+<style>
+  .pole-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+  }
+  .tag--social   { background: var(--blue-l);  color: var(--blue);  }
+  .tag--epicerie { background: var(--gold-l);  color: #92400E; }
+  .tag--sorties  { background: var(--green-l); color: #166534; }
+</style>

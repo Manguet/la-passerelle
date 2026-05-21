@@ -1,0 +1,42 @@
+---
+interface Props {
+  value: string;
+  label: string;
+  pole?: 'social' | 'epicerie' | 'sorties' | 'neutral';
+}
+const { value, label, pole = 'neutral' } = Astro.props;
+---
+<div class={`stat-card stat-card--${pole}`}>
+  <div class="stat-card__value">{value}</div>
+  <div class="stat-card__label">{label}</div>
+</div>
+
+<style>
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl) var(--space-lg);
+    box-shadow: var(--shadow-sm);
+    border-bottom: 4px solid var(--border);
+    text-align: center;
+  }
+  .stat-card--social   { border-bottom-color: var(--blue); }
+  .stat-card--epicerie { border-bottom-color: var(--gold); }
+  .stat-card--sorties  { border-bottom-color: var(--green); }
+  .stat-card--neutral  { border-bottom-color: var(--navy); }
+
+  .stat-card__value {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: var(--space-sm);
+  }
+  .stat-card__label {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    white-space: pre-line;
+  }
+</style>

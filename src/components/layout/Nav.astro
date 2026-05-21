@@ -1,0 +1,64 @@
+---
+const links = [
+  { href: '/nos-actions', label: 'Nos actions' },
+  { href: '/epicerie', label: 'Épicerie sociale' },
+  { href: '/agenda', label: 'Agenda' },
+  { href: '/nous-rejoindre', label: 'Nous rejoindre' },
+  { href: '/contact', label: 'Contact' },
+];
+const current = Astro.url.pathname;
+---
+<nav class="site-nav">
+  <div class="nav-inner container">
+    <a href="/" class="nav-logo">
+      <img src="/images/logo-passerelle.jpg" alt="La Passerelle" height="40" />
+    </a>
+    <ul class="nav-links">
+      {links.map(l => (
+        <li><a href={l.href} class={current === l.href ? 'active' : ''}>{l.label}</a></li>
+      ))}
+    </ul>
+    <a href="/nous-rejoindre" class="nav-cta">Devenir bénévole</a>
+  </div>
+</nav>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 300;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    height: 64px;
+  }
+  .nav-logo img { height: 40px; width: auto; object-fit: contain; }
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: var(--space-lg);
+    margin: 0;
+    flex: 1;
+  }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color .15s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>
