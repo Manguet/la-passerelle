@@ -1,11 +1,11 @@
 ---
 const membres = [
   { prenom: 'Jean-Pierre', nom: 'Faure', role: 'Président', initiale: 'JF', color: '#0C1F3F' },
-  { prenom: 'Amandine', nom: 'Leclair', role: 'Secrétaire', initiale: 'AL', color: '#1A56DB' },
-  { prenom: 'Thomas', nom: 'Berger', role: 'Trésorier', initiale: 'TB', color: '#D97706' },
-  { prenom: 'Sophie', nom: 'Martineau', role: 'Coordinatrice sociale', initiale: 'SM', color: '#1A56DB' },
-  { prenom: 'Marc', nom: 'Delacroix', role: 'Responsable épicerie', initiale: 'MD', color: '#D97706' },
-  { prenom: 'Isabelle', nom: 'Renaud', role: 'Animatrice sorties', initiale: 'IR', color: '#2D8A4E' },
+  { prenom: 'Amandine', nom: 'Leclair', role: 'Secrétaire', initiale: 'AL', color: '#1B3A6B' },
+  { prenom: 'Thomas', nom: 'Berger', role: 'Trésorier', initiale: 'TB', color: '#0C1F3F' },
+  { prenom: 'Sophie', nom: 'Martineau', role: 'Coordinatrice sociale', initiale: 'SM', color: '#1B3A6B' },
+  { prenom: 'Marc', nom: 'Delacroix', role: 'Responsable épicerie', initiale: 'MD', color: '#253D6B' },
+  { prenom: 'Isabelle', nom: 'Renaud', role: 'Animatrice sorties', initiale: 'IR', color: '#0C1F3F' },
 ];
 ---
 
@@ -65,7 +65,7 @@ const membres = [
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--gold);
     margin-bottom: var(--space-md);
   }
 
@@ -75,7 +75,7 @@ const membres = [
     line-height: 1.1;
     margin-bottom: var(--space-lg);
   }
-  .equipe-title em { color: var(--blue); font-style: italic; }
+  .equipe-title em { color: var(--gold); font-style: italic; }
 
   .equipe-sub {
     font-size: 14px;
@@ -92,15 +92,15 @@ const membres = [
     font-size: 18px;
     font-weight: 600;
     font-style: italic;
-    color: var(--blue);
-    border-bottom: 1px solid var(--blue);
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
     padding-bottom: 2px;
     transition: gap .25s, color .2s, border-color .2s;
   }
   .equipe-link svg { flex-shrink: 0; transition: transform .25s; }
-  .equipe-link:hover { color: #1340a8; border-color: #1340a8; gap: 16px; }
+  .equipe-link:hover { color: #b45309; border-color: #b45309; gap: 16px; }
   .equipe-link:hover svg { transform: translateX(4px); }
-  .equipe-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
+  .equipe-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
 
   /* ── Grille ── */
   .equipe-grid {

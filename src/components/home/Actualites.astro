@@ -2,7 +2,6 @@
 import actualites from '../../data/actualites.json';
 const shown = actualites.slice(0, 3);
 const poleLabel: Record<string, string> = { social: 'Suivi social', epicerie: 'Épicerie', sorties: 'Sorties' };
-const poleColor: Record<string, string> = { social: 'var(--blue)', epicerie: 'var(--gold)', sorties: 'var(--green)' };
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
@@ -22,7 +21,7 @@ function formatDate(iso: string) {
       {shown.map((a, i) => (
         <article class="actu-item" data-index={i}>
           <div class="actu-item__top">
-            <span class="actu-pole" style={`color: ${poleColor[a.pole]}`}>{poleLabel[a.pole]}</span>
+            <span class="actu-pole">{poleLabel[a.pole]}</span>
             <time datetime={a.date} class="actu-item__date">{formatDate(a.date)}</time>
           </div>
           <h3 class="actu-item__title">{a.titre}</h3>
@@ -63,7 +62,7 @@ function formatDate(iso: string) {
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--gold);
   }
   .actu-title {
     font-size: clamp(28px, 3vw, 42px);
@@ -79,7 +78,7 @@ function formatDate(iso: string) {
     padding-bottom: 2px;
     white-space: nowrap;
   }
-  .actu-all:hover { color: var(--blue); }
+  .actu-all:hover { color: var(--gold); }
 
   /* ── Grille ── */
   .actu-grid {
@@ -111,6 +110,7 @@ function formatDate(iso: string) {
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
+    color: var(--text-muted);
   }
   .actu-item__date {
     font-size: 12px;
@@ -138,10 +138,10 @@ function formatDate(iso: string) {
     gap: 6px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--blue);
+    color: var(--gold);
     transition: gap .2s;
     align-self: flex-start;
   }
   .actu-item__link:hover { gap: 10px; }
-  .actu-item__link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 2px; }
+  .actu-item__link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 </style>
