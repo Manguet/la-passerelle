@@ -90,7 +90,6 @@ const poles = [
   .poles-list {
     display: flex;
     flex-direction: column;
-    border-top: 1px solid var(--border);
   }
 
   .pole-row {
@@ -171,6 +170,8 @@ const poles = [
     transform: translateX(6px);
     color: var(--pole);
   }
+
+  .pole-row:last-child { border-bottom: none; }
 
   .pole-row:focus-visible {
     outline: 2px solid var(--pole);
