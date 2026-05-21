@@ -1,0 +1,199 @@
+---
+const paliers = [
+  { montant: '10 €', label: 'Soutien de base', impact: 'Finance 2 paniers épicerie solidaire pour une famille dans le besoin.' },
+  { montant: '25 €', label: 'Contributeur', impact: 'Permet d\'organiser un atelier numérique pour 5 bénéficiaires.' },
+  { montant: '50 €', label: 'Partenaire', impact: 'Couvre le transport d\'une sortie pédagogique pour 3 enfants.' },
+  { montant: 'Libre', label: 'À votre mesure', impact: 'Tout montant est précieux et directement utilisé sur le terrain.' },
+];
+---
+
+<section class="donateurs">
+  <div class="container">
+
+    <div class="don-layout">
+
+      <!-- Colonne gauche : texte d'appel -->
+      <div class="don-text">
+        <span class="don-overline">Soutenir l'association</span>
+        <h2 class="don-title">Chaque don<br/><em>fait la différence</em></h2>
+        <p class="don-sub">La Passerelle est une association loi 1901 qui vit grâce aux dons et à l'engagement bénévole. Votre soutien finance directement nos actions auprès des habitants de Blanquefort.</p>
+
+        <div class="don-fiscal">
+          <div class="don-fiscal__picto" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div>
+            <strong>66 % déductibles des impôts</strong>
+            <p>Un don de 50 € ne vous coûte réellement que 17 €. Un reçu fiscal vous est envoyé automatiquement.</p>
+          </div>
+        </div>
+
+        <a href="/contact" class="don-cta">Faire un don →</a>
+      </div>
+
+      <!-- Colonne droite : paliers -->
+      <div class="don-paliers">
+        <p class="don-paliers__label">Choisissez votre palier</p>
+        <div class="don-list">
+          {paliers.map((p, i) => (
+            <div class="don-row">
+              <div class="don-row__left">
+                <span class="don-row__montant">{p.montant}</span>
+                <span class="don-row__tier">{p.label}</span>
+              </div>
+              <p class="don-row__impact">{p.impact}</p>
+            </div>
+          ))}
+        </div>
+        <p class="don-mention">Paiement sécurisé par virement ou chèque à l'ordre de La Passerelle.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .donateurs {
+    padding: var(--space-3xl) 0;
+    background: var(--cream);
+  }
+
+  .don-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  /* ── Colonne gauche ── */
+  .don-overline {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-md);
+  }
+
+  .don-title {
+    font-size: clamp(32px, 3vw, 48px);
+    color: var(--text);
+    line-height: 1.05;
+    margin-bottom: var(--space-lg);
+  }
+  .don-title em { color: var(--gold); font-style: italic; }
+
+  .don-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: var(--space-xl);
+  }
+
+  .don-fiscal {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    background: var(--gold-l);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-xl);
+  }
+  .don-fiscal__picto {
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .don-fiscal strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #92400E;
+    margin-bottom: 4px;
+  }
+  .don-fiscal p {
+    font-size: 13px;
+    color: #92400E;
+    line-height: 1.5;
+  }
+
+  .don-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 15px;
+    transition: background .2s, gap .2s;
+  }
+  .don-cta:hover { background: #b45309; gap: 14px; }
+  .don-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* ── Colonne droite ── */
+  .don-paliers__label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .don-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .don-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--space-lg);
+    padding: var(--space-lg) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .don-row__left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .don-row__montant {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .don-row__tier {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .don-row__impact {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding-top: 6px;
+  }
+
+  .don-mention {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: var(--space-lg);
+    opacity: .7;
+  }
+</style>
