@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PoleTag from '../components/ui/PoleTag.astro';
 import SvgIcon from '../components/ui/SvgIcon.astro';
+const poleLabel: Record<string, string> = { social: 'Suivi social', epicerie: 'Épicerie', sorties: 'Sorties' };
+const poleColor: Record<string, string> = { social: 'var(--blue)', epicerie: 'var(--gold)', sorties: 'var(--green)' };
 import agenda from '../data/agenda.json';
 
 const byDate: Record<string, typeof agenda> = {};
@@ -33,7 +34,7 @@ const poleColors: Record<string, string> = { social: 'var(--blue)', epicerie: 'v
           <div class="timeline-events">
             {byDate[date].map(evt => (
               <div class="timeline-event" data-pole={evt.pole} style={`border-left-color: ${poleColors[evt.pole]};`}>
-                <div class="event-header"><strong>{evt.titre}</strong><PoleTag pole={evt.pole as any} /></div>
+                <div class="event-header"><strong>{evt.titre}</strong><span class="evt-pole" style={`color: ${poleColor[evt.pole]}`}>{poleLabel[evt.pole]}</span></div>
                 <div class="event-meta">
                   <span><SvgIcon name="clock" size={13} />{evt.heure_debut} – {evt.heure_fin}</span>
                   <span><SvgIcon name="pin" size={13} />{evt.lieu}</span>
@@ -48,6 +49,7 @@ const poleColors: Record<string, string> = { social: 'var(--blue)', epicerie: 'v
   </div></section>
 </Layout>
 <style>
+  .evt-pole { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-2xl); }
   .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
   .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); max-width: 560px; }

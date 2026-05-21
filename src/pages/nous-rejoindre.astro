@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SvgIcon from '../components/ui/SvgIcon.astro';
-import PoleTag from '../components/ui/PoleTag.astro';
+const poleLabel: Record<string, string> = { social: 'Suivi social', epicerie: 'Épicerie', sorties: 'Sorties' };
+const poleColor: Record<string, string> = { social: 'var(--blue)', epicerie: 'var(--gold)', sorties: 'var(--green)' };
 const missions = [
   { pole: 'social', titre: 'Bénévole suivi social', desc: "Accueillez les bénéficiaires lors des permanences, aidez aux démarches administratives, participez aux ateliers. Formation assurée.", engagement: 'À partir de 2h/semaine' },
   { pole: 'epicerie', titre: 'Bénévole épicerie', desc: "Réceptionnez les dons, aidez les bénéficiaires à constituer leur panier, gérez les stocks avec notre outil.", engagement: 'À partir de 3h/semaine' },
@@ -15,7 +16,7 @@ const missions = [
     <div class="missions-grid">
       {missions.map(m => (
         <div class="mission-card">
-          <div class="mc-header"><PoleTag pole={m.pole as any} /><span class="mc-engagement">{m.engagement}</span></div>
+          <div class="mc-header"><span class="mc-pole" style={`color: ${poleColor[m.pole]}`}>{poleLabel[m.pole]}</span><span class="mc-engagement">{m.engagement}</span></div>
           <h3>{m.titre}</h3>
           <p>{m.desc}</p>
         </div>
@@ -45,6 +46,7 @@ const missions = [
   </div></section>
 </Layout>
 <style>
+  .mc-pole { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
   .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-2xl); }
   .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
   .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); max-width: 560px; }

@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SvgIcon from '../components/ui/SvgIcon.astro';
-import PoleTag from '../components/ui/PoleTag.astro';
 import activites from '../data/activites.json';
 const social   = activites.filter(a => a.pole === 'social');
 const epicerie = activites.filter(a => a.pole === 'epicerie');
@@ -19,7 +18,7 @@ const sorties  = activites.filter(a => a.pole === 'sorties');
   <section class="pole-section" id="social">
     <div class="container pole-grid">
       <div class="pole-text">
-        <PoleTag pole="social" />
+        <span class="pole-label pole-label--social">Suivi social</span>
         <h2>Suivi social</h2>
         <p>Nos bénévoles formés accompagnent les personnes en situation de vulnérabilité dans leurs démarches : accès aux droits, aide administrative, orientation.</p>
         <ul class="pole-features">
@@ -56,7 +55,7 @@ const sorties  = activites.filter(a => a.pole === 'sorties');
         ))}
       </div>
       <div class="pole-text">
-        <PoleTag pole="epicerie" />
+        <span class="pole-label pole-label--epicerie">Épicerie sociale</span>
         <h2>Épicerie sociale</h2>
         <p>Accès à une alimentation équilibrée à tarif solidaire. Produits frais, épicerie sèche et hygiène sur rendez-vous, sous conditions de ressources.</p>
         <ul class="pole-features pole-features--gold">
@@ -73,7 +72,7 @@ const sorties  = activites.filter(a => a.pole === 'sorties');
   <section class="pole-section" id="sorties">
     <div class="container pole-grid">
       <div class="pole-text">
-        <PoleTag pole="sorties" />
+        <span class="pole-label pole-label--sorties">Sorties pédagogiques</span>
         <h2>Sorties pédagogiques</h2>
         <p>18 sorties par an pour rompre l'isolement et créer du lien. Tarification solidaire accessible à tous les budgets, transport organisé depuis Blanquefort.</p>
         <ul class="pole-features pole-features--green">
@@ -97,6 +96,10 @@ const sorties  = activites.filter(a => a.pole === 'sorties');
 </Layout>
 
 <style>
+  .pole-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .pole-label--social   { color: var(--blue); }
+  .pole-label--epicerie { color: var(--gold); }
+  .pole-label--sorties  { color: var(--green); }
   .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-2xl); }
   .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
   .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); max-width: 560px; }

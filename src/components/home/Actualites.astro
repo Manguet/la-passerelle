@@ -1,7 +1,8 @@
 ---
-import PoleTag from '../ui/PoleTag.astro';
 import actualites from '../../data/actualites.json';
 const shown = actualites.slice(0, 3);
+const poleLabel: Record<string, string> = { social: 'Suivi social', epicerie: 'Épicerie', sorties: 'Sorties' };
+const poleColor: Record<string, string> = { social: 'var(--blue)', epicerie: 'var(--gold)', sorties: 'var(--green)' };
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
@@ -21,7 +22,7 @@ function formatDate(iso: string) {
       {shown.map((a, i) => (
         <article class="actu-item" data-index={i}>
           <div class="actu-item__top">
-            <PoleTag pole={a.pole as any} />
+            <span class="actu-pole" style={`color: ${poleColor[a.pole]}`}>{poleLabel[a.pole]}</span>
             <time datetime={a.date} class="actu-item__date">{formatDate(a.date)}</time>
           </div>
           <h3 class="actu-item__title">{a.titre}</h3>
@@ -104,6 +105,12 @@ function formatDate(iso: string) {
     align-items: center;
     justify-content: space-between;
     gap: var(--space-sm);
+  }
+  .actu-pole {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
   }
   .actu-item__date {
     font-size: 12px;
