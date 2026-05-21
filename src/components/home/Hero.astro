@@ -1,51 +1,226 @@
 ---
 ---
 <section class="hero">
-  <svg class="hero-arc" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M 0 300 A 300 300 0 0 1 600 300" fill="none" stroke="#D97706" stroke-width="2" opacity="0.15"/>
-    <path d="M 60 300 A 240 240 0 0 1 540 300" fill="none" stroke="#D97706" stroke-width="1.5" opacity="0.10"/>
+
+  <!-- Fond géométrique SVG -->
+  <svg class="hero-geo" viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <!-- Grands arcs dorés — écho du logo -->
+    <circle cx="980" cy="-60" r="420" fill="none" stroke="#D97706" stroke-width="1" opacity="0.12"/>
+    <circle cx="980" cy="-60" r="320" fill="none" stroke="#D97706" stroke-width="0.8" opacity="0.08"/>
+    <circle cx="980" cy="-60" r="560" fill="none" stroke="#D97706" stroke-width="0.6" opacity="0.06"/>
+    <!-- Grille de points subtile -->
+    <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="rgba(255,255,255,0.06)"/>
+    </pattern>
+    <rect width="100%" height="100%" fill="url(#dots)"/>
+    <!-- Ligne diagonale fine -->
+    <line x1="0" y1="560" x2="500" y2="0" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    <line x1="100" y1="560" x2="600" y2="0" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
   </svg>
+
+  <!-- Halos de lumière via pseudo-éléments CSS -->
+
   <div class="container hero-inner">
     <div class="hero-content">
-      <span class="hero-label">Association loi 1901 · Blanquefort, Gironde</span>
-      <h1 class="hero-title">Un espace de vie sociale<br/><em>ouvert à tous</em></h1>
+      <div class="hero-label">
+        <span class="hero-label__dash"></span>
+        Association loi 1901 · Blanquefort, Gironde
+      </div>
+      <h1 class="hero-title">
+        Un espace de vie<br/>sociale
+        <em>ouvert à tous</em>
+      </h1>
       <p class="hero-sub">La Passerelle accompagne les habitants de Blanquefort à travers le suivi social, l'épicerie solidaire et des sorties pédagogiques ouvertes à toutes et à tous.</p>
       <div class="hero-actions">
         <a href="/nos-actions" class="btn-primary">Découvrir nos actions</a>
         <a href="/contact" class="btn-outline">Nous contacter</a>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 30 280 A 140 140 0 0 1 270 280" fill="none" stroke="#D97706" stroke-width="3" opacity="0.4"/>
-        <circle cx="150" cy="120" r="50" fill="#EFF4FF" stroke="#1A56DB" stroke-width="2"/>
-        <circle cx="80" cy="210" r="35" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-        <circle cx="220" cy="210" r="35" fill="#DCFCE7" stroke="#2D8A4E" stroke-width="2"/>
-        <line x1="150" y1="170" x2="80" y2="175" stroke="#E5E7EB" stroke-width="1.5"/>
-        <line x1="150" y1="170" x2="220" y2="175" stroke="#E5E7EB" stroke-width="1.5"/>
-        <text x="150" y="115" text-anchor="middle" font-size="11" fill="#1A56DB" font-family="Instrument Sans, sans-serif">Suivi social</text>
-        <text x="150" y="130" text-anchor="middle" font-size="11" fill="#1A56DB" font-family="Instrument Sans, sans-serif">380 bénéficiaires</text>
-        <text x="80" y="208" text-anchor="middle" font-size="10" fill="#92400E" font-family="Instrument Sans, sans-serif">Épicerie</text>
-        <text x="220" y="208" text-anchor="middle" font-size="10" fill="#166534" font-family="Instrument Sans, sans-serif">Sorties</text>
-      </svg>
+  </div>
+
+  <!-- Bande stats en bas -->
+  <div class="hero-stats">
+    <div class="container hero-stats-inner">
+      <div class="stat">
+        <span class="stat__num" style="color: #93c5fd">380</span>
+        <span class="stat__label">bénéficiaires<br/>suivis socialement</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat__num" style="color: #fcd34d">240</span>
+        <span class="stat__label">familles accédant<br/>à l'épicerie</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat__num" style="color: #6ee7b7">18</span>
+        <span class="stat__label">sorties<br/>par an</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat__num" style="color: rgba(255,255,255,.75)">47</span>
+        <span class="stat__label">bénévoles<br/>engagés</span>
+      </div>
     </div>
   </div>
+
 </section>
 
 <style>
-  .hero { position: relative; background: var(--cream); overflow: hidden; padding: var(--space-3xl) 0; }
-  .hero-arc { position: absolute; bottom: -40px; right: -60px; width: 500px; pointer-events: none; }
-  .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; }
-  .hero-label { display: inline-block; font-size: 12px; font-weight: 600; color: var(--blue); letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-md); background: var(--blue-l); padding: 4px 12px; border-radius: var(--radius-full); }
-  .hero-title { font-size: clamp(36px, 4vw, 56px); font-weight: 700; color: var(--text); margin-bottom: var(--space-lg); line-height: 1.0; }
-  .hero-title em { color: var(--blue); font-style: italic; }
-  .hero-sub { font-size: 16px; color: var(--text-muted); line-height: 1.7; margin-bottom: var(--space-xl); max-width: 480px; }
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% -10%, rgba(26,86,219,0.28) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 5% 110%, rgba(45,138,78,0.15) 0%, transparent 60%),
+      #0C1F3F;
+    overflow: hidden;
+    padding: var(--space-3xl) 0 0;
+    color: #fff;
+  }
+
+  /* SVG géométrique en fond */
+  .hero-geo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Halo doré droit */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217,119,6,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* Halo bleu gauche bas */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 40px;
+    left: -100px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,86,219,0.2) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-bottom: var(--space-3xl);
+    max-width: 680px;
+  }
+
+  /* Label */
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-xl);
+  }
+  .hero-label__dash {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* Titre */
+  .hero-title {
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700;
+    color: #fff;
+    line-height: .95;
+    margin-bottom: var(--space-xl);
+  }
+  .hero-title em {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* Sous-titre */
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,.6);
+    line-height: 1.7;
+    margin-bottom: var(--space-xl);
+    max-width: 520px;
+  }
+
+  /* Boutons */
   .hero-actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
-  .btn-primary { background: var(--blue); color: #fff; padding: 12px 28px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; }
-  .btn-outline { border: 2px solid var(--blue); color: var(--blue); padding: 10px 28px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; }
-  .btn-primary:hover { background: #1545b8; }
-  .btn-outline:hover { background: var(--blue-l); }
-  .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-  .hero-visual { display: flex; justify-content: center; }
-  .hero-visual svg { width: 100%; max-width: 340px; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 13px 30px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 14px;
+    transition: background .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { background: #b45309; box-shadow: 0 4px 16px rgba(217,119,6,.4); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,.25);
+    color: rgba(255,255,255,.85);
+    padding: 12px 30px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 14px;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.07); }
+  .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* Bande stats */
+  .hero-stats {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255,255,255,.08);
+    background: rgba(0,0,0,.2);
+    backdrop-filter: blur(4px);
+  }
+  .hero-stats-inner {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-lg) 0;
+  }
+  .stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat__num {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat__label {
+    font-size: 11px;
+    color: rgba(255,255,255,.38);
+    line-height: 1.45;
+  }
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,.08);
+    margin: 0 var(--space-xl);
+    flex-shrink: 0;
+  }
 </style>
