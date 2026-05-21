@@ -15,7 +15,7 @@
     <line x1="100" y1="560" x2="600" y2="0" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
   </svg>
 
-  <div class="container hero-inner">
+  <div class="hero-inner">
 
     <!-- Colonne gauche : texte -->
     <div class="hero-content">
@@ -49,7 +49,7 @@
 
   <!-- Bande stats en bas -->
   <div class="hero-stats">
-    <div class="container hero-stats-inner">
+    <div class="hero-stats-inner">
       <div class="stat">
         <span class="stat__num" style="color: #93c5fd">380</span>
         <span class="stat__label">bénéficiaires<br/>suivis socialement</span>
@@ -124,13 +124,19 @@
   .hero-inner {
     position: relative;
     z-index: 1;
+    /* Même contrainte que .container mais avec width:100% explicite */
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: var(--space-3xl) var(--space-lg);
+    /* Flex parent */
     flex: 1;
     display: flex;
     align-items: center;
-    padding-top: var(--space-3xl);
-    padding-bottom: var(--space-3xl);
+    justify-content: space-between;
+    gap: var(--space-2xl);
   }
-  .hero-content { flex: 1; min-width: 0; padding-right: var(--space-2xl); }
+  .hero-content { flex: 1; min-width: 0; }
   .hero-cta     { flex-shrink: 0; width: 380px; }
 
   /* ── Colonne gauche ── */
@@ -288,9 +294,12 @@
     backdrop-filter: blur(4px);
   }
   .hero-stats-inner {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-lg);
     display: flex;
     align-items: stretch;
-    padding: var(--space-lg) 0;
   }
   .stat {
     flex: 1;
