@@ -11,7 +11,7 @@ const current = Astro.url.pathname;
 <nav class="site-nav">
   <div class="nav-inner container">
     <a href="/" class="nav-logo">
-      <img src="/images/logo-passerelle.jpg" alt="La Passerelle" height="40" />
+      <img src="/images/logo-passerelle.jpg" alt="La Passerelle" height="56" />
     </a>
     <ul class="nav-links">
       {links.map(l => (
@@ -35,9 +35,9 @@ const current = Astro.url.pathname;
     display: flex;
     align-items: center;
     gap: var(--space-xl);
-    height: 64px;
+    height: 72px;
   }
-  .nav-logo img { height: 40px; width: auto; object-fit: contain; }
+  .nav-logo img { height: 56px; width: auto; object-fit: contain; }
   .nav-links {
     display: flex;
     list-style: none;
