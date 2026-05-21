@@ -82,7 +82,10 @@
       radial-gradient(ellipse 40% 50% at 5% 110%, rgba(45,138,78,0.15) 0%, transparent 60%),
       #0C1F3F;
     overflow: hidden;
-    padding: var(--space-3xl) 0 0;
+    /* 42px DemoBanner + 64px Nav */
+    min-height: calc(100dvh - 106px);
+    display: flex;
+    flex-direction: column;
     color: #fff;
   }
 
@@ -121,10 +124,12 @@
   .hero-inner {
     position: relative;
     z-index: 1;
+    flex: 1;
     display: grid;
     grid-template-columns: 1fr 380px;
     gap: var(--space-2xl);
     align-items: center;
+    padding-top: var(--space-3xl);
     padding-bottom: var(--space-3xl);
   }
 
@@ -177,11 +182,19 @@
 
   .cta-card {
     width: 100%;
-    background: rgba(255,255,255,.05);
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 16px;
-    padding: 32px 28px;
-    backdrop-filter: blur(12px);
+    background: linear-gradient(
+      135deg,
+      rgba(255,255,255,.1) 0%,
+      rgba(255,255,255,.04) 100%
+    );
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+    padding: 36px 32px;
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow:
+      0 4px 24px rgba(0,0,0,.25),
+      inset 0 1px 0 rgba(255,255,255,.12);
     display: flex;
     flex-direction: column;
     gap: var(--space-lg);
