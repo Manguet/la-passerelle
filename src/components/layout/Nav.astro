@@ -41,7 +41,7 @@ function isActive(href: string): boolean {
     box-shadow: var(--shadow-sm);
     transition: box-shadow .2s;
   }
-  .site-nav.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  .site-nav.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,.12); }
 
   .nav-inner {
     display: flex;
@@ -116,11 +116,11 @@ function isActive(href: string): boolean {
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
-    transition: background .2s, transform .15s;
+    transition: background .2s, box-shadow .2s, opacity .2s;
     flex-shrink: 0;
   }
-  .nav-cta:hover { background: #1545b8; transform: translateY(-1px); }
-  .nav-cta:active { transform: translateY(0); }
+  .nav-cta:hover { background: #1545b8; box-shadow: 0 2px 8px rgba(26,86,219,.35); }
+  .nav-cta:active { opacity: .85; }
   .nav-cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 </style>
 
