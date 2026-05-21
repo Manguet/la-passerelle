@@ -4,55 +4,251 @@ import produits from '../../../data/produits-epicerie.json';
 import passages from '../../../data/passages-epicerie.json';
 import beneficiaires from '../../../data/beneficiaires-epicerie.json';
 
-const alertes = produits.filter(p => p.quantite < p.seuil_alerte);
-const actifs = beneficiaires.filter(b => b.statut === 'Actif').length;
-const passagesMois = passages.filter(p => p.date.startsWith('2026-05')).length;
+const alertes       = produits.filter(p => p.quantite < p.seuil_alerte);
+const actifs        = beneficiaires.filter(b => b.statut === 'Actif').length;
+const passagesMois  = passages.filter(p => p.date.startsWith('2026-05')).length;
+const derniers      = passages.slice(-5).reverse();
+
+function formatDate(iso: string) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+}
 ---
+
 <AdminLayout title="Épicerie" pole="epicerie" section="dashboard">
-  <h1 class="page-title">Épicerie sociale</h1>
-  <div class="kpi-row">
-    <div class="kpi-card"><div class="kpi-val">{actifs}</div><div class="kpi-lbl">Bénéficiaires actifs</div></div>
-    <div class="kpi-card"><div class="kpi-val">{passagesMois}</div><div class="kpi-lbl">Passages ce mois</div></div>
-    <div class="kpi-card"><div class="kpi-val">{produits.length}</div><div class="kpi-lbl">Références en stock</div></div>
-    <div class="kpi-card" style="border-left-color: #DC2626;"><div class="kpi-val" style="color:#DC2626;">{alertes.length}</div><div class="kpi-lbl">Alertes rupture</div></div>
+
+  <div class="page-header">
+    <div>
+      <p class="page-overline">Pôle</p>
+      <h1 class="page-title">Épicerie sociale</h1>
+    </div>
+    <a href="/admin/epicerie/stock" class="header-link">Voir le stock →</a>
   </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--gold"></span>
+      <span class="kpi-label">Bénéficiaires actifs</span>
+      <span class="kpi-value">{actifs}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--gold"></span>
+      <span class="kpi-label">Passages ce mois</span>
+      <span class="kpi-value">{passagesMois}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--gold"></span>
+      <span class="kpi-label">Références en stock</span>
+      <span class="kpi-value">{produits.length}</span>
+    </div>
+    <div class={`kpi-card ${alertes.length > 0 ? 'kpi-card--danger' : ''}`}>
+      <span class={`kpi-bar ${alertes.length > 0 ? 'kpi-bar--red' : 'kpi-bar--gold'}`}></span>
+      <span class="kpi-label">Alertes rupture</span>
+      <span class={`kpi-value ${alertes.length > 0 ? 'kpi-value--red' : ''}`}>{alertes.length}</span>
+    </div>
+  </div>
+
+  <!-- Alertes stock -->
   {alertes.length > 0 && (
-    <div class="dash-block">
-      <h2>Alertes stock</h2>
+    <div class="panel panel--alert">
+      <div class="panel-header">
+        <h2 class="panel-title">Alertes stock</h2>
+        <a href="/admin/epicerie/stock" class="panel-link">Gérer le stock →</a>
+      </div>
       <div class="alerts-list">
         {alertes.map(p => (
           <div class="alert-row">
-            <span class="alert-badge">Rupture proche</span>
-            <strong>{p.nom}</strong>
-            <span>{p.quantite} {p.unite} / seuil : {p.seuil_alerte}</span>
-            <a href="/admin/epicerie/stock" class="alert-link">Gérer →</a>
+            <div class="alert-row__info">
+              <span class="alert-cat">{p.categorie}</span>
+              <strong>{p.nom}</strong>
+            </div>
+            <span class="alert-qty">{p.quantite} {p.unite} restants</span>
+            <span class="alert-seuil">seuil : {p.seuil_alerte} {p.unite}</span>
           </div>
         ))}
       </div>
     </div>
   )}
-  <div class="dash-block">
-    <h2>Derniers passages</h2>
+
+  <!-- Derniers passages -->
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Derniers passages</h2>
+      <a href="/admin/epicerie/passages" class="panel-link">Voir tous →</a>
+    </div>
     <table class="data-table">
-      <thead><tr><th>Date</th><th>Bénéficiaire</th><th>Bénévole</th><th>Valeur estimée</th></tr></thead>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Bénéficiaire</th>
+          <th>Bénévole</th>
+          <th>Valeur estimée</th>
+        </tr>
+      </thead>
       <tbody>
-        {passages.slice(-5).reverse().map(p => (
+        {derniers.map(p => (
           <tr>
-            <td>{new Date(p.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</td>
-            <td>{p.prenom} {p.nom}</td>
+            <td>{formatDate(p.date)}</td>
+            <td><strong>{p.prenom} {p.nom}</strong></td>
             <td>{p.benevole}</td>
-            <td>{p.valeur_estimee.toFixed(2)} €</td>
+            <td class="td-right">{p.valeur_estimee.toFixed(2)} €</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
+
 </AdminLayout>
-<style is:global>
-  .alerts-list { display: flex; flex-direction: column; gap: 10px; }
-  .alert-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #FEE2E2; border-radius: var(--radius-sm); }
-  .alert-badge { background: #991B1B; color: #fff; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-full); white-space: nowrap; }
-  .alert-row strong { font-size: 14px; flex: 1; }
-  .alert-row span { font-size: 13px; color: #7F1D1D; }
-  .alert-link { font-size: 12px; font-weight: 600; color: #991B1B; white-space: nowrap; }
+
+<style>
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #D97706;
+    margin-bottom: 4px;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .header-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 8px;
+    transition: color .15s;
+  }
+  .header-link:hover { color: #D97706; }
+
+  /* KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 24px 18px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .kpi-card:last-child { border-right: none; }
+  .kpi-card--danger { background: #FFFBF5; }
+  .kpi-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .kpi-bar--gold { background: #D97706; }
+  .kpi-bar--red  { background: #DC2626; }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-muted);
+  }
+  .kpi-value {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+  }
+  .kpi-value--red { color: #DC2626; }
+
+  /* Panels */
+  .panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .panel--alert { border-color: #FDE68A; }
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel--alert .panel-header { border-bottom-color: #FDE68A; }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .panel--alert .panel-title { color: #92400E; }
+  .panel-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #D97706;
+    transition: opacity .15s;
+  }
+  .panel-link:hover { opacity: .7; }
+
+  /* Alertes */
+  .alerts-list { display: flex; flex-direction: column; }
+  .alert-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #FDE68A;
+  }
+  .alert-row:last-child { border-bottom: none; }
+  .alert-row__info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .alert-cat {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #D97706;
+  }
+  .alert-row__info strong { font-size: 14px; color: var(--text); }
+  .alert-qty { font-size: 13px; font-weight: 600; color: #DC2626; white-space: nowrap; }
+  .alert-seuil { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .data-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #FAFAF5; }
+  .data-table strong { font-weight: 600; }
+  .td-right { text-align: right; font-variant-numeric: tabular-nums; }
 </style>

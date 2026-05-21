@@ -3,6 +3,7 @@ interface Props {
   activePole: string;
 }
 const { activePole } = Astro.props;
+
 const poles = [
   { id: 'global',   label: 'Vue globale',         href: '/admin' },
   { id: 'social',   label: 'Suivi social',         href: '/admin/social' },
@@ -11,11 +12,17 @@ const poles = [
 ];
 ---
 <div class="pole-switcher">
-  {poles.map(p => (
-    <a href={p.href} class={`pole-tab ${activePole === p.id ? 'pole-tab--active' : ''}`} data-pole={p.id}>
-      {p.label}
-    </a>
-  ))}
+  <div class="pole-switcher-inner">
+    {poles.map(p => (
+      <a
+        href={p.href}
+        class={`pole-tab ${activePole === p.id ? 'pole-tab--active' : ''}`}
+        data-pole={p.id}
+      >
+        {p.label}
+      </a>
+    ))}
+  </div>
 </div>
 
 <style>
@@ -23,27 +30,35 @@ const poles = [
     position: sticky;
     top: 36px;
     z-index: 200;
-    background: var(--white);
+    background: var(--cream);
     border-bottom: 1px solid var(--border);
+  }
+  .pole-switcher-inner {
     display: flex;
-    padding: 0 32px;
-    gap: 4px;
-    height: 48px;
     align-items: center;
+    gap: 0;
+    padding: 0 24px;
+    height: 44px;
   }
   .pole-tab {
-    padding: 6px 18px;
-    border-radius: var(--radius-full);
-    font-size: 13px;
-    font-weight: 500;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
     color: var(--text-muted);
-    transition: all .15s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color .15s, border-color .15s;
     white-space: nowrap;
   }
-  .pole-tab:hover { background: var(--cream); color: var(--text); }
-  .pole-tab--active { color: #fff; font-weight: 600; }
-  .pole-tab[data-pole="social"].pole-tab--active    { background: #1A56DB; }
-  .pole-tab[data-pole="epicerie"].pole-tab--active  { background: #D97706; }
-  .pole-tab[data-pole="sorties"].pole-tab--active   { background: #2D8A4E; }
-  .pole-tab[data-pole="global"].pole-tab--active    { background: #0C1F3F; }
+  .pole-tab:hover { color: var(--text); }
+  .pole-tab--active { color: var(--text); border-bottom-color: var(--text); }
+  .pole-tab[data-pole="social"].pole-tab--active    { color: #1A56DB; border-bottom-color: #1A56DB; }
+  .pole-tab[data-pole="epicerie"].pole-tab--active  { color: #D97706; border-bottom-color: #D97706; }
+  .pole-tab[data-pole="sorties"].pole-tab--active   { color: #2D8A4E; border-bottom-color: #2D8A4E; }
+  .pole-tab[data-pole="global"].pole-tab--active    { color: #0C1F3F; border-bottom-color: #0C1F3F; }
 </style>

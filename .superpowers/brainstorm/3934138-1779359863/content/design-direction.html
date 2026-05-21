@@ -1,0 +1,92 @@
+<h2>Direction design — La Passerelle</h2>
+<p class="subtitle">3 ambiances à partir des couleurs du logo (bleu royal + jaune or). Clique pour sélectionner.</p>
+
+<div class="cards">
+
+  <!-- Option A -->
+  <div class="card" data-choice="A" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#F0F4FA;padding:20px;font-family:Georgia,serif">
+      <div style="background:#1B5EA8;color:white;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:6px 6px 0 0;margin:-20px -20px 16px">
+        <span style="font-weight:bold;font-size:15px">La Passerelle</span>
+        <span style="font-size:11px;opacity:.8">Accueil · Activités · Épicerie · Contact</span>
+      </div>
+      <div style="display:flex;gap:12px;margin-bottom:14px">
+        <div style="background:#1B5EA8;color:white;padding:16px;border-radius:8px;flex:1;text-align:center">
+          <div style="font-size:22px;font-weight:bold">📅</div>
+          <div style="font-size:11px;margin-top:4px">Agenda</div>
+        </div>
+        <div style="background:#F5C42A;color:#1A2E4A;padding:16px;border-radius:8px;flex:1;text-align:center">
+          <div style="font-size:22px;font-weight:bold">🛒</div>
+          <div style="font-size:11px;margin-top:4px">Épicerie</div>
+        </div>
+        <div style="background:white;color:#1B5EA8;border:2px solid #1B5EA8;padding:16px;border-radius:8px;flex:1;text-align:center">
+          <div style="font-size:22px;font-weight:bold">📞</div>
+          <div style="font-size:11px;margin-top:4px">Contact</div>
+        </div>
+      </div>
+      <div style="background:white;border-radius:6px;padding:12px;border-left:4px solid #1B5EA8;font-size:11px;color:#333">
+        <strong style="color:#1B5EA8">Prochains événements</strong><br/>
+        <span style="color:#666">Atelier français · Jeu 22 mai · 14h00</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Institutionnel chaleureux</h3>
+      <p>Bleu dominant, touches jaunes. Sobre, professionnel, accessible. Convient à une association qui veut inspirer confiance.</p>
+    </div>
+  </div>
+
+  <!-- Option B -->
+  <div class="card" data-choice="B" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#FFFBEF;padding:20px;font-family:system-ui,sans-serif">
+      <div style="background:#F5C42A;color:#1A2E4A;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:6px 6px 0 0;margin:-20px -20px 16px">
+        <span style="font-weight:900;font-size:16px;letter-spacing:-0.5px">LA PASSERELLE</span>
+        <span style="background:#1B5EA8;color:white;padding:4px 12px;border-radius:99px;font-size:10px;font-weight:bold">Prendre RDV</span>
+      </div>
+      <div style="font-size:22px;font-weight:900;color:#1A2E4A;line-height:1.1;margin-bottom:12px">
+        Ensemble,<br/><span style="color:#1B5EA8">on avance.</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="background:#1B5EA8;color:white;border-radius:8px;padding:10px;font-size:10px"><strong>Ateliers français</strong><br/>Chaque mardi</div>
+        <div style="background:#1A2E4A;color:#F5C42A;border-radius:8px;padding:10px;font-size:10px"><strong>Épicerie sociale</strong><br/>Sur rendez-vous</div>
+        <div style="background:#F5C42A;color:#1A2E4A;border-radius:8px;padding:10px;font-size:10px"><strong>Animations</strong><br/>Tout public</div>
+        <div style="border:2px solid #1B5EA8;color:#1B5EA8;border-radius:8px;padding:10px;font-size:10px"><strong>Point accueil</strong><br/>Lun–Ven</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Dynamique & engageant</h3>
+      <p>Jaune dominant, typographie forte. Moderne, énergique. Attire l'attention et donne envie de s'impliquer.</p>
+    </div>
+  </div>
+
+  <!-- Option C -->
+  <div class="card" data-choice="C" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:white;padding:20px;font-family:Georgia,serif">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #F5C42A">
+        <div style="width:32px;height:32px;background:#1B5EA8;border-radius:50%"></div>
+        <div>
+          <div style="font-weight:bold;color:#1B5EA8;font-size:14px">La Passerelle</div>
+          <div style="font-size:9px;color:#888;font-style:italic">Association à caractère social</div>
+        </div>
+      </div>
+      <div style="font-size:13px;font-style:italic;color:#1A2E4A;line-height:1.5;margin-bottom:14px;padding-left:12px;border-left:3px solid #F5C42A">
+        Un espace de vie sociale ouvert à tous les habitants de Blanquefort.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#F0F4FA;border-radius:6px;font-size:11px">
+          <span style="color:#1B5EA8;font-weight:bold">→</span> Épicerie sociale
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#FFF8E0;border-radius:6px;font-size:11px">
+          <span style="color:#F5C42A;font-weight:bold">→</span> Ateliers & animations
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#F0F4FA;border-radius:6px;font-size:11px">
+          <span style="color:#1B5EA8;font-weight:bold">→</span> Prendre rendez-vous
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Simple & accessible</h3>
+      <p>Épuré, haute lisibilité, grandes zones cliquables. Priorité à l'accessibilité pour un public varié, peu à l'aise avec le numérique.</p>
+    </div>
+  </div>
+
+</div>

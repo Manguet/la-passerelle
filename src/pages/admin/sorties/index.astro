@@ -3,71 +3,250 @@ import AdminLayout from '../../../components/admin/AdminLayout.astro';
 import sorties from '../../../data/sorties.json';
 
 const stats = {
-  avenir: sorties.filter(s => s.statut === 'À venir').length,
+  avenir:  sorties.filter(s => s.statut === 'À venir').length,
   complet: sorties.filter(s => s.statut === 'Complet').length,
   termine: sorties.filter(s => s.statut === 'Terminé').length,
+  annule:  sorties.filter(s => s.statut === 'Annulé').length,
 };
-const statusColors: Record<string, string> = { 'À venir': 'badge-green', 'Complet': 'badge-gold', 'Terminé': 'badge-gray', 'Annulé': 'badge-red' };
+
+const statusBadge: Record<string, string> = {
+  'À venir': 'badge--green',
+  'Complet':  'badge--gold',
+  'Terminé':  'badge--gray',
+  'Annulé':   'badge--red',
+};
+
+function formatDate(iso: string) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
 ---
-<AdminLayout title="Sorties pédagogiques" pole="sorties" section="sorties">
-  <h1 class="page-title">Sorties pédagogiques</h1>
-  <div class="kpi-row">
-    <div class="kpi-card"><div class="kpi-val">{stats.avenir}</div><div class="kpi-lbl">À venir</div></div>
-    <div class="kpi-card"><div class="kpi-val">{stats.complet}</div><div class="kpi-lbl">Complet</div></div>
-    <div class="kpi-card"><div class="kpi-val">{stats.termine}</div><div class="kpi-lbl">Terminées</div></div>
-    <div class="kpi-card"><div class="kpi-val">{sorties.length}</div><div class="kpi-lbl">Total 2026</div></div>
+
+<AdminLayout title="Sorties pédagogiques" pole="sorties" section="dashboard">
+
+  <div class="page-header">
+    <div>
+      <p class="page-overline">Pôle</p>
+      <h1 class="page-title">Sorties pédagogiques</h1>
+    </div>
   </div>
-  <div class="sorties-grid">
-    {sorties.map(s => (
-      <div class="sortie-card">
-        <div class="sortie-card__visual">
-          <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
-            <rect width="200" height="100" fill="#DCFCE7" rx="8"/>
-            <circle cx="160" cy="30" r="20" fill="#2D8A4E" opacity=".2"/>
-            <circle cx="40" cy="70" r="15" fill="#2D8A4E" opacity=".15"/>
-            <text x="100" y="55" text-anchor="middle" font-size="13" fill="#166534" font-family="Cormorant Garamond, serif" font-weight="700">{s.destination}</text>
-          </svg>
-        </div>
-        <div class="sortie-card__body">
-          <div class="sortie-card__header">
-            <h3>{s.titre}</h3>
-            <span class={`badge-status ${statusColors[s.statut] ?? 'badge-gray'}`}>{s.statut}</span>
-          </div>
-          <p class="sortie-date">{new Date(s.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-          <div class="sortie-places">
-            <div class="places-bar-wrap">
-              <div class="places-bar" style={`width: ${Math.min((s.inscrits / s.places_total) * 100, 100)}%;`}></div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--green"></span>
+      <span class="kpi-label">À venir</span>
+      <span class="kpi-value">{stats.avenir}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--gold"></span>
+      <span class="kpi-label">Complet</span>
+      <span class="kpi-value">{stats.complet}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--gray"></span>
+      <span class="kpi-label">Terminées</span>
+      <span class="kpi-value">{stats.termine}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--gray"></span>
+      <span class="kpi-label">Total 2026</span>
+      <span class="kpi-value">{sorties.length}</span>
+    </div>
+  </div>
+
+  <!-- Liste des sorties -->
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Programme des sorties</h2>
+    </div>
+    <div class="sorties-list">
+      {sorties.map(s => {
+        const pct = Math.min((s.inscrits / s.places_total) * 100, 100);
+        const isFull = s.inscrits >= s.places_total;
+        return (
+          <div class="sortie-row">
+            <div class="sortie-row__date">
+              <span class="sortie-day">
+                {new Date(s.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+              </span>
+              <span class="sortie-year">2026</span>
             </div>
-            <span>{s.inscrits} / {s.places_total} inscrits</span>
+
+            <div class="sortie-row__body">
+              <div class="sortie-row__top">
+                <strong class="sortie-titre">{s.titre}</strong>
+                <span class={`badge ${statusBadge[s.statut] ?? 'badge--gray'}`}>{s.statut}</span>
+              </div>
+              <span class="sortie-dest">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                {s.destination} · {s.transport}
+              </span>
+              <p class="sortie-desc">{s.description}</p>
+            </div>
+
+            <div class="sortie-row__right">
+              <div class="places-info">
+                <div class="places-track">
+                  <div
+                    class={`places-fill ${isFull ? 'places-fill--full' : ''}`}
+                    style={`width: ${pct}%`}
+                  ></div>
+                </div>
+                <span class="places-text">{s.inscrits} / {s.places_total}</span>
+              </div>
+              <div class="tarifs">
+                <span>{s.tarif_normal} € · <em>{s.tarif_solidaire} € solidaire</em></span>
+              </div>
+              <div class="sortie-actions">
+                <a href={`/admin/sorties/${s.id}/inscriptions`} class="btn-action">Inscriptions</a>
+                {s.statut === 'Terminé' && (
+                  <a href={`/admin/sorties/${s.id}/bilan`} class="btn-action btn-action--secondary">Bilan</a>
+                )}
+              </div>
+            </div>
           </div>
-          <div class="sortie-tarifs">
-            <span>Tarif normal : {s.tarif_normal} €</span>
-            <span>Tarif solidaire : {s.tarif_solidaire} €</span>
-          </div>
-          <div class="sortie-actions">
-            <a href={`/admin/sorties/${s.id}/inscriptions`} class="btn-view">Inscriptions</a>
-            {s.statut === 'Terminé' && <a href={`/admin/sorties/${s.id}/bilan`} class="btn-bilan">Bilan</a>}
-          </div>
-        </div>
-      </div>
-    ))}
+        );
+      })}
+    </div>
   </div>
+
 </AdminLayout>
-<style is:global>
-  .sorties-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .sortie-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
-  .sortie-card__visual svg { width: 100%; display: block; height: 100px; }
-  .sortie-card__body { padding: 16px 20px; }
-  .sortie-card__header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
-  .sortie-card__header h3 { font-size: 17px; font-weight: 700; }
-  .sortie-date { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
-  .sortie-places { margin-bottom: 8px; }
-  .places-bar-wrap { height: 4px; background: var(--border); border-radius: 9999px; margin-bottom: 4px; overflow: hidden; }
-  .places-bar { height: 100%; background: var(--green); border-radius: 9999px; }
-  .sortie-places span { font-size: 12px; color: var(--text-muted); }
-  .sortie-tarifs { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+
+<style>
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #2D8A4E;
+    margin-bottom: 4px;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  /* KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 24px 18px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .kpi-card:last-child { border-right: none; }
+  .kpi-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .kpi-bar--green { background: #2D8A4E; }
+  .kpi-bar--gold  { background: #D97706; }
+  .kpi-bar--gray  { background: var(--border); }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+  .kpi-value { font-family: var(--font-display); font-size: 44px; font-weight: 700; line-height: 1; color: var(--text); }
+
+  /* Panel */
+  .panel { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-title { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* Liste sorties */
+  .sorties-list { display: flex; flex-direction: column; }
+
+  .sortie-row {
+    display: grid;
+    grid-template-columns: 72px 1fr 220px;
+    gap: 24px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .sortie-row:last-child { border-bottom: none; }
+
+  /* Date */
+  .sortie-row__date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-top: 2px;
+  }
+  .sortie-day  { font-size: 13px; font-weight: 700; color: var(--text); text-transform: capitalize; }
+  .sortie-year { font-size: 11px; color: var(--text-muted); }
+
+  /* Corps */
+  .sortie-row__body { display: flex; flex-direction: column; gap: 5px; }
+  .sortie-row__top  { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+  .sortie-titre     { font-size: 15px; font-weight: 700; color: var(--text); }
+  .sortie-dest {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .sortie-dest svg { flex-shrink: 0; }
+  .sortie-desc { font-size: 12px; color: var(--text-muted); line-height: 1.55; max-width: 480px; }
+
+  /* Droite */
+  .sortie-row__right { display: flex; flex-direction: column; gap: 10px; }
+
+  .places-info { display: flex; flex-direction: column; gap: 4px; }
+  .places-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .places-fill { height: 100%; background: #2D8A4E; border-radius: 2px; }
+  .places-fill--full { background: #D97706; }
+  .places-text { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  .tarifs { font-size: 11px; color: var(--text-muted); }
+  .tarifs em { font-style: normal; color: #2D8A4E; font-weight: 600; }
+
   .sortie-actions { display: flex; gap: 8px; }
-  .btn-view { background: var(--green-l); color: #166534; padding: 5px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; }
-  .btn-bilan { background: var(--blue-l); color: var(--blue); padding: 5px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; }
-  .badge-gray { background: #F3F4F6; color: var(--text-muted); }
+  .btn-action {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2D8A4E;
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color .15s;
+  }
+  .btn-action:hover { border-bottom-color: #2D8A4E; }
+  .btn-action--secondary { color: #1A56DB; }
+  .btn-action--secondary:hover { border-bottom-color: #1A56DB; }
+
+  /* Badges */
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+  .badge--green { background: #DCFCE7; color: #166534; }
+  .badge--gold  { background: #FEF3C7; color: #92400E; }
+  .badge--gray  { background: #F3F4F6; color: #4B5563; }
+  .badge--red   { background: #FEE2E2; color: #991B1B; }
 </style>

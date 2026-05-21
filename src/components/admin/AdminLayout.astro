@@ -39,7 +39,8 @@ const vars = poleVars[pole];
 </html>
 
 <style is:global>
-  .admin-body { margin: 0; background: #F5F6FA; font-family: 'Instrument Sans', system-ui, sans-serif; }
-  .admin-shell { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 36px - 48px); }
-  .admin-main { padding: 24px 32px; overflow-y: auto; }
+  .admin-body { margin: 0; background: var(--cream); font-family: 'Instrument Sans', system-ui, sans-serif; }
+  .admin-shell { display: grid; grid-template-columns: 220px 1fr; align-items: start; }
+  .admin-shell > aside { position: sticky; top: calc(36px + 44px); height: calc(100vh - 36px - 44px); overflow-y: auto; }
+  .admin-main { padding: 32px 40px; min-height: calc(100vh - 36px - 44px); }
 </style>

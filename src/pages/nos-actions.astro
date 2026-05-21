@@ -84,13 +84,12 @@ const poles = [
 
           <!-- En-tête du pôle -->
           <div class="pole-header">
-            <span class="pole-overline">{p.overline}</span>
-            <div class="pole-header-right">
-              <span class="pole-num">{p.num}</span>
+            <span class="pole-num" aria-hidden="true">{p.num}</span>
+            <div class="pole-header-content">
+              <span class="pole-overline">{p.overline}</span>
+              <h2 class="pole-title">{p.titre}</h2>
             </div>
           </div>
-
-          <h2 class="pole-title">{p.titre}</h2>
           <p class="pole-desc">{p.description}</p>
 
           <!-- Corps : features + activités -->
@@ -215,33 +214,44 @@ const poles = [
   }
 
   .pole-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    position: relative;
     margin-bottom: var(--space-lg);
   }
+  .pole-num {
+    position: absolute;
+    top: -16px;
+    left: -8px;
+    font-family: var(--font-display);
+    font-size: clamp(80px, 9vw, 128px);
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: -.04em;
+    user-select: none;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .pole-header-content {
+    position: relative;
+    z-index: 1;
+    padding-top: var(--space-xl);
+    padding-left: var(--space-sm);
+  }
   .pole-overline {
+    display: block;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--gold);
-  }
-  .pole-num {
-    font-family: var(--font-display);
-    font-size: clamp(64px, 7vw, 96px);
-    font-weight: 700;
-    color: var(--border);
-    line-height: 1;
-    letter-spacing: -.03em;
-    user-select: none;
+    margin-bottom: var(--space-sm);
   }
 
   .pole-title {
     font-size: clamp(28px, 3.5vw, 48px);
     color: var(--text);
     line-height: 1.05;
-    margin-bottom: var(--space-lg);
+    margin-bottom: 0;
     max-width: 700px;
   }
   .pole-title em { color: var(--gold); font-style: italic; }
@@ -251,6 +261,7 @@ const poles = [
     color: var(--text-muted);
     line-height: 1.75;
     max-width: 620px;
+    margin-top: var(--space-xl);
     margin-bottom: var(--space-2xl);
     padding-bottom: var(--space-2xl);
     border-bottom: 1px solid var(--border);

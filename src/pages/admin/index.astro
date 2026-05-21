@@ -6,109 +6,281 @@ import sorties from '../../data/sorties.json';
 import rdv from '../../data/rdv-social.json';
 import agenda from '../../data/agenda.json';
 
-const nbActifs = beneficiairesSocial.filter(b => b.statut === 'Actif').length;
-const nbAlertes = produitsEpicerie.filter(p => p.quantite < p.seuil_alerte).length;
-const nbSorties = sorties.filter(s => s.statut === 'À venir').length;
-const nbRdvSemaine = rdv.filter(r => r.statut === 'Confirmé').length;
+const nbActifs    = beneficiairesSocial.filter(b => b.statut === 'Actif').length;
+const nbAlertes   = produitsEpicerie.filter(p => p.quantite < p.seuil_alerte).length;
+const nbSorties   = sorties.filter(s => s.statut === 'À venir').length;
+const nbRdvMois   = rdv.filter(r => r.statut === 'Confirmé').length;
 
 const today = '2026-05-21';
 const prochains = agenda.filter(e => e.date >= today).slice(0, 5);
 
 const poleColors: Record<string, string> = { social: '#1A56DB', epicerie: '#D97706', sorties: '#2D8A4E' };
+const poleLabels: Record<string, string> = { social: 'Suivi social', epicerie: 'Épicerie', sorties: 'Sorties' };
+
+function formatDateCourt(iso: string) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+}
 ---
+
 <AdminLayout title="Dashboard" pole="global" section="dashboard">
+
+  <!-- En-tête -->
   <div class="dash-header">
-    <h1>Tableau de bord</h1>
-    <p class="dash-date">21 mai 2026</p>
+    <div>
+      <p class="dash-overline">La Passerelle — Admin</p>
+      <h1 class="dash-title">Tableau de bord</h1>
+    </div>
+    <span class="dash-date">21 mai 2026</span>
   </div>
 
+  <!-- KPIs -->
   <div class="kpi-grid">
-    <a href="/admin/social" class="kpi-card kpi-card--blue">
-      <div class="kpi-label">Suivi social</div>
-      <div class="kpi-value">{nbActifs}</div>
-      <div class="kpi-sub">bénéficiaires actifs</div>
+    <a href="/admin/social" class="kpi-card">
+      <span class="kpi-label">Suivi social</span>
+      <span class="kpi-value">{nbActifs}</span>
+      <span class="kpi-sub">bénéficiaires actifs</span>
+      <span class="kpi-bar kpi-bar--blue"></span>
     </a>
-    <div class="kpi-card kpi-card--gold">
-      <div class="kpi-label">Épicerie</div>
-      <div class="kpi-value">{nbAlertes}</div>
-      <div class="kpi-sub">alertes stock</div>
-    </div>
-    <div class="kpi-card kpi-card--green">
-      <div class="kpi-label">Sorties</div>
-      <div class="kpi-value">{nbSorties}</div>
-      <div class="kpi-sub">sorties à venir</div>
-    </div>
-    <div class="kpi-card kpi-card--navy">
-      <div class="kpi-label">RDV confirmés</div>
-      <div class="kpi-value">{nbRdvSemaine}</div>
-      <div class="kpi-sub">ce mois</div>
-    </div>
-  </div>
-
-  <div class="dash-section">
-    <h2>Prochains événements</h2>
-    <div class="events-list">
-      {prochains.map(e => (
-        <div class="event-row">
-          <div class="event-dot" style={`background: ${poleColors[e.pole]};`}></div>
-          <div class="event-info">
-            <strong>{e.titre}</strong>
-            <span>{new Date(e.date + 'T00:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })} — {e.heure_debut}</span>
-          </div>
-          <span class="event-lieu">{e.lieu}</span>
-        </div>
-      ))}
+    <a href="/admin/epicerie" class="kpi-card">
+      <span class="kpi-label">Épicerie</span>
+      <span class="kpi-value">{nbAlertes}</span>
+      <span class="kpi-sub">alertes stock</span>
+      <span class="kpi-bar kpi-bar--gold"></span>
+    </a>
+    <a href="/admin/sorties" class="kpi-card">
+      <span class="kpi-label">Sorties</span>
+      <span class="kpi-value">{nbSorties}</span>
+      <span class="kpi-sub">à venir</span>
+      <span class="kpi-bar kpi-bar--green"></span>
+    </a>
+    <div class="kpi-card">
+      <span class="kpi-label">RDV confirmés</span>
+      <span class="kpi-value">{nbRdvMois}</span>
+      <span class="kpi-sub">ce mois</span>
+      <span class="kpi-bar kpi-bar--navy"></span>
     </div>
   </div>
 
-  {nbAlertes > 0 && (
-    <div class="dash-section">
-      <h2>Alertes stock épicerie</h2>
-      <div class="alerts-list">
-        {produitsEpicerie.filter(p => p.quantite < p.seuil_alerte).map(p => (
-          <div class="alert-row">
-            <span class="alert-badge">Rupture proche</span>
-            <strong>{p.nom}</strong>
-            <span>{p.quantite} {p.unite} restants (seuil : {p.seuil_alerte})</span>
-            <a href="/admin/epicerie/stock" class="alert-link">Voir le stock →</a>
+  <div class="dash-body">
+
+    <!-- Prochains événements -->
+    <div class="dash-panel">
+      <h2 class="panel-title">Prochains événements</h2>
+      <div class="events-list">
+        {prochains.map(e => (
+          <div class="event-row">
+            <span class="event-dot" style={`background: ${poleColors[e.pole]}`}></span>
+            <div class="event-info">
+              <strong>{e.titre}</strong>
+              <span>{poleLabels[e.pole]} · {e.lieu}</span>
+            </div>
+            <div class="event-when">
+              <span class="event-date">{formatDateCourt(e.date)}</span>
+              <span class="event-heure">{e.heure_debut}</span>
+            </div>
           </div>
         ))}
       </div>
     </div>
-  )}
+
+    <!-- Alertes stock -->
+    {nbAlertes > 0 && (
+      <div class="dash-panel dash-panel--alert">
+        <h2 class="panel-title">Alertes stock épicerie</h2>
+        <div class="alerts-list">
+          {produitsEpicerie.filter(p => p.quantite < p.seuil_alerte).map(p => (
+            <div class="alert-row">
+              <div class="alert-row__info">
+                <strong>{p.nom}</strong>
+                <span>{p.quantite} {p.unite} restants — seuil : {p.seuil_alerte}</span>
+              </div>
+              <a href="/admin/epicerie/stock" class="alert-link">Voir →</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+  </div>
+
 </AdminLayout>
 
 <style>
-  .dash-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
-  .dash-header h1 { font-size: 28px; }
-  .dash-date { font-size: 14px; color: var(--text-muted); }
+  /* ── En-tête ── */
+  .dash-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dash-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .dash-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 2.5vw, 40px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .dash-date {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
 
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
-  .kpi-card { background: var(--white); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); border-top: 4px solid transparent; text-decoration: none; color: inherit; }
-  .kpi-card--blue   { border-top-color: #1A56DB; }
-  .kpi-card--gold   { border-top-color: #D97706; }
-  .kpi-card--green  { border-top-color: #2D8A4E; }
-  .kpi-card--navy   { border-top-color: #0C1F3F; }
-  .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 8px; }
-  .kpi-value { font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 1; color: var(--text); }
-  .kpi-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  /* ── KPIs ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .kpi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px 24px 20px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: background .15s;
+  }
+  .kpi-card:last-child { border-right: none; }
+  a.kpi-card:hover { background: var(--cream); }
 
-  .dash-section { background: var(--white); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 20px; }
-  .dash-section h2 { font-size: 18px; margin-bottom: 16px; }
+  .kpi-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .kpi-bar--blue  { background: #1A56DB; }
+  .kpi-bar--gold  { background: #D97706; }
+  .kpi-bar--green { background: #2D8A4E; }
+  .kpi-bar--navy  { background: #0C1F3F; }
 
-  .events-list { display: flex; flex-direction: column; gap: 12px; }
-  .event-row { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .event-row:last-child { border-bottom: none; }
-  .event-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .event-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-  .event-info strong { font-size: 14px; }
-  .event-info span { font-size: 12px; color: var(--text-muted); }
-  .event-lieu { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-muted);
+  }
+  .kpi-value {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+    margin: 6px 0 2px;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
 
-  .alerts-list { display: flex; flex-direction: column; gap: 10px; }
-  .alert-row { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #FEE2E2; border-radius: var(--radius-sm); }
-  .alert-badge { background: #991B1B; color: #fff; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-full); white-space: nowrap; }
-  .alert-row strong { font-size: 14px; flex: 1; }
-  .alert-row span { font-size: 13px; color: #7F1D1D; }
-  .alert-link { font-size: 12px; font-weight: 600; color: #991B1B; white-space: nowrap; }
+  /* ── Corps ── */
+  .dash-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ── Panneaux ── */
+  .dash-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── Événements ── */
+  .events-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .event-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .event-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .event-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .event-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .event-info strong { font-size: 14px; color: var(--text); }
+  .event-info span   { font-size: 12px; color: var(--text-muted); }
+  .event-when {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .event-date  { font-size: 12px; color: var(--text-muted); white-space: nowrap; text-transform: capitalize; }
+  .event-heure { font-size: 11px; font-weight: 600; color: var(--gold); }
+
+  /* ── Alertes ── */
+  .dash-panel--alert { border-color: #FDE68A; }
+  .dash-panel--alert .panel-title { color: #92400E; }
+
+  .alerts-list { display: flex; flex-direction: column; }
+  .alert-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #FDE68A;
+  }
+  .alert-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .alert-row__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .alert-row__info strong { font-size: 14px; color: var(--text); }
+  .alert-row__info span  { font-size: 12px; color: var(--text-muted); }
+  .alert-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #D97706;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .alert-link:hover { color: #92400E; }
 </style>

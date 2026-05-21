@@ -1,37 +1,177 @@
 ---
 import AdminLayout from '../../../components/admin/AdminLayout.astro';
 import beneficiaires from '../../../data/beneficiaires-epicerie.json';
+
+function formatDate(iso: string) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+}
 ---
+
 <AdminLayout title="Bénéficiaires épicerie" pole="epicerie" section="beneficiaires">
+
   <div class="page-header">
-    <h1 class="page-title">Bénéficiaires épicerie</h1>
+    <div>
+      <p class="page-overline">Épicerie</p>
+      <h1 class="page-title">Bénéficiaires</h1>
+    </div>
     <div class="page-actions">
-      <select class="filter-select"><option>Tous les statuts</option><option>Actif</option><option>En attente</option><option>Suspendu</option></select>
+      <select class="filter-select">
+        <option>Tous les statuts</option>
+        <option>Actif</option>
+        <option>En attente</option>
+        <option>Suspendu</option>
+      </select>
     </div>
   </div>
-  <div class="table-wrap">
+
+  <div class="panel">
     <table class="data-table">
-      <thead><tr><th>Nom</th><th>Quota/mois</th><th>Passages ce mois</th><th>Prochain RDV</th><th>Statut</th></tr></thead>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Quota / mois</th>
+          <th>Passages ce mois</th>
+          <th>Prochain RDV</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
       <tbody>
-        {beneficiaires.map(b => (
-          <tr>
-            <td><strong>{b.prenom} {b.nom}</strong></td>
-            <td>{b.quota_mensuel} passage{b.quota_mensuel > 1 ? 's' : ''}</td>
-            <td>
-              <div class="quota-bar-wrap">
-                <div class="quota-bar" style={`width: ${Math.min((b.passages_ce_mois / b.quota_mensuel) * 100, 100)}%;`}></div>
-              </div>
-              <span style="font-size:12px;color:var(--text-muted);">{b.passages_ce_mois}/{b.quota_mensuel}</span>
-            </td>
-            <td>{b.prochain_rdv ? new Date(b.prochain_rdv + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '—'}</td>
-            <td><span class={`badge-status ${b.statut === 'Actif' ? 'badge-green' : b.statut === 'Suspendu' ? 'badge-red' : 'badge-gold'}`}>{b.statut}</span></td>
-          </tr>
-        ))}
+        {beneficiaires.map(b => {
+          const pct = Math.min((b.passages_ce_mois / b.quota_mensuel) * 100, 100);
+          return (
+            <tr>
+              <td><strong>{b.prenom} {b.nom}</strong></td>
+              <td class="td-center">{b.quota_mensuel} passage{b.quota_mensuel > 1 ? 's' : ''}</td>
+              <td>
+                <div class="quota-wrap">
+                  <div class="quota-track">
+                    <div class="quota-fill" style={`width: ${pct}%`}></div>
+                  </div>
+                  <span class="quota-text">{b.passages_ce_mois} / {b.quota_mensuel}</span>
+                </div>
+              </td>
+              <td>{b.prochain_rdv ? formatDate(b.prochain_rdv) : <span class="td-empty">—</span>}</td>
+              <td>
+                <span class={`badge ${
+                  b.statut === 'Actif'      ? 'badge--green' :
+                  b.statut === 'Suspendu'   ? 'badge--red'   : 'badge--gold'
+                }`}>{b.statut}</span>
+              </td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   </div>
+
 </AdminLayout>
-<style is:global>
-  .quota-bar-wrap { height: 4px; background: var(--border); border-radius: 9999px; width: 80px; margin-bottom: 3px; overflow: hidden; }
-  .quota-bar { height: 100%; background: var(--gold); border-radius: 9999px; }
+
+<style>
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #D97706;
+    margin-bottom: 4px;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .page-actions { margin-top: 8px; }
+  .filter-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  .filter-select:focus { outline: none; border-color: #D97706; }
+
+  /* Panel */
+  .panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #FAFAF5; }
+  .data-table strong { font-weight: 600; }
+  .td-center { text-align: center; }
+  .td-empty { color: var(--text-muted); }
+
+  /* Quota */
+  .quota-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .quota-track {
+    width: 72px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .quota-fill {
+    height: 100%;
+    background: #D97706;
+    border-radius: 2px;
+  }
+  .quota-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .badge--green { background: #DCFCE7; color: #166534; }
+  .badge--gold  { background: #FEF3C7; color: #92400E; }
+  .badge--red   { background: #FEE2E2; color: #991B1B; }
 </style>

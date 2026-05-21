@@ -1,78 +1,324 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SvgIcon from '../components/ui/SvgIcon.astro';
+import SectionDivider from '../components/ui/SectionDivider.astro';
+
+const infos = [
+  {
+    label: 'Adresse',
+    value: '14 rue de la Fraternité\n33290 Blanquefort',
+  },
+  {
+    label: 'Horaires d\'accueil',
+    value: 'Lundi & jeudi : 9h–12h et 14h–17h\nMardi–vendredi : 9h–12h',
+  },
+  {
+    label: 'Téléphone',
+    value: '05 56 00 00 00',
+  },
+  {
+    label: 'Email',
+    value: 'contact@lapasserelle-blanquefort.fr',
+  },
+];
 ---
+
 <Layout title="Contact">
-  <section class="page-hero"><div class="container"><h1>Nous contacter</h1><p>Notre équipe vous répond du lundi au vendredi, 9h–17h.</p></div></section>
-  <section class="section"><div class="container contact-grid">
-    <div class="contact-info">
-      <h2>Nos coordonnées</h2>
-      <div class="info-list">
-        <div class="info-item"><SvgIcon name="pin" size={20} /><div><strong>Adresse</strong><p>14 rue de la Fraternité, 33290 Blanquefort</p></div></div>
-        <div class="info-item"><SvgIcon name="clock" size={20} /><div><strong>Horaires</strong><p>Lun–Ven : 9h00–12h00 / Lun et Jeu : 14h–17h</p></div></div>
-        <div class="info-item"><SvgIcon name="star" size={20} /><div><strong>Téléphone</strong><p>05 56 00 00 00</p></div></div>
-        <div class="info-item"><SvgIcon name="arrow-right" size={20} /><div><strong>Email</strong><p>contact@lapasserelle-blanquefort.fr</p></div></div>
-      </div>
-      <div class="map-wrap">
-        <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" aria-label="Plan schématique">
-          <rect width="360" height="220" fill="#F0F4F8" rx="10"/>
-          <rect x="20" y="30" width="60" height="40" fill="#D1D9E0" rx="3"/>
-          <rect x="90" y="20" width="50" height="55" fill="#D1D9E0" rx="3"/>
-          <rect x="240" y="25" width="70" height="45" fill="#D1D9E0" rx="3"/>
-          <rect x="270" y="85" width="55" height="40" fill="#D1D9E0" rx="3"/>
-          <rect x="240" y="140" width="80" height="50" fill="#D1D9E0" rx="3"/>
-          <rect x="20" y="150" width="55" height="45" fill="#D1D9E0" rx="3"/>
-          <rect x="85" y="155" width="40" height="40" fill="#D1D9E0" rx="3"/>
-          <rect x="0" y="120" width="360" height="16" fill="#fff" opacity=".9"/>
-          <line x1="0" y1="128" x2="360" y2="128" stroke="#C8D0D8" stroke-width="1" stroke-dasharray="8,6"/>
-          <rect x="155" y="0" width="14" height="220" fill="#fff" opacity=".9"/>
-          <rect x="155" y="0" width="80" height="120" fill="#D4EDDA" opacity=".4"/>
-          <text x="5" y="117" font-size="7" fill="#8A9AAA" font-family="sans-serif">Rue de la Fraternité</text>
-          <text x="170" y="117" font-size="7" fill="#8A9AAA" font-family="sans-serif">Av. de la République</text>
-          <circle cx="162" cy="128" r="14" fill="#1A56DB" opacity=".15"/>
-          <circle cx="162" cy="128" r="8" fill="#1A56DB"/>
-          <circle cx="162" cy="128" r="3" fill="#fff"/>
-          <rect x="170" y="108" width="80" height="22" fill="white" rx="4" filter="drop-shadow(0 1px 3px rgba(0,0,0,.2))"/>
-          <text x="175" y="121" font-size="9" fill="#1A2E4A" font-weight="600" font-family="sans-serif">La Passerelle</text>
-        </svg>
-      </div>
+
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="hero-overline">Association La Passerelle</span>
+      <h1>Nous contacter</h1>
+      <p>Notre équipe vous répond du lundi au vendredi, de 9h à 17h. N'hésitez pas à passer nous voir directement.</p>
     </div>
-    <div class="contact-form-wrap">
-      <h2>Envoyer un message</h2>
-      <div class="demo-notice"><SvgIcon name="alert" size={16} /><span>Formulaire désactivé — site de démonstration.</span></div>
-      <form class="contact-form contact-form--disabled" aria-disabled="true">
-        <div class="form-row">
-          <div class="form-group"><label>Prénom</label><input type="text" value="Jean" disabled /></div>
-          <div class="form-group"><label>Nom</label><input type="text" value="Martin" disabled /></div>
+  </section>
+
+  <!-- Coordonnées + Formulaire -->
+  <section class="section-contact">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- Infos -->
+        <div class="contact-infos">
+          <span class="section-overline">Coordonnées</span>
+          <h2 class="infos-title">Où nous<br/><em>trouver ?</em></h2>
+
+          <div class="infos-list">
+            {infos.map(info => (
+              <div class="info-row">
+                <span class="info-label">{info.label}</span>
+                <span class="info-value">{info.value}</span>
+              </div>
+            ))}
+          </div>
+
+          <!-- Plan schématique -->
+          <div class="map-wrap">
+            <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" aria-label="Plan schématique de localisation">
+              <rect width="360" height="220" fill="#EDE8DF"/>
+              <rect x="20" y="30" width="60" height="40" fill="#D6CFBF" rx="2"/>
+              <rect x="90" y="20" width="50" height="55" fill="#D6CFBF" rx="2"/>
+              <rect x="240" y="25" width="70" height="45" fill="#D6CFBF" rx="2"/>
+              <rect x="270" y="85" width="55" height="40" fill="#D6CFBF" rx="2"/>
+              <rect x="240" y="140" width="80" height="50" fill="#D6CFBF" rx="2"/>
+              <rect x="20" y="150" width="55" height="45" fill="#D6CFBF" rx="2"/>
+              <rect x="85" y="155" width="40" height="40" fill="#D6CFBF" rx="2"/>
+              <!-- Routes -->
+              <rect x="0" y="120" width="360" height="14" fill="#F5F0E8" opacity=".95"/>
+              <rect x="155" y="0" width="12" height="220" fill="#F5F0E8" opacity=".95"/>
+              <!-- Labels rues -->
+              <text x="5" y="116" font-size="6.5" fill="#9A8F7A" font-family="sans-serif">Rue de la Fraternité</text>
+              <text x="170" y="116" font-size="6.5" fill="#9A8F7A" font-family="sans-serif">Av. de la République</text>
+              <!-- Marqueur -->
+              <circle cx="161" cy="127" r="16" fill="#D97706" opacity=".15"/>
+              <circle cx="161" cy="127" r="8" fill="#D97706"/>
+              <circle cx="161" cy="127" r="3" fill="#fff"/>
+              <!-- Tooltip -->
+              <rect x="170" y="108" width="82" height="22" fill="white" rx="3" filter="drop-shadow(0 1px 4px rgba(0,0,0,.15))"/>
+              <text x="175" y="122" font-size="9" fill="#0C1F3F" font-weight="700" font-family="sans-serif">La Passerelle</text>
+            </svg>
+          </div>
         </div>
-        <div class="form-group"><label>Email</label><input type="email" value="jean.martin@email.fr" disabled /></div>
-        <div class="form-group"><label>Objet</label><input type="text" value="Demande d'information" disabled /></div>
-        <div class="form-group"><label>Message</label><textarea rows="5" disabled>Bonjour, je souhaite obtenir des informations sur l'épicerie sociale.</textarea></div>
-        <button type="submit" disabled>Envoyer</button>
-      </form>
+
+        <!-- Formulaire -->
+        <div class="contact-form-wrap">
+          <span class="section-overline">Message</span>
+          <h2 class="form-title">Envoyer un<br/><em>message</em></h2>
+
+          <div class="demo-notice">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Formulaire désactivé — site de démonstration.
+          </div>
+
+          <form class="contact-form contact-form--disabled" aria-disabled="true">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prenom">Prénom</label>
+                <input id="prenom" type="text" value="Jean" disabled />
+              </div>
+              <div class="form-group">
+                <label for="nom">Nom</label>
+                <input id="nom" type="text" value="Martin" disabled />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" type="email" value="jean.martin@email.fr" disabled />
+            </div>
+            <div class="form-group">
+              <label for="objet">Objet</label>
+              <input id="objet" type="text" value="Demande d'information" disabled />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="5" disabled>Bonjour, je souhaite obtenir des informations sur l'épicerie sociale.</textarea>
+            </div>
+            <button type="submit" disabled>
+              Envoyer le message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
     </div>
-  </div></section>
+  </section>
+
 </Layout>
+
 <style>
-  .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-2xl); }
-  .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
-  .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); }
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); }
-  .contact-info h2, .contact-form-wrap h2 { font-size: 28px; margin-bottom: var(--space-lg); }
-  .info-list { display: flex; flex-direction: column; gap: var(--space-md); margin-bottom: var(--space-xl); }
-  .info-item { display: flex; align-items: flex-start; gap: var(--space-md); }
-  .info-item svg { color: var(--blue); flex-shrink: 0; margin-top: 2px; }
-  .info-item strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
-  .info-item p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
-  .map-wrap { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+  /* ── Hero ── */
+  .page-hero {
+    background: var(--cream);
+    padding: var(--space-3xl) 0 var(--space-2xl);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-overline {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-md);
+  }
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    margin-bottom: var(--space-md);
+  }
+  .page-hero p {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ── Section ── */
+  .section-contact {
+    background: var(--cream);
+    padding: var(--space-3xl) 0;
+  }
+  .section-overline {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-sm);
+  }
+
+  /* ── Layout 2 colonnes ── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-3xl);
+    align-items: start;
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Infos ── */
+  .infos-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    margin-top: var(--space-sm);
+    margin-bottom: var(--space-2xl);
+  }
+  .infos-title em { color: var(--gold); font-style: italic; }
+
+  .infos-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--space-2xl);
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: var(--space-lg);
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .info-value {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  /* ── Plan ── */
+  .map-wrap {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
   .map-wrap svg { width: 100%; display: block; }
-  .demo-notice { display: flex; align-items: flex-start; gap: 10px; background: #FEF3C7; border: 1px solid #D97706; border-radius: var(--radius); padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-lg); font-size: 13px; color: #92400E; }
+
+  /* ── Formulaire ── */
+  .form-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    margin-top: var(--space-sm);
+    margin-bottom: var(--space-xl);
+  }
+  .form-title em { color: var(--gold); font-style: italic; }
+
+  .demo-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 12px;
+    margin-bottom: var(--space-xl);
+  }
   .demo-notice svg { color: var(--gold); flex-shrink: 0; }
-  .contact-form { display: flex; flex-direction: column; gap: var(--space-md); }
-  .contact-form--disabled { opacity: .55; pointer-events: none; user-select: none; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
-  .form-group label { font-size: 13px; font-weight: 600; }
-  .form-group input, .form-group textarea { padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; background: var(--cream); }
-  .contact-form button { align-self: flex-start; background: var(--blue); color: #fff; padding: 12px 28px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; border: none; }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .contact-form--disabled {
+    opacity: .55;
+    pointer-events: none;
+    user-select: none;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .form-group input,
+  .form-group textarea {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; }
+
+  .contact-form button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--gold);
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--gold);
+    padding: 0 0 2px;
+    cursor: pointer;
+    margin-top: var(--space-sm);
+    transition: gap .25s, color .2s;
+  }
+  .contact-form button:hover { color: #b45309; gap: 16px; }
+  .contact-form button svg { flex-shrink: 0; transition: transform .25s; }
+  .contact-form button:hover svg { transform: translateX(4px); }
 </style>

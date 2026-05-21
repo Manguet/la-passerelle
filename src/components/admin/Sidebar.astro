@@ -7,7 +7,7 @@ const { pole, activeSection } = Astro.props;
 
 const menus: Record<string, { label: string; href: string; section: string }[]> = {
   global: [
-    { label: 'Dashboard', href: '/admin', section: 'dashboard' },
+    { label: 'Tableau de bord', href: '/admin', section: 'dashboard' },
   ],
   social: [
     { label: 'Tableau de bord', href: '/admin/social', section: 'dashboard' },
@@ -22,62 +22,143 @@ const menus: Record<string, { label: string; href: string; section: string }[]> 
   ],
   sorties: [
     { label: 'Tableau de bord', href: '/admin/sorties', section: 'dashboard' },
-    { label: 'Sorties', href: '/admin/sorties', section: 'sorties' },
   ],
 };
 
+const poleLabel: Record<string, string> = {
+  global:   'Vue globale',
+  social:   'Suivi social',
+  epicerie: 'Épicerie',
+  sorties:  'Sorties',
+};
+
 const items = menus[pole] ?? menus.global;
-const poleColors: Record<string, string> = { social: '#1A56DB', epicerie: '#D97706', sorties: '#2D8A4E', global: '#0C1F3F' };
-const color = poleColors[pole] ?? '#0C1F3F';
 ---
-<aside class="sidebar" style={`--sidebar-accent: ${color};`}>
+
+<aside class="sidebar">
+  <!-- Logo -->
   <div class="sidebar-brand">
-    <img src="/images/logo-passerelle.jpg" alt="La Passerelle" height="32" />
-    <span>Administration</span>
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="40" height="40" rx="4" fill="#D97706" opacity=".15"/>
+      <path d="M8 28 Q20 10 32 28" stroke="#D97706" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M12 28 Q20 16 28 28" stroke="#D97706" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6"/>
+    </svg>
+    <div class="sidebar-brand-text">
+      <span class="sidebar-brand-name">La Passerelle</span>
+      <span class="sidebar-brand-sub">Administration</span>
+    </div>
   </div>
-  <nav class="sidebar-nav">
+
+  <!-- Pôle actif -->
+  <div class="sidebar-pole-label">{poleLabel[pole]}</div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav" aria-label="Navigation admin">
     {items.map(item => (
-      <a href={item.href} class={`sidebar-link ${activeSection === item.section ? 'sidebar-link--active' : ''}`}>
+      <a
+        href={item.href}
+        class={`sidebar-link ${activeSection === item.section ? 'sidebar-link--active' : ''}`}
+      >
         {item.label}
       </a>
     ))}
   </nav>
+
+  <!-- Footer -->
   <div class="sidebar-footer">
-    <a href="/" class="sidebar-link-out">← Voir le site</a>
+    <a href="/" class="sidebar-back">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Voir le site
+    </a>
   </div>
 </aside>
 
 <style>
   .sidebar {
-    background: var(--cream);
-    border-right: 1px solid var(--border);
+    background: #0C1F3F;
     display: flex;
     flex-direction: column;
-    padding: 20px 0;
     min-height: 100%;
   }
+
+  /* Brand */
   .sidebar-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0 20px 20px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 12px;
+    gap: 12px;
+    padding: 20px 20px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
   }
-  .sidebar-brand img { height: 32px; width: auto; object-fit: contain; }
-  .sidebar-brand span { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
-  .sidebar-nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; flex: 1; }
+  .sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .sidebar-brand-name {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .sidebar-brand-sub {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+  }
+
+  /* Pôle label */
+  .sidebar-pole-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #D97706;
+    padding: 18px 20px 10px;
+  }
+
+  /* Nav */
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 12px;
+    flex: 1;
+  }
   .sidebar-link {
     display: block;
     padding: 9px 12px;
-    border-radius: var(--radius-sm);
+    border-radius: 4px;
     font-size: 13px;
     font-weight: 500;
-    color: var(--text-muted);
-    transition: all .15s;
+    color: rgba(255,255,255,.5);
+    transition: color .15s, background .15s;
   }
-  .sidebar-link:hover { background: var(--white); color: var(--text); }
-  .sidebar-link--active { background: var(--white); color: var(--sidebar-accent); font-weight: 600; box-shadow: var(--shadow-sm); }
-  .sidebar-footer { padding: 20px 12px 0; border-top: 1px solid var(--border); margin-top: auto; }
-  .sidebar-link-out { display: block; padding: 9px 12px; font-size: 13px; color: var(--text-muted); }
+  .sidebar-link:hover {
+    color: rgba(255,255,255,.9);
+    background: rgba(255,255,255,.06);
+  }
+  .sidebar-link--active {
+    color: #D97706;
+    background: rgba(217,119,6,.1);
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .sidebar-footer {
+    padding: 16px 12px 20px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    margin-top: auto;
+  }
+  .sidebar-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,.35);
+    transition: color .15s;
+  }
+  .sidebar-back:hover { color: rgba(255,255,255,.7); }
 </style>

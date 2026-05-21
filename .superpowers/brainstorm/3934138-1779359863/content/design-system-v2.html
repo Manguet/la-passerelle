@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Passerelle — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0C1F3F;
+  --blue:    #1A56DB;
+  --blue-m:  #1E40AF;
+  --blue-l:  #DBEAFE;
+  --gold:    #D97706;
+  --gold-l:  #FEF3C7;
+  --cream:   #FAFAF5;
+  --stone:   #94918A;
+  --text:    #111827;
+  --muted:   #6B7280;
+  --border:  #E5E7EB;
+  --white:   #FFFFFF;
+  --r:       10px;
+  --r-lg:    18px;
+}
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════════════════ */
+.ds-header {
+  background: var(--navy);
+  padding: 60px 64px;
+  position: relative;
+  overflow: hidden;
+}
+.ds-header::before {
+  content: 'DS';
+  position: absolute;
+  right: 40px; top: -30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 200px; font-weight: 700;
+  color: rgba(255,255,255,.04);
+  pointer-events: none; user-select: none;
+  line-height: 1;
+}
+.ds-header-arc {
+  position: absolute;
+  bottom: -60px; left: 280px;
+  width: 200px; height: 120px;
+  border-top: 6px solid var(--gold);
+  border-radius: 50% 50% 0 0;
+  opacity: .35;
+}
+.ds-header-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.7); font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 99px; margin-bottom: 20px;
+}
+.ds-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 700; line-height: 1.05;
+  color: var(--white); margin-bottom: 6px;
+}
+.ds-header h1 em { color: var(--gold); font-style: italic; }
+.ds-header p { color: rgba(255,255,255,.55); font-size: 14px; max-width: 480px; }
+.ds-header-meta {
+  position: absolute; right: 64px; top: 60px;
+  text-align: right;
+}
+.ds-header-meta .label { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 4px; }
+.ds-header-meta .val { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: rgba(255,255,255,.7); }
+
+/* ═══════════════════════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════════════════════ */
+.ds-body { padding: 64px; }
+.ds-section { margin-bottom: 72px; }
+.ds-eyebrow {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+}
+.ds-eyebrow-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 700; color: var(--border);
+  line-height: 1; user-select: none;
+}
+.ds-eyebrow-text h2 {
+  font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--blue);
+}
+.ds-eyebrow-text p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════════════════
+   01 — COULEURS
+═══════════════════════════════════════════════════════ */
+.palette-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+}
+.swatch {
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.swatch-color { height: 100px; }
+.swatch.large .swatch-color { height: 140px; }
+.swatch-info { background: var(--white); padding: 10px 12px; }
+.swatch-name { font-size: 12px; font-weight: 700; color: var(--text); }
+.swatch-hex  { font-family: monospace; font-size: 11px; color: var(--stone); margin-top: 1px; }
+.swatch-role { font-size: 10px; color: var(--stone); margin-top: 4px; font-style: italic; }
+
+/* Color-in-context */
+.palette-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+.ctx-dark {
+  background: var(--navy); border-radius: var(--r-lg); padding: 28px 32px;
+  position: relative; overflow: hidden;
+}
+.ctx-dark::after {
+  content: ''; position: absolute; top: -30px; right: -30px;
+  width: 120px; height: 60px;
+  border-top: 5px solid var(--gold);
+  border-radius: 50% 50% 0 0; opacity: .4;
+}
+.ctx-dark .t1 { font-family: 'Cormorant Garamond',serif; font-size: 28px; font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 8px; }
+.ctx-dark .t1 em { color: var(--gold); font-style: italic; }
+.ctx-dark .t2 { font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.6; margin-bottom: 16px; }
+.ctx-dark .btn-gold {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--gold); color: var(--white);
+  font-family: 'Instrument Sans',sans-serif;
+  font-size: 12px; font-weight: 700;
+  padding: 9px 20px; border-radius: var(--r); border: none; cursor: pointer;
+}
+.ctx-light {
+  background: var(--white); border-radius: var(--r-lg); padding: 28px 32px;
+  border: 1px solid var(--border);
+}
+.ctx-light .overline { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+.ctx-light .title { font-family: 'Cormorant Garamond',serif; font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.ctx-light .body { font-size: 12px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+.ctx-light .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+.chip-blue { background: var(--blue-l); color: var(--blue-m); }
+.chip-gold { background: var(--gold-l); color: #92400E; }
+
+/* ═══════════════════════════════════════════════════════
+   02 — TYPOGRAPHIE
+═══════════════════════════════════════════════════════ */
+.type-stage {
+  background: var(--white); border-radius: var(--r-lg);
+  padding: 48px 56px; border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.type-stage::before {
+  content: 'Aa'; position: absolute;
+  right: 40px; top: 10px;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 160px; font-weight: 700; color: #F3F4F6;
+  line-height: 1; pointer-events: none;
+}
+.type-row { display: flex; align-items: baseline; gap: 24px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.type-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.type-meta { width: 110px; flex-shrink: 0; }
+.type-meta-name { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); }
+.type-meta-spec { font-family: monospace; font-size: 10px; color: var(--blue); margin-top: 3px; }
+.type-sample { flex: 1; }
+
+/* ═══════════════════════════════════════════════════════
+   03 — BOUTONS
+═══════════════════════════════════════════════════════ */
+.buttons-showcase {
+  background: var(--white); border-radius: var(--r-lg);
+  padding: 40px; border: 1px solid var(--border);
+}
+.btn-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.btn-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.btn-row-label { width: 80px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); flex-shrink: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'Instrument Sans',sans-serif; font-weight: 600;
+  border: none; cursor: pointer; border-radius: var(--r);
+  text-decoration: none; transition: all .15s;
+}
+.btn-xl { font-size: 15px; padding: 14px 28px; border-radius: 12px; letter-spacing: -.01em; }
+.btn-md { font-size: 13px; padding: 10px 20px; }
+.btn-sm { font-size: 11px; padding: 7px 14px; border-radius: 7px; }
+
+.btn-primary { background: var(--blue); color: var(--white); box-shadow: 0 4px 14px rgba(26,86,219,.3); }
+.btn-navy    { background: var(--navy); color: var(--white); }
+.btn-gold    { background: var(--gold); color: var(--white); box-shadow: 0 4px 14px rgba(217,119,6,.3); }
+.btn-outline { background: transparent; border: 1.5px solid var(--blue); color: var(--blue); }
+.btn-ghost   { background: transparent; color: var(--muted); }
+.btn-soft    { background: var(--blue-l); color: var(--blue-m); }
+
+/* ═══════════════════════════════════════════════════════
+   04 — CARDS ACTIVITÉS
+═══════════════════════════════════════════════════════ */
+.activities-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 16px;
+}
+.act-card {
+  border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,.06);
+  background: var(--white);
+  display: flex; flex-direction: column;
+}
+.act-card-hero {
+  height: 160px;
+  display: flex; align-items: flex-end;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.act-card-hero-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px; opacity: .12;
+}
+.act-card.featured .act-card-hero { height: 220px; }
+.act-card-badge {
+  position: relative; z-index: 1;
+  font-size: 10px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 99px;
+}
+.act-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.act-card-title { font-family: 'Cormorant Garamond',serif; font-size: 20px; font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 6px; }
+.act-card-desc { font-size: 12px; color: var(--muted); line-height: 1.6; flex: 1; }
+.act-card-footer { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+.act-card-rhythm { font-size: 11px; font-weight: 600; color: var(--stone); }
+
+/* ═══════════════════════════════════════════════════════
+   05 — AGENDA TIMELINE
+═══════════════════════════════════════════════════════ */
+.timeline {
+  position: relative;
+  padding-left: 28px;
+  display: flex; flex-direction: column; gap: 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 2px; background: linear-gradient(to bottom, var(--blue), var(--blue-l));
+}
+.tl-item {
+  position: relative;
+  display: grid; grid-template-columns: 80px 1fr;
+  gap: 20px; align-items: start;
+  padding-bottom: 28px;
+}
+.tl-item::before {
+  content: '';
+  position: absolute; left: -33px; top: 8px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--blue); border: 2px solid var(--cream);
+  box-shadow: 0 0 0 3px var(--blue-l);
+}
+.tl-item.gold::before { background: var(--gold); box-shadow: 0 0 0 3px var(--gold-l); }
+.tl-item.past::before { background: var(--border); box-shadow: none; }
+.tl-date { text-align: right; }
+.tl-date-day { font-family: 'Cormorant Garamond',serif; font-size: 32px; font-weight: 700; color: var(--text); line-height: 1; }
+.tl-date-month { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); }
+.tl-content { background: var(--white); border-radius: var(--r); padding: 14px 18px; border: 1px solid var(--border); }
+.tl-item.gold .tl-content { border-color: var(--gold-l); background: #FFFBF0; }
+.tl-name { font-weight: 700; font-size: 13px; color: var(--text); margin-bottom: 3px; }
+.tl-meta { font-size: 11px; color: var(--stone); }
+.tl-tag { display: inline-block; margin-top: 8px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; }
+
+/* ═══════════════════════════════════════════════════════
+   06 — HERO COMPLET
+═══════════════════════════════════════════════════════ */
+.hero-full {
+  border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,.12);
+  position: relative;
+}
+.hero-nav {
+  background: rgba(12,31,63,.9); backdrop-filter: blur(10px);
+  padding: 0 36px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.hero-nav-logo { font-family: 'Cormorant Garamond',serif; font-size: 20px; font-weight: 700; color: var(--white); letter-spacing: -.02em; }
+.hero-nav-logo span { color: var(--gold); }
+.hero-nav-links { display: flex; gap: 2px; }
+.hero-nav-link { font-size: 12px; font-weight: 500; color: rgba(255,255,255,.6); padding: 6px 14px; border-radius: 6px; }
+.hero-nav-link.active { color: var(--white); background: rgba(255,255,255,.08); }
+.hero-nav-cta { background: var(--gold); color: var(--white); font-size: 12px; font-weight: 700; padding: 8px 18px; border-radius: 8px; border: none; cursor: pointer; font-family: inherit; }
+
+.hero-body {
+  background: var(--navy);
+  padding: 64px 56px;
+  display: grid; grid-template-columns: 1fr 340px;
+  gap: 48px; align-items: center;
+  position: relative; overflow: hidden;
+  min-height: 360px;
+}
+.hero-arc-big {
+  position: absolute;
+  top: -120px; right: 200px;
+  width: 400px; height: 200px;
+  border-top: 8px solid var(--gold);
+  border-radius: 50% 50% 0 0;
+  opacity: .15;
+}
+.hero-arc-sm {
+  position: absolute;
+  bottom: -60px; left: 400px;
+  width: 200px; height: 100px;
+  border-top: 4px solid rgba(26,86,219,.5);
+  border-radius: 50% 50% 0 0;
+}
+.hero-bg-text {
+  position: absolute; left: -20px; bottom: -40px;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 180px; font-weight: 700;
+  color: rgba(255,255,255,.03);
+  line-height: 1; pointer-events: none; user-select: none;
+  white-space: nowrap;
+}
+.hero-left { position: relative; z-index: 1; }
+.hero-overline { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px; font-weight: 700; line-height: 1.05;
+  color: var(--white); margin-bottom: 16px;
+}
+.hero-title em { color: var(--gold); font-style: italic; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,.6); line-height: 1.7; margin-bottom: 28px; max-width: 440px; }
+.hero-cta-row { display: flex; gap: 12px; align-items: center; }
+.hero-cta-row .btn-ghost-w { background: transparent; border: 1.5px solid rgba(255,255,255,.2); color: rgba(255,255,255,.8); font-family: inherit; font-size: 13px; font-weight: 600; padding: 10px 20px; border-radius: var(--r); cursor: pointer; }
+
+.hero-right { position: relative; z-index: 1; }
+.hero-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(10px);
+  border-radius: var(--r-lg); padding: 22px;
+}
+.hero-card-title { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.hero-slot { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.hero-slot:last-child { border-bottom: none; }
+.hero-slot-date { font-family: 'Cormorant Garamond',serif; font-size: 22px; font-weight: 700; color: var(--white); width: 40px; text-align: center; line-height: 1; }
+.hero-slot-info { flex: 1; }
+.hero-slot-name { font-size: 12px; font-weight: 600; color: var(--white); }
+.hero-slot-time { font-size: 10px; color: rgba(255,255,255,.45); margin-top: 1px; }
+.hero-slot-tag { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+
+/* ═══════════════════════════════════════════════════════
+   07 — STATS / KPI
+═══════════════════════════════════════════════════════ */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat-card {
+  background: var(--white); border-radius: var(--r-lg);
+  padding: 28px 24px; border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+}
+.stat-card.s1::before { background: var(--blue); }
+.stat-card.s2::before { background: var(--gold); }
+.stat-card.s3::before { background: #16A34A; }
+.stat-card.s4::before { background: var(--navy); }
+.stat-num { font-family: 'Cormorant Garamond',serif; font-size: 52px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.stat-card.s1 .stat-num { color: var(--blue); }
+.stat-card.s2 .stat-num { color: var(--gold); }
+.stat-card.s3 .stat-num { color: #16A34A; }
+.stat-card.s4 .stat-num { color: var(--navy); }
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.stat-sub { font-size: 10px; color: var(--stone); margin-top: 6px; font-style: italic; }
+
+/* ═══════════════════════════════════════════════════════
+   08 — ADMIN TEASER
+═══════════════════════════════════════════════════════ */
+.admin-preview {
+  background: #1A1F2E; border-radius: var(--r-lg);
+  overflow: hidden; display: grid; grid-template-columns: 180px 1fr;
+}
+.admin-sidebar { background: #111827; padding: 20px 0; }
+.admin-logo { padding: 0 16px 16px; border-bottom: 1px solid rgba(255,255,255,.06); margin-bottom: 12px; }
+.admin-logo-name { font-family: 'Cormorant Garamond',serif; font-size: 14px; font-weight: 700; color: var(--white); }
+.admin-logo-sub { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-top: 2px; }
+.admin-nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 16px; font-size: 12px; color: rgba(255,255,255,.4); font-weight: 500; }
+.admin-nav-item.active { color: var(--white); background: rgba(26,86,219,.2); border-right: 2px solid var(--blue); }
+.admin-nav-section { padding: 14px 16px 4px; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.2); }
+.admin-main { padding: 20px; }
+.admin-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.admin-title { font-size: 14px; font-weight: 700; color: var(--white); }
+.admin-date  { font-size: 11px; color: rgba(255,255,255,.3); }
+.admin-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.admin-kpi { background: rgba(255,255,255,.04); border-radius: 8px; padding: 12px; border: 1px solid rgba(255,255,255,.06); }
+.admin-kpi-val { font-family: 'Cormorant Garamond',serif; font-size: 28px; font-weight: 700; color: var(--white); line-height: 1; }
+.admin-kpi-label { font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-top: 4px; }
+.admin-table-header { display: grid; grid-template-columns: 60px 1fr 100px 80px; gap: 10px; padding: 6px 10px; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.25); }
+.admin-table-row { display: grid; grid-template-columns: 60px 1fr 100px 80px; gap: 10px; padding: 9px 10px; font-size: 11px; color: rgba(255,255,255,.7); border-radius: 6px; background: rgba(255,255,255,.03); margin-bottom: 4px; align-items: center; }
+.admin-pill { font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+.admin-pill.conf { background: rgba(22,163,74,.2); color: #4ADE80; }
+.admin-pill.att  { background: rgba(217,119,6,.2); color: #FCD34D; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="ds-header">
+  <div class="ds-header-arc"></div>
+  <div class="ds-header-tag">
+    <span style="width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block"></span>
+    Design System v1.0
+  </div>
+  <h1>La <em>Passerelle</em></h1>
+  <p>Association à caractère social · Blanquefort · Velliane 2026</p>
+  <div class="ds-header-meta">
+    <div class="label">Display</div>
+    <div class="val">Cormorant Garamond</div>
+    <div class="label" style="margin-top:10px">Corps</div>
+    <div class="val" style="font-family:'Instrument Sans',sans-serif;font-size:13px">Instrument Sans</div>
+  </div>
+</div>
+
+<div class="ds-body">
+
+  <!-- 01 COULEURS -->
+  <div class="ds-section">
+    <div class="ds-eyebrow">
+      <div class="ds-eyebrow-num">01</div>
+      <div class="ds-eyebrow-text">
+        <h2>Palette de couleurs</h2>
+        <p>Dérivée du logo — modernisée, contrastée, accessible WCAG AA</p>
+      </div>
+    </div>
+    <div class="palette-grid">
+      <div class="swatch large">
+        <div class="swatch-color" style="background:linear-gradient(135deg,#0C1F3F 0%,#1A3A6B 100%)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Navy — Principal</div>
+          <div class="swatch-hex">#0C1F3F</div>
+          <div class="swatch-role">Fonds sombres · hero · sidebar admin</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1A56DB"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Bleu électrique</div>
+          <div class="swatch-hex">#1A56DB</div>
+          <div class="swatch-role">CTAs · liens · focus</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#DBEAFE"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Bleu pastel</div>
+          <div class="swatch-hex">#DBEAFE</div>
+          <div class="swatch-role">Badges · fonds légers</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#D97706"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Or — Accent</div>
+          <div class="swatch-hex">#D97706</div>
+          <div class="swatch-role">Arc logo · épicerie · urgence</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FAFAF5"></div>
+        <div class="swatch-info" style="border:1px solid #E5E7EB">
+          <div class="swatch-name">Crème — Fond</div>
+          <div class="swatch-hex">#FAFAF5</div>
+          <div class="swatch-role">Background global</div>
+        </div>
+      </div>
+    </div>
+    <div class="palette-story">
+      <div class="ctx-dark">
+        <div class="t1">Un lieu pour se<br/>retrouver &amp; <em>avancer.</em></div>
+        <div class="t2">Couleurs sombres en action — hero, sections éditoriales, admin. L'arc doré du logo comme signature.</div>
+        <button class="btn-gold">Prendre rendez-vous →</button>
+      </div>
+      <div class="ctx-light">
+        <div class="overline">Nos activités</div>
+        <div class="title">Ateliers &amp; animations</div>
+        <div class="body">Couleurs claires en action — cards, sections informatives. Le bleu pour les actions, l'or pour les services phares comme l'épicerie sociale.</div>
+        <div class="chips">
+          <span class="chip chip-blue">Atelier français</span>
+          <span class="chip chip-gold">Épicerie sociale</span>
+          <span class="chip chip-blue">Animations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 TYPO -->
+  <div class="ds-section">
+    <div class="ds-eyebrow">
+      <div class="ds-eyebrow-num">02</div>
+      <div class="ds-eyebrow-text">
+        <h2>Typographie</h2>
+        <p>Cormorant Garamond — display élégant issu de l'ADN du logo · Instrument Sans — corps moderne et lisible</p>
+      </div>
+    </div>
+    <div class="type-stage">
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Display XL</div><div class="type-meta-spec">Cormorant 700<br/>56px / 1.05</div></div>
+        <div class="type-sample" style="font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:700;line-height:1.05;color:var(--text)">La <em style="color:var(--gold)">Passerelle</em></div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Display LG</div><div class="type-meta-spec">Cormorant 700<br/>36px / 1.1</div></div>
+        <div class="type-sample" style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--text)">Épicerie sociale &amp; ateliers</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Titre section</div><div class="type-meta-spec">Cormorant 600<br/>24px / 1.2</div></div>
+        <div class="type-sample" style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--text)">Prochains événements de l'association</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Corps</div><div class="type-meta-spec">Instrument 400<br/>14px / 1.7</div></div>
+        <div class="type-sample" style="font-size:14px;color:var(--muted);line-height:1.7;max-width:500px">L'association La Passerelle propose un espace de vie sociale ouvert à tous les habitants de Blanquefort : ateliers d'apprentissage du français, animations collectives et épicerie sociale sous conditions de ressources.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Label</div><div class="type-meta-spec">Instrument 700<br/>10px / uppercase</div></div>
+        <div class="type-sample" style="font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)">Nos activités · Agenda · Épicerie sociale</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-meta-name">Chiffre clé</div><div class="type-meta-spec">Cormorant 700<br/>64px · couleur</div></div>
+        <div class="type-sample" style="display:flex;gap:40px;align-items:baseline">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:700;color:var(--blue);line-height:1">127</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:700;color:var(--gold);line-height:1">48</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:700;color:var(--navy);line-height:1">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 BOUTONS -->
+  <div class="ds-section">
+    <div class="ds-eyebrow">
+      <div class="ds-eyebrow-num">03</div>
+      <div class="ds-eyebrow-text"><h2>Boutons</h2><p>5 variantes · 3 tailles · ombres intentionnelles sur les CTAs primaires</p></div>
+    </div>
+    <div class="buttons-showcase">
+      <div class="btn-row">
+        <div class="btn-row-label">XL</div>
+        <button class="btn btn-primary btn-xl">Prendre rendez-vous →</button>
+        <button class="btn btn-gold btn-xl">Accéder à l'épicerie →</button>
+      </div>
+      <div class="btn-row">
+        <div class="btn-row-label">MD</div>
+        <button class="btn btn-primary btn-md">Prendre rendez-vous</button>
+        <button class="btn btn-gold btn-md">Épicerie sociale</button>
+        <button class="btn btn-navy btn-md">Voir l'agenda</button>
+        <button class="btn btn-outline btn-md">En savoir plus</button>
+        <button class="btn btn-soft btn-md">Nos activités</button>
+        <button class="btn btn-ghost btn-md">Annuler</button>
+      </div>
+      <div class="btn-row">
+        <div class="btn-row-label">SM</div>
+        <button class="btn btn-primary btn-sm">S'inscrire</button>
+        <button class="btn btn-gold btn-sm">RDV épicerie</button>
+        <button class="btn btn-outline btn-sm">Voir</button>
+        <button class="btn btn-soft btn-sm">Détails</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 CARDS -->
+  <div class="ds-section">
+    <div class="ds-eyebrow">
+      <div class="ds-eyebrow-num">04</div>
+      <div class="ds-eyebrow-text"><h2>Cards activités</h2><p>Photo-background · badge flottant · footer action</p></div>
+    </div>
+    <div class="activities-grid">
+      <div class="act-card featured">
+        <div class="act-card-hero" style="background:linear-gradient(135deg,var(--navy) 0%,var(--blue-m) 100%)">
+          <div class="act-card-hero-bg">🧑‍🏫</div>
+          <span class="act-card-badge" style="background:var(--gold);color:white">Phare</span>
+        </div>
+        <div class="act-card-body">
+          <div class="act-card-title">Apprentissage du français</div>
+          <div class="act-card-desc">Cours hebdomadaires pour adultes tous niveaux, animés par des bénévoles qualifiés.</div>
+          <div class="act-card-footer">
+            <span class="act-card-rhythm">Chaque mardi · 14h</span>
+            <button class="btn btn-primary btn-sm">S'inscrire</button>
+          </div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-hero" style="background:linear-gradient(135deg,#92400E,var(--gold))">
+          <div class="act-card-hero-bg">🛒</div>
+          <span class="act-card-badge" style="background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.2)">Sur RDV</span>
+        </div>
+        <div class="act-card-body">
+          <div class="act-card-title">Épicerie sociale</div>
+          <div class="act-card-desc">Accès sous conditions de ressources. Prise de rendez-vous obligatoire.</div>
+          <div class="act-card-footer">
+            <span class="act-card-rhythm">Lun, Mer, Ven</span>
+            <button class="btn btn-gold btn-sm">Réserver</button>
+          </div>
+        </div>
+      </div>
+      <div class="act-card">
+        <div class="act-card-hero" style="background:linear-gradient(135deg,#1E293B,#374151)">
+          <div class="act-card-hero-bg">🎉</div>
+          <span class="act-card-badge" style="background:var(--blue-l);color:var(--blue-m)">Tout public</span>
+        </div>
+        <div class="act-card-body">
+          <div class="act-card-title">Animations &amp; café associatif</div>
+          <div class="act-card-desc">Rencontres conviviales ouvertes à tous les habitants de Blanquefort.</div>
+          <div class="act-card-footer">
+            <span class="act-card-rhythm">1 × / mois</span>
+            <button class="btn btn-outline btn-sm">Voir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 AGENDA TIMELINE -->
+  <div class="ds-section">
+    <div class="ds-eyebrow">
+      <div class="ds-eyebrow-num">05</div>
+      <div class="ds-eyebrow-text"><h2>Agenda — vue timeline</h2><p>Date mise en avant · code couleur par type d'événement</p></div>
+    </div>
+    <div style="background:var(--white);border-radius:var(--r-lg);padding:32px 40px;border:1px solid var(--border);max-width:560px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:24px">Mai — Juin 2026</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-day">27</div><div class="tl-date-month">Mai</div></div>
+          <div class="tl-content">
+            <div class="tl-name">Atelier français — niveau débutant</div>
+            <div class="tl-meta">14h00 – 16h00 · Salle polyvalente</div>
+            <span class="tl-tag" style="background:var(--blue-l);color:var(--blue-m)">Inscriptions ouvertes</span>
+          </div>
+        </div>
+        <div class="tl-item gold">
+          <div class="tl-date"><div class="tl-date-day" style="color:var(--gold)">30</div><div class="tl-date-month">Mai</div></div>
+          <div class="tl-content">
+            <div class="tl-name">Permanence épicerie sociale</div>
+            <div class="tl-meta">09h00 – 12h00 · Sur rendez-vous</div>
+            <span class="tl-tag" style="background:var(--gold-l);color:#92400E">RDV requis</span>
+          </div>
+        </div>
+        <div class="tl-item past">
+          <div class="tl-date"><div class="tl-date-day" style="color:var(--stone)">03</div><div class="tl-date-month" style="color:var(--border)">Jun</div></div>
+          <div class="tl-content" style="opacity:.5">
+            <div class="tl-name">Café associatif mensuel</div>
+            <div class="tl-meta">17h00 – 19h00 · Tout public</div>
+            <span class="tl-tag" style="background:#FEE2E2;color:#991B1B">Complet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 STATS -->
+  <div class="ds-section">
+    <div class="ds-eyebrow">
+      <div class="ds-eyebrow-num">06</div>
+      <div class="ds-eyebrow-text"><h2>Chiffres clés</h2><p>Cormorant en grand — impact visuel fort sur les données de l'association</p></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card s1">
+        <div class="stat-num">127</div>
+        <div class="stat-label">Bénéficiaires actifs</div>
+        <div class="stat-sub">épicerie sociale</div>
+      </div>
+      <div class="stat-card s2">
+        <div class="stat-num">48</div>
+        <div class="stat-label">Bénévoles impliqués</div>
+        <div class="stat-sub">saison 2025–2026</div>
+      </div>
+      <div class="stat-card s3">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Ateliers réguliers</div>
+        <div class="stat-sub">par semaine en moyenne</div>
+      </div>
+      <div class="stat-card s4">
+        <div class="stat-num">+12</div>
+        <div class="stat-label">Ans d'existence</div>
+        <div class="stat-sub">au service de Blanquefort</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 HERO -->
+  <div class="ds-section">
+    <div class="ds-eyebrow">
+      <div class="ds-eyebrow-num">07</div>
+      <div class="ds-eyebrow-text"><h2>Aperçu page d'accueil</h2><p>Nav + hero complet — ambiance finale</p></div>
+    </div>
+    <div class="hero-full">
+      <div class="hero-nav">
+        <div class="hero-nav-logo">La <span>Passerelle</span></div>
+        <div class="hero-nav-links">
+          <div class="hero-nav-link active">Accueil</div>
+          <div class="hero-nav-link">Activités</div>
+          <div class="hero-nav-link">Agenda</div>
+          <div class="hero-nav-link">Épicerie</div>
+          <div class="hero-nav-link">Contact</div>
+        </div>
+        <button class="hero-nav-cta">Prendre RDV</button>
+      </div>
+      <div class="hero-body">
+        <div class="hero-arc-big"></div>
+        <div class="hero-arc-sm"></div>
+        <div class="hero-bg-text">PASSERELLE</div>
+        <div class="hero-left">
+          <div class="hero-overline">Espace de vie sociale · Blanquefort</div>
+          <div class="hero-title">Un lieu pour<br/>se retrouver<br/>&amp; <em>avancer.</em></div>
+          <div class="hero-sub">Ateliers, animations et épicerie sociale pour tous les habitants de Blanquefort. Ouvert à tous, accessible à chacun.</div>
+          <div class="hero-cta-row">
+            <button class="btn btn-gold btn-xl">Prendre rendez-vous →</button>
+            <button class="hero-cta-row btn-ghost-w">Découvrir les activités</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-card">
+            <div class="hero-card-title">Prochains événements</div>
+            <div class="hero-slot">
+              <div class="hero-slot-date">27</div>
+              <div class="hero-slot-info">
+                <div class="hero-slot-name">Atelier français</div>
+                <div class="hero-slot-time">14h00 · Salle polyvalente</div>
+              </div>
+              <span class="hero-slot-tag" style="background:var(--blue-l);color:var(--blue-m)">Ouvert</span>
+            </div>
+            <div class="hero-slot">
+              <div class="hero-slot-date" style="color:var(--gold)">30</div>
+              <div class="hero-slot-info">
+                <div class="hero-slot-name">Épicerie sociale</div>
+                <div class="hero-slot-time">09h00 · Sur RDV</div>
+              </div>
+              <span class="hero-slot-tag" style="background:var(--gold-l);color:#92400E">RDV</span>
+            </div>
+            <div class="hero-slot">
+              <div class="hero-slot-date" style="color:rgba(255,255,255,.3)">03</div>
+              <div class="hero-slot-info">
+                <div class="hero-slot-name" style="color:rgba(255,255,255,.35)">Café associatif</div>
+                <div class="hero-slot-time">17h00 · Tout public</div>
+              </div>
+              <span class="hero-slot-tag" style="background:rgba(220,38,38,.2);color:#FCA5A5">Complet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 ADMIN -->
+  <div class="ds-section">
+    <div class="ds-eyebrow">
+      <div class="ds-eyebrow-num">08</div>
+      <div class="ds-eyebrow-text"><h2>Interface admin</h2><p>Dark · sidebar · dashboard — adapté aux bénévoles non techniques</p></div>
+    </div>
+    <div class="admin-preview">
+      <div class="admin-sidebar">
+        <div class="admin-logo">
+          <div class="admin-logo-name">La Passerelle</div>
+          <div class="admin-logo-sub">Administration</div>
+        </div>
+        <div class="admin-nav-section">Principal</div>
+        <div class="admin-nav-item active">
+          <span>📊</span> Dashboard
+        </div>
+        <div class="admin-nav-item"><span>📅</span> Agenda</div>
+        <div class="admin-nav-item"><span>🗓</span> Rendez-vous</div>
+        <div class="admin-nav-section">Épicerie</div>
+        <div class="admin-nav-item"><span>🛒</span> Stock</div>
+        <div class="admin-nav-item"><span>👥</span> Bénéficiaires</div>
+        <div class="admin-nav-section">Contenu</div>
+        <div class="admin-nav-item"><span>📝</span> Actualités</div>
+        <div class="admin-nav-item"><span>⚙</span> Paramètres</div>
+      </div>
+      <div class="admin-main">
+        <div class="admin-topbar">
+          <div class="admin-title">Dashboard</div>
+          <div class="admin-date">Mercredi 21 mai 2026</div>
+        </div>
+        <div class="admin-kpis">
+          <div class="admin-kpi">
+            <div class="admin-kpi-val" style="color:#60A5FA">4</div>
+            <div class="admin-kpi-label">RDV aujourd'hui</div>
+          </div>
+          <div class="admin-kpi">
+            <div class="admin-kpi-val" style="color:#FCD34D">12</div>
+            <div class="admin-kpi-label">Inscriptions atelier</div>
+          </div>
+          <div class="admin-kpi">
+            <div class="admin-kpi-val" style="color:#4ADE80">89%</div>
+            <div class="admin-kpi-label">Stock épicerie</div>
+          </div>
+        </div>
+        <div class="admin-table-header">
+          <div>Heure</div><div>Bénéficiaire</div><div>Motif</div><div>Statut</div>
+        </div>
+        <div class="admin-table-row">
+          <div style="color:rgba(255,255,255,.9);font-weight:600">09h00</div>
+          <div>Marie D.</div>
+          <div>Épicerie sociale</div>
+          <div><span class="admin-pill conf">Confirmé</span></div>
+        </div>
+        <div class="admin-table-row">
+          <div style="color:rgba(255,255,255,.9);font-weight:600">10h30</div>
+          <div>Ahmed K.</div>
+          <div>Atelier français</div>
+          <div><span class="admin-pill att">En attente</span></div>
+        </div>
+        <div class="admin-table-row">
+          <div style="color:rgba(255,255,255,.9);font-weight:600">14h00</div>
+          <div>Sophie B.</div>
+          <div>Renseignements</div>
+          <div><span class="admin-pill conf">Confirmé</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

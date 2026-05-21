@@ -1,76 +1,485 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SvgIcon from '../components/ui/SvgIcon.astro';
-const poleLabel: Record<string, string> = { social: 'Suivi social', epicerie: 'Épicerie', sorties: 'Sorties' };
-const poleColor: Record<string, string> = { social: 'var(--blue)', epicerie: 'var(--gold)', sorties: 'var(--green)' };
+import SectionDivider from '../components/ui/SectionDivider.astro';
+
+const poleLabel: Record<string, string> = {
+  social:   'Suivi social',
+  epicerie: 'Épicerie',
+  sorties:  'Sorties',
+};
+
 const missions = [
-  { pole: 'social', titre: 'Bénévole suivi social', desc: "Accueillez les bénéficiaires lors des permanences, aidez aux démarches administratives, participez aux ateliers. Formation assurée.", engagement: 'À partir de 2h/semaine' },
-  { pole: 'epicerie', titre: 'Bénévole épicerie', desc: "Réceptionnez les dons, aidez les bénéficiaires à constituer leur panier, gérez les stocks avec notre outil.", engagement: 'À partir de 3h/semaine' },
-  { pole: 'sorties', titre: 'Accompagnateur·rice sorties', desc: "Encadrez les sorties, gérez la logistique transport et les inscriptions, animez les temps de découverte.", engagement: '1 sortie par mois' },
+  {
+    num: '01',
+    pole: 'social',
+    titre: 'Bénévole suivi social',
+    desc: "Accueillez les bénéficiaires lors des permanences, aidez aux démarches administratives, participez aux ateliers. Formation assurée.",
+    engagement: 'À partir de 2h/semaine',
+    details: ['Permanences lundi et jeudi', 'Ateliers numériques et FLE', 'Orientation et accompagnement'],
+  },
+  {
+    num: '02',
+    pole: 'epicerie',
+    titre: 'Bénévole épicerie',
+    desc: "Réceptionnez les dons, aidez les bénéficiaires à constituer leur panier, gérez les stocks avec notre outil.",
+    engagement: 'À partir de 3h/semaine',
+    details: ['Réception et tri des dons', 'Accueil des familles', 'Gestion des stocks'],
+  },
+  {
+    num: '03',
+    pole: 'sorties',
+    titre: 'Accompagnateur·rice sorties',
+    desc: "Encadrez les sorties, gérez la logistique transport et les inscriptions, animez les temps de découverte.",
+    engagement: '1 sortie par mois',
+    details: ['Organisation et logistique', 'Encadrement sur place', 'Animation des groupes'],
+  },
+];
+
+const temoignages = [
+  {
+    texte: "Je viens chaque jeudi matin. Voir les gens avancer dans leurs démarches, c'est tellement gratifiant.",
+    prenom: 'Sophie',
+    role: 'Bénévole suivi social depuis 2 ans',
+    initiale: 'S',
+  },
+  {
+    texte: "L'épicerie m'a permis de rester actif depuis ma retraite tout en rendant service. Je ne regrette pas une seconde.",
+    prenom: 'Marc',
+    role: 'Bénévole épicerie depuis 1 an',
+    initiale: 'M',
+  },
 ];
 ---
+
 <Layout title="Nous rejoindre">
-  <section class="page-hero"><div class="container"><h1>Rejoignez notre équipe</h1><p>47 bénévoles s'engagent chaque semaine. Rejoignez-nous !</p></div></section>
-  <section class="section"><div class="container">
-    <h2 class="section-title">Nos missions bénévoles</h2>
-    <div class="missions-grid">
-      {missions.map(m => (
-        <div class="mission-card">
-          <div class="mc-header"><span class="mc-pole" style={`color: ${poleColor[m.pole]}`}>{poleLabel[m.pole]}</span><span class="mc-engagement">{m.engagement}</span></div>
-          <h3>{m.titre}</h3>
-          <p>{m.desc}</p>
-        </div>
-      ))}
+
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="hero-overline">Rejoindre La Passerelle</span>
+      <h1>Devenez bénévole</h1>
+      <p>47 bénévoles s'engagent chaque semaine auprès des habitants de Blanquefort. Votre temps, quelle que soit sa durée, change des vies.</p>
     </div>
-  </div></section>
-  <section class="section section--white"><div class="container form-wrap">
-    <h2>Devenir bénévole</h2>
-    <div class="demo-notice"><SvgIcon name="alert" size={16} /><span>Formulaire désactivé — site de démonstration.</span></div>
-    <form class="contact-form contact-form--disabled" aria-disabled="true">
-      <div class="form-row">
-        <div class="form-group"><label>Prénom</label><input type="text" value="Marie" disabled /></div>
-        <div class="form-group"><label>Nom</label><input type="text" value="Dupont" disabled /></div>
+  </section>
+
+  <!-- Missions -->
+  <section class="section-missions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-overline">Nos missions</span>
+        <h2 class="section-title">Où pouvez-vous <em>nous aider ?</em></h2>
       </div>
-      <div class="form-group"><label>Email</label><input type="email" value="marie.dupont@email.fr" disabled /></div>
-      <div class="form-group"><label>Pôle souhaité</label><select disabled><option>Suivi social</option><option>Épicerie sociale</option><option>Sorties pédagogiques</option></select></div>
-      <div class="form-group"><label>Motivations</label><textarea rows="4" disabled>Disponible le jeudi matin, souhait d'accompagner les bénéficiaires.</textarea></div>
-      <button type="submit" disabled>Envoyer ma candidature</button>
-    </form>
-  </div></section>
-  <section class="section"><div class="container">
-    <h2 class="section-title">Ils témoignent</h2>
-    <div class="temoignages">
-      <blockquote class="temoignage"><p>"Je viens chaque jeudi matin. Voir les gens avancer dans leurs démarches, c'est tellement gratifiant."</p><footer><strong>Sophie</strong>, bénévole suivi social depuis 2 ans</footer></blockquote>
-      <blockquote class="temoignage"><p>"L'épicerie m'a permis de rester actif depuis ma retraite tout en rendant service. Je ne regrette pas une seconde."</p><footer><strong>Marc</strong>, bénévole épicerie depuis 1 an</footer></blockquote>
+      <div class="missions-list">
+        {missions.map(m => (
+          <div class="mission-row">
+            <div class="mission-row__left">
+              <span class="mission-num" aria-hidden="true">{m.num}</span>
+              <div class="mission-row__meta">
+                <span class="mission-pole">{poleLabel[m.pole]}</span>
+                <strong class="mission-titre">{m.titre}</strong>
+                <span class="mission-engagement">{m.engagement}</span>
+              </div>
+            </div>
+            <div class="mission-row__right">
+              <p class="mission-desc">{m.desc}</p>
+              <ul class="mission-details">
+                {m.details.map(d => (
+                  <li>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
-  </div></section>
+  </section>
+
+  <SectionDivider />
+
+  <!-- Témoignages -->
+  <section class="section-temoignages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-overline">Paroles de bénévoles</span>
+        <h2 class="section-title">Ils témoignent</h2>
+      </div>
+      <div class="temoignages-grid">
+        {temoignages.map(t => (
+          <blockquote class="temoignage">
+            <p class="temoignage-texte">« {t.texte} »</p>
+            <footer class="temoignage-footer">
+              <div class="temoignage-avatar">{t.initiale}</div>
+              <div>
+                <strong>{t.prenom}</strong>
+                <span>{t.role}</span>
+              </div>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider />
+
+  <!-- Formulaire -->
+  <section class="section-form">
+    <div class="container">
+      <div class="form-layout">
+
+        <div class="form-intro">
+          <span class="section-overline">Candidature</span>
+          <h2 class="form-title">Rejoindre<br/><em>l'équipe</em></h2>
+          <p>Remplissez ce formulaire et notre coordinatrice vous contactera sous 48h pour un échange informel.</p>
+          <div class="demo-notice">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Formulaire désactivé — site de démonstration.
+          </div>
+        </div>
+
+        <form class="candidature-form candidature-form--disabled" aria-disabled="true">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prenom">Prénom</label>
+              <input id="prenom" type="text" value="Marie" disabled />
+            </div>
+            <div class="form-group">
+              <label for="nom">Nom</label>
+              <input id="nom" type="text" value="Dupont" disabled />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" value="marie.dupont@email.fr" disabled />
+          </div>
+          <div class="form-group">
+            <label for="pole">Pôle souhaité</label>
+            <select id="pole" disabled>
+              <option>Suivi social</option>
+              <option>Épicerie sociale</option>
+              <option>Sorties pédagogiques</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="motivations">Motivations & disponibilités</label>
+            <textarea id="motivations" rows="4" disabled>Disponible le jeudi matin, souhait d'accompagner les bénéficiaires.</textarea>
+          </div>
+          <button type="submit" disabled>
+            Envoyer ma candidature
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
 </Layout>
+
 <style>
-  .mc-pole { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-  .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-2xl); }
-  .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
-  .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); max-width: 560px; }
-  .section-title { font-size: clamp(28px, 3vw, 40px); text-align: center; margin-bottom: var(--space-2xl); }
-  .section--white { background: var(--white); }
-  .missions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
-  .mission-card { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-xl); box-shadow: var(--shadow-sm); }
-  .mc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md); }
-  .mc-engagement { font-size: 11px; color: var(--text-muted); }
-  .mission-card h3 { font-size: 20px; margin-bottom: var(--space-sm); }
-  .mission-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
-  .form-wrap { max-width: 640px; }
-  .form-wrap h2 { font-size: 32px; margin-bottom: var(--space-lg); }
-  .demo-notice { display: flex; align-items: flex-start; gap: 10px; background: #FEF3C7; border: 1px solid #D97706; border-radius: var(--radius); padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-lg); font-size: 13px; color: #92400E; }
+  /* ── Hero ── */
+  .page-hero {
+    background: var(--cream);
+    padding: var(--space-3xl) 0 var(--space-2xl);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-overline {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-md);
+  }
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    margin-bottom: var(--space-md);
+  }
+  .page-hero p {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ── Sections ── */
+  .section-missions,
+  .section-temoignages,
+  .section-form {
+    background: var(--cream);
+    padding: var(--space-3xl) 0;
+  }
+  .section-overline {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-sm);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-header {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── Missions ── */
+  .missions-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .mission-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-2xl);
+    padding: var(--space-xl) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .mission-row:last-child { border-bottom: none; }
+
+  .mission-row__left {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-lg);
+  }
+  .mission-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: -.03em;
+    flex-shrink: 0;
+  }
+  .mission-row__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 4px;
+  }
+  .mission-pole {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .mission-titre {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .mission-engagement {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .mission-row__right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+  .mission-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .mission-details {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mission-details li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .mission-details svg { color: var(--gold); flex-shrink: 0; }
+
+  /* ── Témoignages ── */
+  .temoignages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+  .temoignage {
+    padding: 0 var(--space-2xl) 0 0;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+  .temoignage:last-child {
+    border-right: none;
+    padding-right: 0;
+    padding-left: var(--space-2xl);
+  }
+
+  .temoignage-texte {
+    font-family: var(--font-display);
+    font-size: clamp(18px, 2vw, 24px);
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .temoignage-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border);
+  }
+  .temoignage-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #0C1F3F;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .temoignage-footer strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .temoignage-footer span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ── Formulaire ── */
+  .form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-3xl);
+    align-items: start;
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+  }
+
+  .form-intro p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: var(--space-lg) 0 var(--space-xl);
+    max-width: 360px;
+  }
+  .form-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    margin-top: var(--space-sm);
+  }
+  .form-title em { color: var(--gold); font-style: italic; }
+
+  .demo-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 12px;
+  }
   .demo-notice svg { color: var(--gold); flex-shrink: 0; }
-  .contact-form { display: flex; flex-direction: column; gap: var(--space-md); }
-  .contact-form--disabled { opacity: .55; pointer-events: none; user-select: none; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
-  .form-group label { font-size: 13px; font-weight: 600; }
-  .form-group input, .form-group select, .form-group textarea { padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; background: var(--cream); }
-  .contact-form button { align-self: flex-start; background: var(--blue); color: #fff; padding: 12px 28px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; border: none; }
-  .temoignages { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); }
-  .temoignage { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-xl); box-shadow: var(--shadow-sm); border-left: 3px solid var(--blue); }
-  .temoignage p { font-family: var(--font-display); font-size: 18px; font-style: italic; line-height: 1.6; margin-bottom: var(--space-md); }
-  .temoignage footer { font-size: 13px; color: var(--text-muted); }
+
+  .candidature-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+  .candidature-form--disabled {
+    opacity: .55;
+    pointer-events: none;
+    user-select: none;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; }
+
+  .candidature-form button {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--gold);
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--gold);
+    padding: 0 0 2px;
+    cursor: pointer;
+    transition: gap .25s, color .2s;
+  }
+  .candidature-form button:hover { color: #b45309; gap: 16px; }
+  .candidature-form button svg { flex-shrink: 0; transition: transform .25s; }
+  .candidature-form button:hover svg { transform: translateX(4px); }
 </style>

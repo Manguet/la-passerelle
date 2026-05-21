@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System — La Passerelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Palette dérivée du logo — modernisée */
+    --bleu:       #1B5EA8;
+    --bleu-fonce: #0F3D73;
+    --bleu-clair: #E8F0FB;
+    --or:         #E8A600;
+    --or-clair:   #FEF3CC;
+    --ardoise:    #1E293B;
+    --gris:       #64748B;
+    --gris-clair: #F1F5F9;
+    --blanc:      #FFFFFF;
+    --vert:       #16A34A;
+    --rouge:      #DC2626;
+
+    --radius:  8px;
+    --radius-lg: 14px;
+    --shadow: 0 2px 12px rgba(15,61,115,.08);
+    --shadow-lg: 0 8px 32px rgba(15,61,115,.12);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #F8FAFC;
+    color: var(--ardoise);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ---- STRUCTURE ---- */
+  .ds-section { margin-bottom: 48px; }
+  .ds-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--gris);
+    border-bottom: 1px solid #E2E8F0; padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  .ds-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+
+  /* ---- COULEURS ---- */
+  .swatch {
+    border-radius: var(--radius);
+    overflow: hidden;
+    width: 120px;
+    box-shadow: var(--shadow);
+  }
+  .swatch-color { height: 72px; }
+  .swatch-info { padding: 8px 10px; background: white; font-size: 11px; line-height: 1.4; }
+  .swatch-name { font-weight: 700; color: var(--ardoise); }
+  .swatch-hex  { color: var(--gris); font-family: monospace; }
+  .swatch-use  { color: var(--gris); font-size: 10px; margin-top: 2px; }
+
+  /* ---- TYPO ---- */
+  .type-specimen { background: white; border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow); flex: 1; min-width: 280px; }
+  .type-specimen h4 { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); margin-bottom: 16px; }
+
+  /* ---- COMPOSANTS ---- */
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: var(--radius);
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; text-decoration: none;
+    transition: all .15s;
+  }
+  .btn-primary   { background: var(--bleu); color: white; }
+  .btn-secondary { background: var(--bleu-clair); color: var(--bleu); }
+  .btn-accent    { background: var(--or); color: white; }
+  .btn-outline   { background: transparent; border: 1.5px solid var(--bleu); color: var(--bleu); }
+  .btn-ghost     { background: transparent; color: var(--gris); }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+  .btn-lg { padding: 13px 28px; font-size: 15px; border-radius: 10px; }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 99px; font-size: 11px; font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .badge-bleu    { background: var(--bleu-clair); color: var(--bleu); }
+  .badge-or      { background: var(--or-clair); color: #92600A; }
+  .badge-vert    { background: #DCFCE7; color: var(--vert); }
+  .badge-gris    { background: var(--gris-clair); color: var(--gris); }
+  .badge-rouge   { background: #FEE2E2; color: var(--rouge); }
+
+  /* Card */
+  .card {
+    background: white; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .card-accent  { border-top: 3px solid var(--bleu); }
+  .card-accent-or { border-top: 3px solid var(--or); }
+  .card-body    { padding: 20px; }
+  .card-label   { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); margin-bottom: 6px; }
+  .card-title   { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--ardoise); line-height: 1.3; margin-bottom: 8px; }
+  .card-text    { font-size: 12px; color: var(--gris); line-height: 1.6; }
+  .card-footer  { padding: 12px 20px; background: var(--gris-clair); display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+
+  /* Nav */
+  .nav-demo {
+    background: white; border-radius: var(--radius-lg); padding: 0 20px;
+    box-shadow: var(--shadow); display: flex; align-items: center;
+    gap: 0; height: 60px; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--bleu); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-link { padding: 6px 12px; font-size: 12px; font-weight: 500; color: var(--gris); border-radius: 6px; }
+  .nav-link.active { background: var(--bleu-clair); color: var(--bleu); font-weight: 600; }
+
+  /* Input */
+  .input {
+    font-family: inherit; font-size: 13px;
+    padding: 10px 14px; border: 1.5px solid #CBD5E1;
+    border-radius: var(--radius); background: white;
+    color: var(--ardoise); outline: none; width: 200px;
+    transition: border-color .15s;
+  }
+  .input:focus { border-color: var(--bleu); }
+  .input-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--bleu); display: block; margin-bottom: 4px; }
+
+  /* Alert / notice */
+  .alert { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--radius); font-size: 12px; }
+  .alert-info  { background: var(--bleu-clair); border-left: 3px solid var(--bleu); color: var(--bleu-fonce); }
+  .alert-or    { background: var(--or-clair);   border-left: 3px solid var(--or);   color: #92600A; }
+  .alert-vert  { background: #DCFCE7;            border-left: 3px solid var(--vert); color: #15532E; }
+
+  /* Section hero mini */
+  .hero-demo {
+    background: linear-gradient(135deg, var(--bleu-fonce) 0%, var(--bleu) 100%);
+    border-radius: var(--radius-lg); padding: 32px 36px; color: white;
+    position: relative; overflow: hidden;
+  }
+  .hero-demo::before {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 160px; height: 160px;
+    background: rgba(232,166,0,.18); border-radius: 50%;
+  }
+  .hero-demo::after {
+    content: ''; position: absolute; bottom: -20px; right: 60px;
+    width: 80px; height: 80px;
+    background: rgba(232,166,0,.1); border-radius: 50%;
+  }
+  .hero-overline { font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--or); margin-bottom: 10px; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; line-height: 1.15; margin-bottom: 12px; }
+  .hero-sub { font-size: 13px; color: rgba(255,255,255,.8); max-width: 400px; margin-bottom: 20px; line-height: 1.6; }
+  .hero-cta { display: flex; gap: 10px; }
+
+  /* Agenda item */
+  .agenda-item {
+    background: white; border-radius: var(--radius); padding: 14px 16px;
+    box-shadow: var(--shadow); display: flex; gap: 14px; align-items: center;
+  }
+  .agenda-date {
+    background: var(--bleu); color: white; border-radius: 8px;
+    width: 44px; height: 44px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .agenda-day   { font-size: 18px; font-weight: 700; line-height: 1; }
+  .agenda-month { font-size: 9px; text-transform: uppercase; letter-spacing: .08em; opacity: .85; }
+  .agenda-info  { flex: 1; }
+  .agenda-name  { font-weight: 600; font-size: 13px; color: var(--ardoise); margin-bottom: 2px; }
+  .agenda-meta  { font-size: 11px; color: var(--gris); }
+
+  /* Spacing */
+  .space-demo { display: flex; align-items: flex-end; gap: 8px; }
+  .space-block { background: var(--bleu-clair); border: 1px solid var(--bleu); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 4px; }
+  .space-val { font-size: 10px; font-weight: 700; color: var(--bleu); font-family: monospace; }
+
+  hr { border: none; border-top: 1px solid #E2E8F0; margin: 48px 0; }
+</style>
+</head>
+<body>
+
+<!-- TITLE -->
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:40px">
+  <div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-bottom:6px">Velliane · La Passerelle</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--ardoise)">Design System</h1>
+    <p style="color:var(--gris);font-size:13px;margin-top:4px">Association à caractère social · Blanquefort</p>
+  </div>
+  <div style="text-align:right">
+    <div style="font-size:11px;color:var(--gris)">Fonts</div>
+    <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--bleu)">Playfair Display</div>
+    <div style="font-size:13px;color:var(--gris)">Plus Jakarta Sans</div>
+  </div>
+</div>
+
+<!-- COULEURS -->
+<div class="ds-section">
+  <div class="ds-label">01 — Palette de couleurs</div>
+  <div class="ds-row">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1B5EA8"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Bleu Passerelle</div>
+        <div class="swatch-hex">#1B5EA8</div>
+        <div class="swatch-use">Principal · CTAs</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0F3D73"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Bleu foncé</div>
+        <div class="swatch-hex">#0F3D73</div>
+        <div class="swatch-use">Hero · fonds sombres</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E8F0FB"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Bleu clair</div>
+        <div class="swatch-hex">#E8F0FB</div>
+        <div class="swatch-use">Fonds · badges</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E8A600"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Or Passerelle</div>
+        <div class="swatch-hex">#E8A600</div>
+        <div class="swatch-use">Accent · urgence</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FEF3CC"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Or clair</div>
+        <div class="swatch-hex">#FEF3CC</div>
+        <div class="swatch-use">Alertes · highlights</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1E293B"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ardoise</div>
+        <div class="swatch-hex">#1E293B</div>
+        <div class="swatch-use">Texte principal</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#64748B"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Gris</div>
+        <div class="swatch-hex">#64748B</div>
+        <div class="swatch-use">Texte secondaire</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F1F5F9"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Gris clair</div>
+        <div class="swatch-hex">#F1F5F9</div>
+        <div class="swatch-use">Fonds · sections</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#16A34A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Succès</div>
+        <div class="swatch-hex">#16A34A</div>
+        <div class="swatch-use">Confirmé · validé</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#DC2626"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Erreur</div>
+        <div class="swatch-hex">#DC2626</div>
+        <div class="swatch-use">Alerte · complet</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TYPO -->
+<div class="ds-section">
+  <div class="ds-label">02 — Typographie</div>
+  <div class="ds-row">
+    <div class="type-specimen">
+      <h4>Display — Playfair Display</h4>
+      <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--ardoise);line-height:1.1;margin-bottom:8px">La Passerelle</div>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--bleu);margin-bottom:6px">Titre de section</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--ardoise);font-style:italic;margin-bottom:6px">Sous-titre en italique</div>
+      <div style="font-size:11px;color:var(--gris);margin-top:12px;line-height:1.5">Utilisé pour : titres principaux, noms de sections, hero. Conserve l'élégance du logo.</div>
+    </div>
+    <div class="type-specimen">
+      <h4>Corps — Plus Jakarta Sans</h4>
+      <div style="font-size:15px;font-weight:700;color:var(--ardoise);margin-bottom:6px">Titre h2 — 700</div>
+      <div style="font-size:13px;font-weight:600;color:var(--ardoise);margin-bottom:6px">Sous-titre h3 — 600</div>
+      <div style="font-size:13px;color:var(--gris);line-height:1.7;margin-bottom:8px">Corps de texte 13px — 400. L'association propose des ateliers d'apprentissage du français, une épicerie sociale et des animations ouvertes à tous les habitants.</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)">Label 11px — uppercase 700</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPOSANTS -->
+<div class="ds-section">
+  <div class="ds-label">03 — Boutons</div>
+  <div class="ds-row" style="align-items:center">
+    <button class="btn btn-primary btn-lg">Prendre rendez-vous</button>
+    <button class="btn btn-primary">Voir les activités</button>
+    <button class="btn btn-secondary">En savoir plus</button>
+    <button class="btn btn-accent">Épicerie sociale</button>
+    <button class="btn btn-outline">Nous contacter</button>
+    <button class="btn btn-ghost">Annuler</button>
+    <button class="btn btn-primary btn-sm">Voir</button>
+  </div>
+</div>
+
+<div class="ds-section">
+  <div class="ds-label">04 — Badges & statuts</div>
+  <div class="ds-row" style="align-items:center">
+    <span class="badge badge-bleu">Atelier français</span>
+    <span class="badge badge-or">Épicerie sociale</span>
+    <span class="badge badge-vert">Confirmé</span>
+    <span class="badge badge-rouge">Complet</span>
+    <span class="badge badge-gris">À venir</span>
+  </div>
+</div>
+
+<div class="ds-section">
+  <div class="ds-label">05 — Cards</div>
+  <div class="ds-row">
+    <div class="card card-accent" style="width:220px">
+      <div class="card-body">
+        <div class="card-label">Atelier</div>
+        <div class="card-title">Apprentissage du français</div>
+        <div class="card-text">Cours hebdomadaires pour adultes, tous niveaux. Animés par des bénévoles qualifiés.</div>
+      </div>
+      <div class="card-footer">
+        <span class="badge badge-bleu">Chaque mardi</span>
+        <button class="btn btn-primary btn-sm">Infos</button>
+      </div>
+    </div>
+    <div class="card card-accent-or" style="width:220px">
+      <div class="card-body">
+        <div class="card-label">Service</div>
+        <div class="card-title">Épicerie sociale</div>
+        <div class="card-text">Accès sous conditions de ressources. Sur rendez-vous uniquement.</div>
+      </div>
+      <div class="card-footer">
+        <span class="badge badge-or">Sur RDV</span>
+        <button class="btn btn-accent btn-sm">Réserver</button>
+      </div>
+    </div>
+    <div class="card" style="width:220px">
+      <div class="card-body">
+        <div class="card-label">Animation</div>
+        <div class="card-title">Café associatif</div>
+        <div class="card-text">Rencontres conviviales ouvertes à tous chaque dernier vendredi du mois.</div>
+      </div>
+      <div class="card-footer">
+        <span class="badge badge-gris">Mensuel</span>
+        <button class="btn btn-outline btn-sm">Voir</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ds-section">
+  <div class="ds-label">06 — Agenda</div>
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:480px">
+    <div class="agenda-item">
+      <div class="agenda-date"><div class="agenda-day">27</div><div class="agenda-month">Mai</div></div>
+      <div class="agenda-info">
+        <div class="agenda-name">Atelier français — niveau débutant</div>
+        <div class="agenda-meta">14h00 – 16h00 · Salle polyvalente</div>
+      </div>
+      <span class="badge badge-bleu">Inscriptions ouvertes</span>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-date" style="background:var(--or)"><div class="agenda-day">30</div><div class="agenda-month">Mai</div></div>
+      <div class="agenda-info">
+        <div class="agenda-name">Permanence épicerie sociale</div>
+        <div class="agenda-meta">09h00 – 12h00 · Sur rendez-vous</div>
+      </div>
+      <span class="badge badge-or">RDV requis</span>
+    </div>
+    <div class="agenda-item" style="opacity:.6">
+      <div class="agenda-date" style="background:var(--gris)"><div class="agenda-day">03</div><div class="agenda-month">Jun</div></div>
+      <div class="agenda-info">
+        <div class="agenda-name">Café associatif mensuel</div>
+        <div class="agenda-meta">17h00 – 19h00 · Tout public</div>
+      </div>
+      <span class="badge badge-rouge">Complet</span>
+    </div>
+  </div>
+</div>
+
+<div class="ds-section">
+  <div class="ds-label">07 — Formulaires</div>
+  <div class="ds-row" style="flex-direction:column;align-items:flex-start;gap:16px;max-width:320px">
+    <div>
+      <label class="input-label">Prénom</label>
+      <input class="input" type="text" placeholder="Marie">
+    </div>
+    <div>
+      <label class="input-label">Motif du rendez-vous</label>
+      <select class="input" style="width:200px">
+        <option>Épicerie sociale</option>
+        <option>Atelier français</option>
+        <option>Renseignements</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="ds-section">
+  <div class="ds-label">08 — Alertes & notices</div>
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:480px">
+    <div class="alert alert-info">
+      <span>ℹ</span>
+      <span>L'épicerie sociale est accessible sous conditions de ressources. Contactez-nous pour vérifier votre éligibilité.</span>
+    </div>
+    <div class="alert alert-or">
+      <span>⚠</span>
+      <span>Les inscriptions aux ateliers de juin ferment le 28 mai.</span>
+    </div>
+    <div class="alert alert-vert">
+      <span>✓</span>
+      <span>Votre rendez-vous est confirmé pour le mardi 27 mai à 14h00.</span>
+    </div>
+  </div>
+</div>
+
+<div class="ds-section">
+  <div class="ds-label">09 — Navigation</div>
+  <div class="nav-demo">
+    <div class="nav-logo">La Passerelle</div>
+    <div class="nav-links">
+      <div class="nav-link active">Accueil</div>
+      <div class="nav-link">Activités</div>
+      <div class="nav-link">Agenda</div>
+      <div class="nav-link">Épicerie</div>
+      <div class="nav-link">Contact</div>
+    </div>
+    <button class="btn btn-primary btn-sm">Prendre RDV</button>
+  </div>
+</div>
+
+<div class="ds-section">
+  <div class="ds-label">10 — Aperçu hero</div>
+  <div class="hero-demo">
+    <div class="hero-overline">Espace de vie sociale · Blanquefort</div>
+    <div class="hero-title">Un lieu pour se<br>retrouver et avancer.</div>
+    <div class="hero-sub">La Passerelle propose ateliers, animations et épicerie sociale pour tous les habitants de Blanquefort.</div>
+    <div class="hero-cta">
+      <button class="btn btn-accent btn-lg">Prendre rendez-vous</button>
+      <button class="btn" style="background:rgba(255,255,255,.15);color:white;border:1.5px solid rgba(255,255,255,.3)">Découvrir les activités</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

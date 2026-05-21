@@ -8,34 +8,104 @@ export function getStaticPaths() {
 }
 
 const { sortie } = Astro.props;
-const insc = inscriptions.filter(i => i.sortie_id === sortie.id);
-const totalPaye = insc.filter(i => i.statut_paiement === 'Payé').length;
+const insc         = inscriptions.filter(i => i.sortie_id === sortie.id);
+const totalPaye    = insc.filter(i => i.statut_paiement === 'Payé').length;
 const totalAttente = insc.filter(i => i.statut_paiement === 'En attente').length;
+const placesRest   = sortie.places_total - insc.length;
+const pct          = Math.min((insc.length / sortie.places_total) * 100, 100);
+
+function formatDate(iso: string) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
 ---
+
 <AdminLayout title={`Inscriptions — ${sortie.titre}`} pole="sorties" section="sorties">
-  <a href="/admin/sorties" class="back-link">← Retour aux sorties</a>
+
+  <a href="/admin/sorties" class="back-link">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Retour aux sorties
+  </a>
+
   <div class="page-header">
-    <h1 class="page-title">{sortie.titre}</h1>
-    <span class="sortie-date-badge">{new Date(sortie.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+    <div>
+      <p class="page-overline">Sorties pédagogiques</p>
+      <h1 class="page-title">{sortie.titre}</h1>
+    </div>
+    <div class="sortie-meta">
+      <span class="meta-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        {formatDate(sortie.date)}
+      </span>
+      <span class="meta-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        {sortie.destination}
+      </span>
+      <span class="meta-item">{sortie.transport}</span>
+    </div>
   </div>
-  <div class="kpi-row" style="margin-bottom:20px;">
-    <div class="kpi-card"><div class="kpi-val">{insc.length}</div><div class="kpi-lbl">Inscrits</div></div>
-    <div class="kpi-card"><div class="kpi-val">{sortie.places_total - insc.length}</div><div class="kpi-lbl">Places restantes</div></div>
-    <div class="kpi-card"><div class="kpi-val">{totalPaye}</div><div class="kpi-lbl">Paiements reçus</div></div>
-    <div class="kpi-card"><div class="kpi-val">{totalAttente}</div><div class="kpi-lbl">En attente</div></div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--green"></span>
+      <span class="kpi-label">Inscrits</span>
+      <span class="kpi-value">{insc.length}</span>
+      <div class="kpi-progress">
+        <div class="kpi-progress-fill" style={`width: ${pct}%`}></div>
+      </div>
+      <span class="kpi-sub">{pct.toFixed(0)} % de remplissage</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--gray"></span>
+      <span class="kpi-label">Places restantes</span>
+      <span class="kpi-value">{placesRest}</span>
+      <span class="kpi-sub">sur {sortie.places_total} au total</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--green"></span>
+      <span class="kpi-label">Paiements reçus</span>
+      <span class="kpi-value">{totalPaye}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-bar kpi-bar--gold"></span>
+      <span class="kpi-label">En attente</span>
+      <span class="kpi-value">{totalAttente}</span>
+    </div>
   </div>
+
+  <!-- Table inscriptions -->
   {insc.length > 0 ? (
-    <div class="table-wrap">
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Liste des participants</h2>
+        <span class="panel-count">{insc.length} inscrit{insc.length > 1 ? 's' : ''}</span>
+      </div>
       <table class="data-table">
-        <thead><tr><th>Participant</th><th>Type</th><th>Tarif</th><th>Transport</th><th>Paiement</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Participant</th>
+            <th>Type</th>
+            <th>Tarif</th>
+            <th>Transport</th>
+            <th>Paiement</th>
+          </tr>
+        </thead>
         <tbody>
           {insc.map(i => (
             <tr>
               <td><strong>{i.prenom} {i.nom}</strong></td>
               <td>{i.type}</td>
-              <td><span class={`badge-status ${i.tarif === 'solidaire' ? 'badge-gold' : 'badge-gray'}`}>{i.tarif}</span></td>
+              <td>
+                <span class={`badge ${i.tarif === 'solidaire' ? 'badge--gold' : 'badge--gray'}`}>
+                  {i.tarif}
+                </span>
+              </td>
               <td>{i.transport}</td>
-              <td><span class={`badge-status ${i.statut_paiement === 'Payé' ? 'badge-green' : 'badge-gold'}`}>{i.statut_paiement}</span></td>
+              <td>
+                <span class={`badge ${i.statut_paiement === 'Payé' ? 'badge--green' : 'badge--gold'}`}>
+                  {i.statut_paiement}
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>
@@ -44,8 +114,102 @@ const totalAttente = insc.filter(i => i.statut_paiement === 'En attente').length
   ) : (
     <div class="empty-state">Aucune inscription pour cette sortie.</div>
   )}
+
 </AdminLayout>
-<style is:global>
-  .sortie-date-badge { font-size: 13px; color: var(--text-muted); background: var(--green-l); padding: 4px 12px; border-radius: var(--radius-full); }
-  .empty-state { background: var(--white); border-radius: var(--radius-lg); padding: 40px; text-align: center; color: var(--text-muted); font-size: 15px; box-shadow: var(--shadow-sm); }
+
+<style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    transition: color .15s;
+  }
+  .back-link:hover { color: #2D8A4E; }
+
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-overline { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #2D8A4E; margin-bottom: 4px; }
+  .page-title { font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 36px); font-weight: 700; color: var(--text); line-height: 1; }
+
+  .sortie-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .meta-item svg { flex-shrink: 0; }
+
+  /* KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 24px 18px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .kpi-card:last-child { border-right: none; }
+  .kpi-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .kpi-bar--green { background: #2D8A4E; }
+  .kpi-bar--gold  { background: #D97706; }
+  .kpi-bar--gray  { background: var(--border); }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+  .kpi-value { font-family: var(--font-display); font-size: 44px; font-weight: 700; line-height: 1; color: var(--text); margin: 4px 0; }
+  .kpi-sub   { font-size: 11px; color: var(--text-muted); }
+
+  .kpi-progress { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin: 2px 0; }
+  .kpi-progress-fill { height: 100%; background: #2D8A4E; border-radius: 2px; }
+
+  /* Panel */
+  .panel { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .panel-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .panel-title { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .panel-count { font-size: 12px; color: var(--text-muted); background: var(--cream); border: 1px solid var(--border); border-radius: 3px; padding: 1px 7px; font-weight: 600; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); padding: 10px 20px; border-bottom: 1px solid var(--border); background: var(--cream); }
+  .data-table td { padding: 12px 20px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #F8FCF9; }
+  .data-table strong { font-weight: 600; }
+
+  /* Empty */
+  .empty-state { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 48px; text-align: center; color: var(--text-muted); font-size: 14px; }
+
+  /* Badges */
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 3px; }
+  .badge--green { background: #DCFCE7; color: #166534; }
+  .badge--gold  { background: #FEF3C7; color: #92400E; }
+  .badge--gray  { background: #F3F4F6; color: #4B5563; }
 </style>

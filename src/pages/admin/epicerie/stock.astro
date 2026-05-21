@@ -3,47 +3,209 @@ import AdminLayout from '../../../components/admin/AdminLayout.astro';
 import produits from '../../../data/produits-epicerie.json';
 
 const categories = [...new Set(produits.map(p => p.categorie))];
+const grouped: Record<string, typeof produits> = {};
+for (const p of produits) {
+  if (!grouped[p.categorie]) grouped[p.categorie] = [];
+  grouped[p.categorie].push(p);
+}
 ---
+
 <AdminLayout title="Stock" pole="epicerie" section="stock">
+
   <div class="page-header">
-    <h1 class="page-title">Gestion du stock</h1>
+    <div>
+      <p class="page-overline">Épicerie</p>
+      <h1 class="page-title">Gestion du stock</h1>
+    </div>
     <div class="page-actions">
-      <select class="filter-select">
-        <option>Toutes les catégories</option>
-        {categories.map(c => <option>{c}</option>)}
+      <select class="filter-select" id="cat-filter">
+        <option value="">Toutes les catégories</option>
+        {categories.map(c => <option value={c}>{c}</option>)}
       </select>
     </div>
   </div>
-  <div class="stock-grid">
-    {produits.map(p => {
-      const isAlert = p.quantite < p.seuil_alerte;
-      return (
-        <div class={`stock-card ${isAlert ? 'stock-card--alert' : ''}`}>
-          <div class="stock-card__cat">{p.categorie}</div>
-          <div class="stock-card__name">{p.nom}</div>
-          <div class="stock-card__qty">
-            <span class="qty-val">{p.quantite}</span>
-            <span class="qty-unit">{p.unite}</span>
-          </div>
-          <div class="stock-progress">
-            <div class="stock-bar" style={`width: ${Math.min(p.quantite / (p.seuil_alerte * 2) * 100, 100)}%; background: ${isAlert ? '#DC2626' : '#2D8A4E'};`}></div>
-          </div>
-          {isAlert && <span class="alert-tag">Rupture proche — seuil : {p.seuil_alerte} {p.unite}</span>}
-        </div>
-      );
-    })}
-  </div>
+
+  <!-- Résumé alertes -->
+  {produits.some(p => p.quantite < p.seuil_alerte) && (
+    <div class="alert-banner">
+      <span class="alert-banner__icon">⚠</span>
+      <strong>{produits.filter(p => p.quantite < p.seuil_alerte).length} produit(s) en rupture proche</strong>
+      <span>— vérifiez les lignes en rouge</span>
+    </div>
+  )}
+
+  <!-- Stock par catégorie -->
+  {categories.map(cat => (
+    <div class="cat-section" data-cat={cat}>
+      <h2 class="cat-title">{cat}</h2>
+      <div class="panel">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Quantité</th>
+              <th>Unité</th>
+              <th>Niveau</th>
+              <th>Seuil alerte</th>
+              <th>État</th>
+            </tr>
+          </thead>
+          <tbody>
+            {grouped[cat].map(p => {
+              const isAlert = p.quantite < p.seuil_alerte;
+              const pct = Math.min((p.quantite / (p.seuil_alerte * 2)) * 100, 100);
+              return (
+                <tr class={isAlert ? 'row--alert' : ''}>
+                  <td><strong>{p.nom}</strong></td>
+                  <td class="td-num">{p.quantite}</td>
+                  <td>{p.unite}</td>
+                  <td class="td-bar">
+                    <div class="progress-track">
+                      <div
+                        class={`progress-fill ${isAlert ? 'progress-fill--red' : 'progress-fill--green'}`}
+                        style={`width: ${pct}%`}
+                      ></div>
+                    </div>
+                  </td>
+                  <td class="td-num td-muted">{p.seuil_alerte}</td>
+                  <td>
+                    {isAlert
+                      ? <span class="badge badge--red">Rupture proche</span>
+                      : <span class="badge badge--green">OK</span>
+                    }
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  ))}
+
 </AdminLayout>
-<style is:global>
-  .stock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .stock-card { background: var(--white); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); }
-  .stock-card--alert { border: 1.5px solid #DC2626; background: #FEF9F9; }
-  .stock-card__cat { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--gold); letter-spacing: .06em; margin-bottom: 6px; }
-  .stock-card__name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
-  .stock-card__qty { display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px; }
-  .qty-val { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--text); line-height: 1; }
-  .qty-unit { font-size: 12px; color: var(--text-muted); }
-  .stock-progress { height: 4px; background: var(--border); border-radius: 9999px; overflow: hidden; margin-bottom: 8px; }
-  .stock-bar { height: 100%; border-radius: 9999px; }
-  .alert-tag { font-size: 10px; color: #DC2626; font-weight: 600; }
+
+<style>
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #D97706;
+    margin-bottom: 4px;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .page-actions { margin-top: 8px; }
+  .filter-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  .filter-select:focus { outline: none; border-color: #D97706; }
+
+  /* Bannière alerte */
+  .alert-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #FEF3C7;
+    border: 1px solid #FDE68A;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #92400E;
+    margin-bottom: 24px;
+  }
+  .alert-banner__icon { font-size: 14px; flex-shrink: 0; }
+  .alert-banner strong { font-weight: 700; }
+  .alert-banner span { color: #A16207; }
+
+  /* Catégorie */
+  .cat-section { margin-bottom: 28px; }
+  .cat-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #D97706;
+    margin-bottom: 10px;
+  }
+
+  /* Panel */
+  .panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 11px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table strong { font-weight: 600; }
+  .row--alert td { background: #FFF7ED; }
+  .td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .td-muted { color: var(--text-muted); font-weight: 400; }
+  .td-bar { min-width: 100px; }
+
+  /* Barre de progression */
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    width: 100%;
+  }
+  .progress-fill { height: 100%; border-radius: 2px; transition: width .3s; }
+  .progress-fill--green { background: #2D8A4E; }
+  .progress-fill--red   { background: #DC2626; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .badge--green { background: #DCFCE7; color: #166534; }
+  .badge--red   { background: #FEE2E2; color: #991B1B; }
 </style>

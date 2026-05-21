@@ -1,12 +1,21 @@
 ---
 import AdminLayout from '../../../../components/admin/AdminLayout.astro';
 import beneficiaires from '../../../../data/beneficiaires-social.json';
+
+function formatDate(iso: string) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+}
 ---
+
 <AdminLayout title="Bénéficiaires — Suivi social" pole="social" section="beneficiaires">
+
   <div class="page-header">
-    <h1 class="page-title">Bénéficiaires</h1>
+    <div>
+      <p class="page-overline">Suivi social</p>
+      <h1 class="page-title">Bénéficiaires</h1>
+    </div>
     <div class="page-actions">
-      <input type="text" placeholder="Rechercher…" class="search-input" />
+      <input type="text" placeholder="Rechercher un bénéficiaire…" class="search-input" />
       <select class="filter-select">
         <option>Tous les statuts</option>
         <option>Actif</option>
@@ -14,11 +23,18 @@ import beneficiaires from '../../../../data/beneficiaires-social.json';
       </select>
     </div>
   </div>
-  <div class="table-wrap">
+
+  <div class="panel">
     <table class="data-table">
       <thead>
         <tr>
-          <th>Nom</th><th>Situation</th><th>Enfants</th><th>Référent</th><th>Dernier contact</th><th>Statut</th><th></th>
+          <th>Nom</th>
+          <th>Situation</th>
+          <th>Enfants</th>
+          <th>Référent</th>
+          <th>Dernier contact</th>
+          <th>Statut</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -26,22 +42,132 @@ import beneficiaires from '../../../../data/beneficiaires-social.json';
           <tr>
             <td><strong>{b.prenom} {b.nom}</strong></td>
             <td>{b.situation}</td>
-            <td>{b.nb_enfants}</td>
+            <td class="td-center">{b.nb_enfants}</td>
             <td>{b.referent}</td>
-            <td>{new Date(b.dernier_contact + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
-            <td><span class={`badge-status ${b.statut === 'Actif' ? 'badge-green' : 'badge-gold'}`}>{b.statut}</span></td>
-            <td><a href={`/admin/social/beneficiaires/${b.id}`} class="btn-view">Voir</a></td>
+            <td>{formatDate(b.dernier_contact)}</td>
+            <td>
+              <span class={`badge ${b.statut === 'Actif' ? 'badge--green' : 'badge--gold'}`}>
+                {b.statut}
+              </span>
+            </td>
+            <td class="td-action">
+              <a href={`/admin/social/beneficiaires/${b.id}`} class="btn-view">Voir</a>
+            </td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
+
 </AdminLayout>
-<style is:global>
-  .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; }
-  .page-actions { display: flex; gap: 10px; }
-  .search-input { padding: 8px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-full); font-size: 13px; width: 200px; font-family: inherit; background: var(--white); }
-  .filter-select { padding: 8px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-full); font-size: 13px; font-family: inherit; background: var(--white); }
-  .table-wrap { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
-  .btn-view { background: var(--blue-l); color: var(--blue); padding: 4px 12px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; }
+
+<style>
+  /* ── En-tête ── */
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #1A56DB;
+    margin-bottom: 4px;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  /* ── Actions ── */
+  .page-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .search-input,
+  .filter-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    transition: border-color .15s;
+  }
+  .search-input { width: 240px; }
+  .search-input:focus,
+  .filter-select:focus { outline: none; border-color: #1A56DB; }
+
+  /* ── Panel ── */
+  .panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* ── Table ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .data-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #FAFAF5; }
+  .data-table strong { font-weight: 600; }
+  .td-center { text-align: center; }
+  .td-action { text-align: right; }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .badge--green { background: #DCFCE7; color: #166534; }
+  .badge--gold  { background: #FEF3C7; color: #92400E; }
+
+  /* ── Bouton voir ── */
+  .btn-view {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1A56DB;
+    padding: 3px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color .15s;
+  }
+  .btn-view:hover { border-bottom-color: #1A56DB; }
 </style>

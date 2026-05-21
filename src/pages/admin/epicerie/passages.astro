@@ -1,10 +1,25 @@
 ---
 import AdminLayout from '../../../components/admin/AdminLayout.astro';
 import passages from '../../../data/passages-epicerie.json';
+
+const totalValeur = passages.reduce((s, p) => s + p.valeur_estimee, 0);
+const passagesMois = passages.filter(p => p.date.startsWith('2026-05')).length;
+
+function formatDate(iso: string) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function formatProduits(produits: { nom: string; quantite: number; unite: string }[]) {
+  return produits.map(p => `${p.nom} × ${p.quantite} ${p.unite}`).join(' · ');
+}
 ---
+
 <AdminLayout title="Passages" pole="epicerie" section="passages">
+
   <div class="page-header">
-    <h1 class="page-title">Passages épicerie</h1>
+    <div>
+      <p class="page-overline">Épicerie</p>
+      <h1 class="page-title">Passages</h1>
+    </div>
     <div class="page-actions">
       <select class="filter-select">
         <option>Mai 2026</option>
@@ -13,23 +28,153 @@ import passages from '../../../data/passages-epicerie.json';
       </select>
     </div>
   </div>
-  <div class="table-wrap">
+
+  <!-- KPIs inline -->
+  <div class="kpi-row">
+    <div class="kpi-inline">
+      <span class="kpi-inline__val">{passagesMois}</span>
+      <span class="kpi-inline__lbl">passages ce mois</span>
+    </div>
+    <div class="kpi-inline">
+      <span class="kpi-inline__val">{totalValeur.toFixed(0)} €</span>
+      <span class="kpi-inline__lbl">valeur totale distribuée</span>
+    </div>
+    <div class="kpi-inline">
+      <span class="kpi-inline__val">{(totalValeur / passages.length).toFixed(0)} €</span>
+      <span class="kpi-inline__lbl">valeur moyenne / passage</span>
+    </div>
+  </div>
+
+  <div class="panel">
     <table class="data-table">
-      <thead><tr><th>Date</th><th>Bénéficiaire</th><th>Produits emportés</th><th>Valeur est.</th><th>Bénévole</th></tr></thead>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Bénéficiaire</th>
+          <th>Produits emportés</th>
+          <th>Valeur est.</th>
+          <th>Bénévole</th>
+        </tr>
+      </thead>
       <tbody>
         {passages.map(p => (
           <tr>
-            <td>{new Date(p.date + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+            <td class="td-date">{formatDate(p.date)}</td>
             <td><strong>{p.prenom} {p.nom}</strong></td>
-            <td class="produits-cell">{p.produits.map((pr: any) => `${pr.nom} (${pr.quantite} ${pr.unite})`).join(', ')}</td>
-            <td>{p.valeur_estimee.toFixed(2)} €</td>
+            <td class="td-produits">{formatProduits(p.produits)}</td>
+            <td class="td-val">{p.valeur_estimee.toFixed(2)} €</td>
             <td>{p.benevole}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
+
 </AdminLayout>
-<style is:global>
-  .produits-cell { font-size: 12px; color: var(--text-muted); max-width: 280px; }
+
+<style>
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-overline {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #D97706;
+    margin-bottom: 4px;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .page-actions { margin-top: 8px; }
+  .filter-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  .filter-select:focus { outline: none; border-color: #D97706; }
+
+  /* KPIs inline */
+  .kpi-row {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .kpi-inline {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 24px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+  }
+  .kpi-inline:last-child { border-right: none; }
+  .kpi-inline__val {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .kpi-inline__lbl {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--text-muted);
+  }
+
+  /* Panel */
+  .panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #FAFAF5; }
+  .data-table strong { font-weight: 600; }
+  .td-date { white-space: nowrap; color: var(--text-muted); font-size: 12px; }
+  .td-produits { font-size: 12px; color: var(--text-muted); max-width: 300px; }
+  .td-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 </style>

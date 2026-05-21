@@ -1,64 +1,352 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SvgIcon from '../components/ui/SvgIcon.astro';
+import SectionDivider from '../components/ui/SectionDivider.astro';
+
 const etapes = [
   { num: '01', titre: 'Prendre contact', desc: "Appelez-nous ou venez lors d'une permanence. Nous évaluons votre situation dans le respect et la confidentialité." },
   { num: '02', titre: 'Constitution du dossier', desc: "Quelques justificatifs : avis d'imposition, justificatif de domicile, composition du foyer. Accompagnement possible." },
   { num: '03', titre: 'Ouverture des droits', desc: "Après validation, vous recevez votre carte d'accès et votre quota mensuel selon la taille de votre foyer." },
   { num: '04', titre: 'Vos passages mensuels', desc: "Venez choisir vos produits sur rendez-vous. Fruits, légumes, épicerie sèche, produits frais et hygiène disponibles." },
 ];
+
 const categories = [
   { label: 'Fruits & légumes', desc: 'Produits frais livrés chaque semaine par nos partenaires maraîchers.' },
   { label: 'Épicerie sèche', desc: 'Riz, pâtes, conserves, huile, farine, légumes secs…' },
   { label: 'Produits frais', desc: 'Lait, yaourts, œufs, fromages selon les arrivages.' },
   { label: 'Hygiène & entretien', desc: 'Savon, shampooing, dentifrice, lessive, papier toilette…' },
 ];
+
 const faq = [
-  { q: "Qui peut bénéficier de l'épicerie ?", r: "Toute personne résidant à Blanquefort, sous conditions de ressources (QF < 700 €/mois/personne)." },
+  { q: "Qui peut bénéficier de l'épicerie ?", r: "Toute personne résidant à Blanquefort, sous conditions de ressources (quotient familial < 700 €/mois/personne)." },
   { q: "Combien coûtent les produits ?", r: "Environ 10 à 20 % du prix du marché. Un panier famille de 4 personnes revient à 15–25 € pour 40–50 kg." },
   { q: "Peut-on s'inscrire à n'importe quel moment ?", r: "Oui, inscriptions ouvertes toute l'année. Venez lors d'une permanence ou appelez-nous." },
   { q: "Les produits sont-ils de bonne qualité ?", r: "Absolument. Nos bénévoles sélectionnent les produits avec soin, refusent tout produit périmé." },
 ];
 ---
+
 <Layout title="Épicerie sociale">
-  <section class="page-hero page-hero--gold"><div class="container"><h1>Épicerie sociale</h1><p>Des produits de qualité à tarif solidaire pour les familles en difficulté financière.</p></div></section>
-  <section class="section"><div class="container"><h2 class="section-title">Comment ça marche ?</h2>
-    <div class="etapes">{etapes.map(e => (<div class="etape"><div class="etape__num">{e.num}</div><h3>{e.titre}</h3><p>{e.desc}</p></div>))}</div>
-  </div></section>
-  <section class="section section--white"><div class="container"><h2 class="section-title">Ce que vous trouverez</h2>
-    <div class="categories">{categories.map(c => (<div class="category-card"><SvgIcon name="basket" size={24} /><h3>{c.label}</h3><p>{c.desc}</p></div>))}</div>
-  </div></section>
-  <section class="epicerie-dark-cta"><div class="container edc-inner"><div><h2>Demander l'accès à l'épicerie</h2><p>Notre équipe vous accueille sans jugement. Contactez-nous pour un premier rendez-vous confidentiel.</p></div><a href="/contact" class="btn-navy">Prendre contact</a></div></section>
-  <section class="section"><div class="container faq-wrap"><h2 class="section-title">Questions fréquentes</h2>
-    <div class="faq-list">{faq.map(f => (<details class="faq-item"><summary>{f.q}</summary><p>{f.r}</p></details>))}</div>
-  </div></section>
+
+  <!-- Hero éditorial -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="hero-overline">Association La Passerelle</span>
+      <h1>Épicerie sociale</h1>
+      <p>Des produits de qualité à tarif solidaire pour les familles en difficulté financière à Blanquefort.</p>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section class="section-etapes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-overline">Fonctionnement</span>
+        <h2 class="section-title">Comment ça marche ?</h2>
+      </div>
+      <div class="etapes-list">
+        {etapes.map(e => (
+          <div class="etape-row">
+            <div class="etape-row__left">
+              <span class="etape-num" aria-hidden="true">{e.num}</span>
+              <strong class="etape-titre">{e.titre}</strong>
+            </div>
+            <p class="etape-desc">{e.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider />
+
+  <!-- Ce que vous trouverez -->
+  <section class="section-categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-overline">L'offre</span>
+        <h2 class="section-title">Ce que vous trouverez</h2>
+      </div>
+      <div class="categories-list">
+        {categories.map((c, i) => (
+          <div class="category-row">
+            <span class="category-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="category-body">
+              <strong>{c.label}</strong>
+              <p>{c.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider />
+
+  <!-- CTA demande d'accès -->
+  <section class="section-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <span class="section-overline">Accès à l'épicerie</span>
+          <h2 class="cta-title">Demander l'accès<br/><em>à l'épicerie</em></h2>
+          <p>Notre équipe vous accueille sans jugement. Contactez-nous pour un premier rendez-vous confidentiel.</p>
+        </div>
+        <div class="cta-action">
+          <a href="/contact" class="cta-link">
+            <em>Prendre contact</em>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <p class="cta-note">Permanences lundi et jeudi matin — 9h à 12h</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SectionDivider />
+
+  <!-- FAQ -->
+  <section class="section-faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-overline">Questions fréquentes</span>
+        <h2 class="section-title">Vous avez des questions ?</h2>
+      </div>
+      <div class="faq-list">
+        {faq.map((f, i) => (
+          <div class="faq-row">
+            <span class="faq-num">{String(i + 1).padStart(2, '0')}</span>
+            <strong class="faq-q">{f.q}</strong>
+            <p class="faq-a">{f.r}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
 </Layout>
+
 <style>
-  .page-hero { background: var(--navy); color: #fff; padding: var(--space-2xl) 0; margin-bottom: var(--space-2xl); }
-  .page-hero--gold { border-bottom: 4px solid var(--gold); }
-  .page-hero h1 { font-size: clamp(32px, 4vw, 52px); margin-bottom: var(--space-md); }
-  .page-hero p { font-size: 16px; color: rgba(255,255,255,.7); max-width: 560px; }
-  .section-title { font-size: clamp(28px, 3vw, 40px); text-align: center; margin-bottom: var(--space-2xl); }
-  .section--white { background: var(--white); }
-  .etapes { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); }
-  .etape { background: var(--white); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: var(--shadow-sm); }
-  .etape__num { font-family: var(--font-display); font-size: 48px; font-weight: 700; color: var(--gold); opacity: .5; line-height: 1; margin-bottom: var(--space-sm); }
-  .etape h3 { font-size: 17px; margin-bottom: var(--space-sm); }
-  .etape p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
-  .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); }
-  .category-card { background: var(--gold-l); border-radius: var(--radius-lg); padding: var(--space-lg); }
-  .category-card svg { color: var(--gold); margin-bottom: var(--space-sm); }
-  .category-card h3 { font-size: 16px; margin-bottom: var(--space-sm); }
-  .category-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-  .epicerie-dark-cta { background: var(--gold); padding: var(--space-2xl) 0; }
-  .edc-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xl); }
-  .edc-inner h2 { font-size: clamp(24px, 2.5vw, 36px); color: var(--navy); margin-bottom: var(--space-sm); }
-  .edc-inner p { font-size: 15px; color: rgba(12,31,63,.7); }
-  .btn-navy { background: var(--navy); color: #fff; padding: 14px 32px; border-radius: var(--radius-full); font-weight: 700; font-size: 14px; white-space: nowrap; }
-  .btn-navy:hover { background: #162d5a; }
-  .faq-wrap { max-width: 720px; }
-  .faq-list { display: flex; flex-direction: column; gap: var(--space-sm); }
-  .faq-item { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); }
-  .faq-item summary { padding: var(--space-md) var(--space-lg); font-weight: 600; font-size: 15px; cursor: pointer; }
-  .faq-item p { padding: 0 var(--space-lg) var(--space-md); font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+  /* ── Hero ── */
+  .page-hero {
+    background: var(--cream);
+    padding: var(--space-3xl) 0 var(--space-2xl);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-overline {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-md);
+  }
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    margin-bottom: var(--space-md);
+  }
+  .page-hero p {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ── Section commune ── */
+  .section-etapes,
+  .section-categories,
+  .section-cta,
+  .section-faq {
+    background: var(--cream);
+    padding: var(--space-3xl) 0;
+  }
+
+  .section-header {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-overline {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-sm);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+  }
+
+  /* ── Étapes ── */
+  .etapes-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .etape-row {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: var(--space-2xl);
+    padding: var(--space-xl) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .etape-row:last-child { border-bottom: none; }
+
+  .etape-row__left {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-lg);
+  }
+  .etape-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: -.03em;
+    flex-shrink: 0;
+  }
+  .etape-titre {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .etape-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── Catégories ── */
+  .categories-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .category-row {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: var(--space-xl);
+    padding: var(--space-lg) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .category-row:last-child { border-bottom: none; }
+  .category-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: -.03em;
+  }
+  .category-body strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .category-body p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ── CTA ── */
+  .cta-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-3xl);
+    align-items: center;
+    padding: var(--space-xl) 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    margin: var(--space-md) 0;
+  }
+  .cta-title em { color: var(--gold); font-style: italic; }
+  .cta-text p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+  .cta-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    flex-shrink: 0;
+  }
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: gap .25s, color .2s, border-color .2s;
+  }
+  .cta-link em { font-style: italic; }
+  .cta-link svg { flex-shrink: 0; transition: transform .25s; }
+  .cta-link:hover { color: #b45309; border-color: #b45309; gap: 16px; }
+  .cta-link:hover svg { transform: translateX(4px); }
+  .cta-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── FAQ ── */
+  .faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 var(--space-3xl);
+  }
+  .faq-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-xl) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-row:nth-last-child(-n+2) { border-bottom: none; }
+  .faq-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: -.03em;
+  }
+  .faq-q {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .faq-a {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
 </style>
