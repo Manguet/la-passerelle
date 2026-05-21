@@ -6,9 +6,9 @@
   { "id": 5, "titre": "Distribution épicerie", "pole": "epicerie", "description": "Retrait des courses mensuelles sur rendez-vous.", "recurrence": "Sur rendez-vous", "lieu": "Local épicerie" },
   { "id": 6, "titre": "Permanence épicerie", "pole": "epicerie", "description": "Accueil, inscription et suivi des bénéficiaires.", "recurrence": "Mardi et vendredi 9h–12h", "lieu": "Local épicerie" },
   { "id": 7, "titre": "Collecte alimentaire", "pole": "epicerie", "description": "Collecte de denrées auprès des partenaires locaux.", "recurrence": "Mensuelle", "lieu": "Extérieur" },
-  { "id": 8, "titre": "Sortie Arcachon", "pole": "sorties", "description": "Journée à la plage et visite du bassin d'Arcachon.", "recurrence": "Ponctuelle — 14 juin 2026", "lieu": "Arcachon" },
-  { "id": 9, "titre": "Visite Château de Roquetaillade", "pole": "sorties", "description": "Découverte du patrimoine girondin en famille.", "recurrence": "Ponctuelle — 5 juillet 2026", "lieu": "Mazères (33)" },
+  { "id": 8, "titre": "Sortie Arcachon", "pole": "sorties", "description": "Journée à la plage et visite du bassin d'Arcachon.", "recurrence": "Le 14 juin 2026", "lieu": "Arcachon" },
+  { "id": 9, "titre": "Visite Château de Roquetaillade", "pole": "sorties", "description": "Découverte du patrimoine girondin en famille.", "recurrence": "Le 5 juillet 2026", "lieu": "Mazères (33)" },
   { "id": 10, "titre": "Atelier jardin partagé", "pole": "sorties", "description": "Jardinage collectif et sensibilisation à l'environnement.", "recurrence": "Chaque samedi matin", "lieu": "Jardin municipal Blanquefort" },
   { "id": 11, "titre": "Sortie cinéma", "pole": "sorties", "description": "Séance en groupe au cinéma de Mérignac.", "recurrence": "Bimestrielle", "lieu": "CGR Mérignac" },
-  { "id": 12, "titre": "Fête de fin d'année", "pole": "social", "description": "Repas partagé et animations pour tous les adhérents.", "recurrence": "Annuelle — décembre", "lieu": "Salle des fêtes Blanquefort" }
+  { "id": 12, "titre": "Fête de fin d'année", "pole": "social", "description": "Repas partagé et animations pour tous les adhérents.", "recurrence": "Chaque décembre", "lieu": "Salle des fêtes Blanquefort" }
 ]
